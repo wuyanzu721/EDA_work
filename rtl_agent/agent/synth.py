@@ -21,6 +21,10 @@ import json
 import os
 import re
 import tempfile
+import shutil
+import hashlib
+from collections import Counter
+from pathlib import Path
 
 from .util import run_cmd, tail
 
@@ -34,6 +38,7 @@ NEW_CELL_RE = re.compile(r"^\s+([0-9]+)\s+(?:(?:[0-9.]+|-)\s+)?(\S+)\s*$", re.M)
 
 def _q(path):
     # yosys command-line quoting for paths with spaces
+    path = path.replace("\\", "/")
     return '"' + path + '"' if " " in path else path
 
 
@@ -70,6 +75,8 @@ class SynthResult:
         self.log = ""
         self.error = ""
         self.seconds = 0.0
+        self.area_from_cells = None
+        self.artifacts = None
 
     def to_dict(self):
         return {"ok": self.ok, "metric": self.metric, "area": self.area, "delay": self.delay,
@@ -77,7 +84,8 @@ class SynthResult:
                 "cells": self.cells, "n_ff": self.n_ff, "ltp_path": self.ltp_path,
                 "unknown_area_cells": self.unknown_area_cells, "unmapped": self.unmapped,
                 "error": self.error[-800:] if self.error else "", "seconds": round(self.seconds, 2),
-                "alt": self.alt.to_dict() if self.alt is not None else None}
+                "alt": self.alt.to_dict() if self.alt is not None else None,
+                "area_from_cells": self.area_from_cells, "artifacts": self.artifacts}
 
     def timing_ok(self, base):
         """Delay and depth no worse than `base` (the course's "满足延时要求")."""
@@ -240,7 +248,7 @@ def liberty_cells(lib_file):
         area = re.search(r"\barea\s*:\s*([0-9.]+)", body)
         pins = {p: d for p, d in re.findall(
             r"\bpin\s*\(\s*\"?([A-Za-z0-9_]+)\"?\s*\)\s*\{[^{}]*?\bdirection\s*:\s*\"?(\w+)", body)}
-        cells[m.group(1)] = {"area": float(area.group(1)) if area else 0.0, "pins": pins,
+        cells[m.group(1)] = {"area": float(area.group(1)) if area else None, "pins": pins,
                              "seq": bool(re.search(r"\b(ff|latch|ff_bank|latch_bank|statetable)\s*\(", body))}
     _LIBERTY[lib_file] = cells
     return cells
@@ -293,6 +301,40 @@ def comb_depth(module, lib):
     return max((cell_depth(driver[b]) for b in ends if b in driver), default=0)
 
 
+def _mapped_metrics(res, module, libcells, log):
+    """Use the mapped netlist as the cell inventory, independently audit stat totals."""
+    res.cells = dict(Counter(c["type"] for c in module.get("cells", {}).values()
+                             if c["type"] != "$scopeinfo"))
+    res.unmapped = sorted(c for c in res.cells
+                          if c not in libcells or libcells[c]["area"] is None)
+    res.unknown_area_cells = list(res.unmapped)
+    known = {c: n for c, n in res.cells.items() if c not in res.unmapped}
+    res.area_from_cells = round(sum(n * libcells[c]["area"] for c, n in known.items()), 6)
+    res.seq_area = round(sum(n * libcells[c]["area"] for c, n in known.items()
+                             if libcells[c]["seq"]), 6)
+    res.n_ff = sum(n for c, n in known.items() if libcells[c]["seq"])
+    res.depth = comb_depth(module, libcells)
+    delays = [float(x) for x in DELAY_RE.findall(log)]
+    # Zero is justified only when the mapped design has no combinational cells.
+    has_comb = any(not libcells[c]["seq"] for c in known)
+    res.delay = max(delays) if delays else (None if has_comb or res.unmapped else 0.0)
+    ends = PATH_ENDS_RE.findall(log)
+    if ends and delays:
+        start, end = ends[delays.index(res.delay)] if len(ends) == len(delays) else ends[-1]
+        res.ltp_path = [s.replace(" ", "") for s in (start, end)]
+    problems = []
+    if res.unmapped:
+        problems.append("incomplete area: unmapped cells " + ", ".join(res.unmapped))
+    if res.area is None:
+        problems.append("missing stat area")
+    elif abs(res.area - res.area_from_cells) > max(.001, abs(res.area) * 1e-6):
+        problems.append(f"area cross-check failed: stat={res.area}, cells={res.area_from_cells}")
+    if res.delay is None:
+        problems.append("missing ABC timing report for a design containing combinational logic")
+    res.ok = not problems
+    res.error = "; ".join(problems)
+
+
 def full_eval(cfg, files, top, timeout=600, extra_log=False, flow="demo"):
     """The course's final evaluation: area incl. registers, longest combinational path delay.
 
@@ -316,6 +358,28 @@ def full_eval(cfg, files, top, timeout=600, extra_log=False, flow="demo"):
         rc, out, err, sec = run_cmd([cfg.yosys, "-p", script], timeout=timeout)
         res.seconds = sec
         res.log = out if extra_log else ""
+        artifact_root = getattr(cfg, "synth_artifacts", None)
+        if artifact_root:
+            os.makedirs(artifact_root, exist_ok=True)
+            dest = tempfile.mkdtemp(prefix=f"{top}_{flow}_", dir=artifact_root)
+            res.artifacts = os.path.abspath(dest)
+            from .util import write_text, write_json
+            write_text(os.path.join(dest, "yosys.log"), out + "\n" + err)
+            write_text(os.path.join(dest, "original-script.ys"), script)
+            replay = script.replace(_q(abc_file), _q(os.path.join(dest, "timed.abc"))).replace(
+                _q(jf), _q(os.path.join(dest, "mapped.json")))
+            for i, source in enumerate(files):
+                copied = os.path.join(dest, f"input{i}.v")
+                shutil.copyfile(source, copied)
+                replay = replay.replace(_q(source), _q(copied))
+            write_text(os.path.join(dest, "script.ys"), replay)
+            shutil.copyfile(abc_file, os.path.join(dest, "timed.abc"))
+            if os.path.isfile(jf):
+                shutil.copyfile(jf, os.path.join(dest, "mapped.json"))
+            write_json(os.path.join(dest, "manifest.json"), {
+                "top": top, "flow": flow, "returncode": rc, "seconds": sec,
+                "inputs": {os.path.abspath(f): hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in files},
+                "liberty_sha256": hashlib.sha256(Path(cfg.lib_file).read_bytes()).hexdigest()})
         if rc != 0 or not os.path.isfile(jf):
             res.error = tail(_yosys_error(out + err), 1500)
             return res
@@ -323,21 +387,7 @@ def full_eval(cfg, files, top, timeout=600, extra_log=False, flow="demo"):
             module = json.load(fh).get("modules", {}).get(top, {})
     _parse_stat(out, res)
     libcells = liberty_cells(cfg.lib_file)
-    delays = [float(x) for x in DELAY_RE.findall(out)]
-    res.delay = max(delays) if delays else 0.0            # no logic to map -> no combinational delay
-    ends = PATH_ENDS_RE.findall(out)
-    if ends and delays:
-        start, end = ends[delays.index(res.delay)] if len(ends) == len(delays) else ends[-1]
-        res.ltp_path = [s.replace(" ", "") for s in (start, end)]
-    res.depth = comb_depth(module, libcells)
-    res.seq_area = round(sum(n * libcells[c]["area"] for c, n in res.cells.items()
-                             if c in libcells and libcells[c]["seq"]), 6)
-    # Cells left without a liberty area (e.g. a latch/flip-flop type the library cannot map) are
-    # recorded, not fatal: the original may contain them.  Candidates may not introduce new ones.
-    res.unmapped = sorted(c for c in res.unknown_area_cells if c != "$scopeinfo")
-    res.ok = res.area is not None and res.depth is not None
-    if res.area is None:
-        res.error = "could not parse the area from the yosys log"
+    _mapped_metrics(res, module, libcells, out)
     return res
 
 
@@ -423,7 +473,13 @@ def lint(cfg, files, top, timeout=120):
     warns = [ln.strip() for ln in out.splitlines() if ln.strip().startswith("Warning")]
     if rc != 0:
         # check -assert failing on warnings like multiple drivers -> report them
-        return False, _yosys_error(out + err), warns
+        message = _yosys_error(out + err)
+        # A bare "Found N problems" hides the wires needed to repair a loop.
+        loop = re.search(r"Warning: found logic loop.*?(?=\nWarning:|\nERROR:|\Z)",
+                         out + err, flags=re.S | re.I)
+        if loop:
+            message = loop.group(0).strip()[:1400] + "\n" + message
+        return False, message, warns
     return True, "", warns
 
 

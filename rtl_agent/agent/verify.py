@@ -5,7 +5,7 @@ import os
 from . import formal
 from .simcheck import CourseTB, GoldSim, replay_trace
 from .synth import analyze, lint
-from .tbgen import default_stimuli
+from .tbgen import default_stimuli, comb_unknown_stimulus
 
 
 class VerifyResult:
@@ -32,7 +32,7 @@ class VerifyResult:
             if f.status == "proved":
                 parts.append(f"formal: PROVED ({f.message})")
             elif f.status == "bounded":
-                parts.append(f"formal: bounded PASS, {f.depth} cycles")
+                parts.append(f"formal: no counter-example through {f.depth} cycles; complete proof inconclusive")
             else:
                 parts.append(f"formal: {f.status} ({f.message[:80]})")
         return "; ".join(parts)
@@ -54,7 +54,7 @@ ACCEPTED_FORMAL = {"proved": ("proved",), "bounded": ("proved", "bounded", "skip
 
 class Verifier:
     def __init__(self, cfg, info, gold_files, workdir, budget="normal", formal_timeout=90, accept="bounded",
-                 course_tbs=()):
+                 course_tbs=(), unknown_inputs=False):
         self.accept = accept if accept in ACCEPTED_FORMAL else "bounded"
         self.cfg, self.info = cfg, info
         self.gold_files = [os.path.abspath(f) for f in gold_files]
@@ -63,6 +63,10 @@ class Verifier:
         self.formal_timeout = formal_timeout
         # provided course testbenches (stim_*.v) are run exactly like the course checker, strictly
         stimuli = list(default_stimuli(info, budget)) + [CourseTB(p) for p in course_tbs]
+        if unknown_inputs and not info.is_sequential:
+            unknown_stim = comb_unknown_stimulus(info)
+            if unknown_stim.vectors:
+                stimuli.append(unknown_stim)
         self.gold = GoldSim(cfg, info, self.gold_files, stimuli, os.path.join(workdir, "sim"))
         self.ready = False
 

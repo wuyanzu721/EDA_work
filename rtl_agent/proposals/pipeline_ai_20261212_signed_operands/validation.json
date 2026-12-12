@@ -1,0 +1,252 @@
+{
+  "case": "signed_operands",
+  "attempt": 1,
+  "baseline": {
+    "ok": true,
+    "metric": "full",
+    "area": 149.226,
+    "delay": 299.39,
+    "depth": 6,
+    "seq_area": 111.72,
+    "hier_area": null,
+    "ltp": 10,
+    "cells": {
+      "INV_X1": 3,
+      "XNOR2_X1": 6,
+      "NAND2_X1": 5,
+      "AND3_X1": 1,
+      "OR4_X1": 1,
+      "AND2_X1": 2,
+      "AOI21_X1": 5,
+      "OAI22_X1": 3,
+      "NOR2_X1": 1,
+      "MUX2_X1": 1,
+      "OAI21_X1": 1,
+      "OAI211_X1": 1,
+      "AOI211_X1": 1,
+      "XOR2_X1": 1,
+      "DFFR_X1": 21
+    },
+    "n_ff": 21,
+    "ltp_path": [
+      "\\aa1[0]",
+      "$auto$rtlil.cc:3492:MuxGate$271"
+    ],
+    "unknown_area_cells": [],
+    "unmapped": [],
+    "error": "",
+    "seconds": 0.15,
+    "alt": {
+      "ok": true,
+      "metric": "full",
+      "area": 144.172,
+      "delay": 258.83,
+      "depth": 6,
+      "seq_area": 111.72,
+      "hier_area": null,
+      "ltp": 10,
+      "cells": {
+        "NOR2_X1": 2,
+        "NAND2_X1": 2,
+        "OR2_X1": 1,
+        "AOI21_X1": 4,
+        "XOR2_X1": 4,
+        "MUX2_X1": 4,
+        "XNOR2_X1": 4,
+        "INV_X1": 1,
+        "AND2_X1": 2,
+        "OAI21_X1": 1,
+        "DFFR_X1": 21
+      },
+      "n_ff": 21,
+      "ltp_path": [
+        "\\aa1[0]",
+        "$auto$rtlil.cc:3492:MuxGate$213"
+      ],
+      "unknown_area_cells": [],
+      "unmapped": [],
+      "error": "",
+      "seconds": 0.15,
+      "alt": null,
+      "area_from_cells": 144.172
+    },
+    "area_from_cells": 149.226
+  },
+  "synth": {
+    "ok": true,
+    "metric": "full",
+    "area": 122.892,
+    "delay": 154.92,
+    "depth": 4,
+    "seq_area": 79.8,
+    "hier_area": null,
+    "ltp": 10,
+    "cells": {
+      "AND3_X1": 1,
+      "NAND3_X1": 1,
+      "NOR2_X1": 2,
+      "XNOR2_X1": 7,
+      "AOI21_X1": 3,
+      "NAND2_X1": 3,
+      "MUX2_X1": 3,
+      "XOR2_X1": 4,
+      "OAI21_X1": 2,
+      "AND2_X1": 3,
+      "OR2_X1": 3,
+      "INV_X1": 1,
+      "AOI211_X1": 1,
+      "DFFR_X1": 15
+    },
+    "n_ff": 15,
+    "ltp_path": [
+      "\\s1[1]",
+      "$auto$rtlil.cc:3492:MuxGate$255"
+    ],
+    "unknown_area_cells": [],
+    "unmapped": [],
+    "error": "",
+    "seconds": 0.15,
+    "alt": {
+      "ok": true,
+      "metric": "full",
+      "area": 122.892,
+      "delay": 154.92,
+      "depth": 4,
+      "seq_area": 79.8,
+      "hier_area": null,
+      "ltp": 10,
+      "cells": {
+        "AND3_X1": 1,
+        "NAND3_X1": 1,
+        "NOR2_X1": 2,
+        "XNOR2_X1": 7,
+        "AOI21_X1": 3,
+        "NAND2_X1": 3,
+        "MUX2_X1": 3,
+        "AND2_X1": 3,
+        "OAI21_X1": 2,
+        "OR2_X1": 3,
+        "XOR2_X1": 4,
+        "INV_X1": 1,
+        "AOI211_X1": 1,
+        "DFFR_X1": 15
+      },
+      "n_ff": 15,
+      "ltp_path": [
+        "\\s1[1]",
+        "$auto$rtlil.cc:3492:MuxGate$263"
+      ],
+      "unknown_area_cells": [],
+      "unmapped": [],
+      "error": "",
+      "seconds": 0.15,
+      "alt": null,
+      "area_from_cells": 122.892
+    },
+    "area_from_cells": 122.892
+  },
+  "verify": {
+    "ok": true,
+    "relaxed": false,
+    "stage": "done",
+    "message": "",
+    "mismatch": null,
+    "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: directed.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 3))",
+    "sim": {
+      "ok": true,
+      "relaxed_ok": false,
+      "course_passed": [
+        "course-tb:directed.v"
+      ],
+      "error": "",
+      "mismatch": null,
+      "bad_outputs": [],
+      "n_vectors": 15000,
+      "seconds": 0.06
+    },
+    "formal": {
+      "kind": "seq",
+      "status": "proved",
+      "depth": 3,
+      "message": "outputs and shared register relation: temporal induction succeeded (length 3)",
+      "seconds": 0.07,
+      "trace_len": 0,
+      "stop_reason": "induction_proved",
+      "requested_depth": 10,
+      "returncode": 0,
+      "assumptions": {
+        "initial_state": "undefined",
+        "inputs": "defined",
+        "gold_x": "ignored",
+        "reset_at_step_1": {
+          "rst": 0
+        },
+        "reset_enable_constrained": false,
+        "proof_property": "outputs_and_shared_registers"
+      },
+      "attempts": [
+        {
+          "kind": "seq",
+          "status": "proved",
+          "depth": 3,
+          "message": "temporal induction succeeded (length 3)",
+          "seconds": 0.07,
+          "trace_len": 0,
+          "stop_reason": "induction_proved",
+          "requested_depth": 10,
+          "returncode": 0,
+          "assumptions": {
+            "initial_state": "undefined",
+            "inputs": "defined",
+            "gold_x": "ignored",
+            "reset_at_step_1": {
+              "rst": 0
+            },
+            "reset_enable_constrained": false,
+            "proof_property": "outputs_and_shared_registers"
+          },
+          "attempts": []
+        }
+      ]
+    },
+    "seconds": 0.23
+  },
+  "status": "verified",
+  "problem": "",
+  "gain": true,
+  "robust": true,
+  "usage_cumulative": {
+    "calls": 1,
+    "logical_calls": 1,
+    "prompt_tokens": 2179,
+    "completion_tokens": 482,
+    "reasoning_tokens": 0,
+    "cached_tokens": 768,
+    "total_tokens": 2661,
+    "llm_seconds": 3.2,
+    "attempts": 1,
+    "estimated_cost_known": 0,
+    "cost_complete": false,
+    "records": [
+      {
+        "tag": "c01_pipeline",
+        "model": "deepseek-flash",
+        "thinking": false,
+        "json_output": false,
+        "tool_output": null,
+        "attempt": 1,
+        "status": "success",
+        "usage_known": true,
+        "prompt_tokens": 2179,
+        "completion_tokens": 482,
+        "reasoning_tokens": 0,
+        "cached_tokens": 768,
+        "seconds": 3.19,
+        "finish": "stop",
+        "currency": "unspecified",
+        "prices_per_million": {},
+        "estimated_cost": null
+      }
+    ]
+  }
+}

@@ -64,7 +64,9 @@ def run():
         if gold not in infos:
             info, err = analyze(cfg, [gold], top, open(gold).read())
             wd = tempfile.mkdtemp(prefix="selfcheck_")
-            v = Verifier(cfg, info, [gold], wd)
+            # A positive self-check must establish a complete proof, not merely
+            # pass the legacy policy that also accepts bounded/skipped results.
+            v = Verifier(cfg, info, [gold], wd, accept="proved")
             ok, err = v.prepare()
             assert ok, err
             infos[gold] = v

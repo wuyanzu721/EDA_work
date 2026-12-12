@@ -12,6 +12,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 from . import prompts
+from .feedback import candidate_feedback, context as feedback_context
 from .graph import StateGraph, END
 from .llm import LLMClient, LLMError, Usage
 from .synth import analyze, course_eval, evaluate, gain_ok, area_gain, timing_kept, metric_score, rank_key
@@ -41,6 +42,9 @@ class Candidate:
         self.status = "new"
         self.problem = ""
         self.repairable = False
+        self.patch = None             # Application is distinct from correctness and PPA gain.
+        self.guidance = None
+        self.repair_contract = None
 
     def score(self, base):
         """Course-weighted 0.5*A/A0 + 0.3*D/D0 (lower is better)."""
@@ -64,7 +68,9 @@ class Candidate:
                 "strategy": self.strategy, "status": self.status, "problem": self.problem[:1500],
                 "plan": self.plan, "synth": self.synth.to_dict() if self.synth else None,
                 "course": self.course.to_dict() if self.course else None,
-                "verify": self.verify.to_dict() if self.verify else None}
+                "verify": self.verify.to_dict() if self.verify else None,
+                "feedback": getattr(self, "feedback", None), "patch": self.patch, "guidance": self.guidance,
+                "repair_contract": self.repair_contract}
 
 
 class Budget:
@@ -219,7 +225,8 @@ def node_setup(st):
         + (f"; synth flow: {alt.describe()}" if alt is not None and alt.ok else "")
         + f" (demo script: area={st.base_course.area} ltp={st.base_course.ltp}); {info.summary()}", "setup")
     st.verifier = Verifier(st.cfg, info, [st.rtl_file], os.path.join(st.workdir, "verify"),
-                           accept=st.budget.accept, course_tbs=st.course_tbs)
+                           accept=st.budget.accept, course_tbs=st.course_tbs,
+                           unknown_inputs=getattr(st.cfg, 'rewrite_mode', '') == 'comb-tool')
     ok, err = st.verifier.prepare()
     if not ok:
         st.error = f"reference simulation failed: {err}"
@@ -243,18 +250,98 @@ def _strategies(st):
     else:
         order = ["conservative", "datapath", "logic", "minimal"]
         n = st.budget.n_init
+    if getattr(st.cfg,'pipeline_guidance',False) and st.info.is_sequential:
+        order=['pipeline']+[s for s in order if s!='pipeline']
     return order[:max(1, n)]
 
 
 def _call(st, cand, thinking, temperature=0.2):
+    mode = getattr(st.cfg, "rewrite_mode", "whole")
+    local = mode in ("local", "blocks", "blocks-json", "blocks-tool", "expressions-tool", "comb-tool")
+    tool_mode = mode in ("blocks-tool", "expressions-tool", "comb-tool")
+    if getattr(st.cfg,'pipeline_guidance',False) and mode!='whole':
+        raise ValueError('pipeline guidance requires whole mode for coordinated register changes')
+    repair_contract = None
+    if local:
+        from . import local_edit, block_edit, expression_edit, comb_edit
+        editor = (comb_edit if mode == 'comb-tool' else expression_edit if mode == 'expressions-tool' else
+                  block_edit if mode in ("blocks", "blocks-json", "blocks-tool") else local_edit)
+        parent = next((c for c in st.candidates if c.id == cand.parent), None)
+        source = parent.text if parent is not None and parent.text else st.src
+        if (mode == 'blocks-tool' and parent is not None and cand.origin.startswith('repair')
+                and parent.status in ('fail-sim', 'fail-formal', 'fail-compile', 'synth-error')
+                and getattr(st.cfg, 'anchored_repair', True)):
+            from . import repair_scope
+            try:
+                repair_contract = repair_scope.build(st.src, source, parent)
+                cand.repair_contract = repair_contract
+            except ValueError as e:
+                cand.status, cand.problem, cand.repairable = 'format', '[local patch] ' + str(e), False
+                cand.feedback = candidate_feedback(cand, st.base)
+                write_json(os.path.join(st.outdir, 'candidates', f'{cand.id}.json'), cand.to_dict())
+                return
+        diagnosis = parent or next((c for c in reversed(st.candidates)
+                                    if c is not cand and c.status not in ("new", "synth-ok")), None)
+        cand.messages = editor.messages(prompts.system(st.budget.metric), st.src, source,
+                                            st.top, st.base, diagnosis)
+        if tool_mode:
+            cand.messages[0]['content'] += ('\nUse exactly one submit_edit tool call. Put the edit in its arguments, '
+                'not in prose. This supersedes instructions to output a JSON text object or complete design.')
+        if mode == "blocks-json":
+            cand.messages[0]["content"] += ('\nJSON shape example (use an actual current ID and actual code): '
+                '{"hypothesis":"remove a redundant operation", "block_id":"COPY_CURRENT_ID", '
+                '"replace":"COMPLETE_NEW_BLOCK_CONTENT"}. Final answer only; do not append revisions or explanations.')
+        if repair_contract:
+            cand.messages[-1]['content'] += repair_scope.prompt(repair_contract)
+        elif getattr(st.cfg,'evidence_guidance',False):
+            from . import guidance
+            if getattr(st.cfg,'guidance_mode','on') == 'scoped':
+                from . import scoped_guidance as guidance
+            from .synth import liberty_cells
+            cand.guidance=guidance.prepare(source,st.base,st.info,liberty_cells(st.cfg.lib_file),cand,st.candidates)
+            cand.messages[-1]['content'] += guidance.prompt(cand.guidance)
+        else:
+            cand.messages[-1]["content"] += ("\nStrategy preference (within the local-edit constraint): "
+                + prompts.STRATEGIES.get(cand.strategy, "one local simplification")
+                + "\nBaseline cell inventory: " + prompts.cells_line(getattr(st.base, "cells", {})))
+    if getattr(st.cfg,'pipeline_guidance',False):
+        from . import pipeline_guidance
+        parent=next((c for c in st.candidates if c.id==cand.parent),None)
+        source=parent.text if parent is not None and parent.text else st.src
+        cand.guidance=pipeline_guidance.prepare(st.cfg,source,st.top)
+        cand.messages=list(cand.messages)+[{'role':'user','content':pipeline_guidance.prompt(cand.guidance)}]
+    context = feedback_context([c for c in st.candidates if c is not cand], st.base)
+    if context and getattr(st.cfg, "structured_feedback", True):
+        cand.messages = list(cand.messages) + [{"role": "user", "content": context}]
     try:
+        tool = editor.tool(source) if tool_mode else None
+        if repair_contract:
+            tool['function']['parameters']['properties']['block_id']['enum'] = [repair_contract['block_id']]
+        if tool_mode and not editor.tool(source)['function']['parameters']['properties'][
+                'statement_id' if mode == 'expressions-tool' else 'block_id']['enum']:
+            raise LLMError('no supported edit sites; no API request sent')
         cand.response = st.llm.chat(cand.messages, tag=f"{cand.id}_{cand.strategy or 'x'}",
                                     thinking=thinking, temperature=temperature,
-                                    max_tokens=min(st.cfg.llm_max_tokens, 16000 if thinking else 8000))
+                                    max_tokens=min(st.cfg.llm_max_tokens, 16000 if thinking else 8000),
+                                    **({"json_output": True} if mode == "blocks-json" else
+                                       {"tool":tool} if tool_mode else {}))
+        if local:
+            try:
+                edited, plan = editor.apply(source, cand.response)
+                if repair_contract:
+                    repair_scope.validate(source, edited, repair_contract)
+                cand.text, cand.plan = edited, plan
+                cand.patch = {"mode": mode, "applied": True, "changed": cand.text != source}
+            except (ValueError, TypeError) as e:
+                cand.patch = {"mode": mode, "applied": False, "error": str(e)}
+                cand.status, cand.problem, cand.repairable = "format", f"[local patch] {e}", True
     except LLMError as e:
         cand.status = "llm-error"
         cand.problem = str(e)
         log(f"{cand.id}: LLM error {e}", "llm")
+    finally:
+        cand.feedback = candidate_feedback(cand, st.base)
+        write_json(os.path.join(st.outdir, "candidates", f"{cand.id}.json"), cand.to_dict())
 
 
 def node_generate(st):
@@ -293,6 +380,8 @@ def _extract_plan(resp):
 
 def _prepare(st, c):
     """Extraction, sanity checks and synthesis (cheap). Sets status for failures."""
+    if c.status == "format" and c.problem.startswith("[local patch]"):
+        return
     if c.text is None:
         c.plan = _extract_plan(c.response)
         c.text = extract_verilog(c.response, st.top)
@@ -394,6 +483,7 @@ def node_evaluate(st):
                 f"delay {100 * (c.synth.delay / max(st.base.delay, 1e-9) - 1):+.1f}%)", "eval")
     for c in pend:
         st.history.append(c.summary())
+        c.feedback = candidate_feedback(c, st.base)
         write_json(os.path.join(st.outdir, "candidates", f"{c.id}.json"), c.to_dict())
         if c.status not in ("verified",):
             log(f"{c.id} ({c.origin}): {c.status} {c.problem[:160]!r}", "eval")
@@ -427,6 +517,12 @@ def _repairable(st):
     thr = st.best_key()
     out = []
     for c in st.candidates:
+        if (getattr(st.cfg, "rewrite_mode", "whole") in ("local", "blocks", "blocks-json", "blocks-tool", "expressions-tool", "comb-tool") and c.verify is not None
+                and c.verify.formal is not None
+                and c.verify.formal.status in ("bounded", "unknown", "skipped", "error", "timeout")):
+            # Lack of a proof is not a repairable counterexample. Try a different local
+            # hypothesis through normal refinement instead of asking to "fix" unknown behavior.
+            continue
         if (not c.repairable or c.strategy in ("resynth", "arithmetic") or c.depth >= st.budget.max_repair
                 or getattr(c, "repaired", False)):
             continue
@@ -626,7 +722,8 @@ def node_finalize(st):
     st.final_tier = None
     if st.verifier is not None and (strict or relaxed):
         deep = Verifier(st.cfg, st.info, [st.rtl_file], os.path.join(st.workdir, "final"), budget="high",
-                        formal_timeout=240, accept=st.budget.accept, course_tbs=st.course_tbs)
+                        formal_timeout=240, accept=st.budget.accept, course_tbs=st.course_tbs,
+                        unknown_inputs=getattr(st.cfg, 'rewrite_mode', '') == 'comb-tool')
         ok, err = deep.prepare()
         if not ok:
             st.error = f"final reference simulation failed: {err}"
@@ -644,6 +741,7 @@ def node_finalize(st):
                 c.status = f"fail-final-{r.stage}"
                 c.problem = prompts.describe_failure(r, st.info)
                 c.verify = r
+                c.feedback = candidate_feedback(c, st.base)
                 write_json(os.path.join(st.outdir, "candidates", f"{c.id}.json"), c.to_dict())
                 log(f"{c.id} rejected by deep verification: {c.problem[:200]}", "final")
             if chosen is not None:

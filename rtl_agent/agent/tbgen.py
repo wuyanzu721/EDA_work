@@ -27,7 +27,28 @@ class Stim:
 
     def hex_lines(self):
         nd = max(1, (self.total_width + 3) // 4)
-        return [format(v, "0%dx" % nd) for v in self.vectors]
+        return [v if isinstance(v, str) else format(v, "0%dx" % nd) for v in self.vectors]
+
+
+def comb_unknown_stimulus(info):
+    """Directed X/Z input diagnostics, not exhaustive four-state coverage."""
+    names = info.inputs()
+    widths = [info.ports[n][1] for n in names]
+    digits = max(1, (sum(widths)+3)//4)
+    vectors = []
+    shift = sum(widths)
+    for width in widths:
+        shift -= width
+        for value in (0, _mask(width), 1 << (width-1)):
+            packed = value << shift
+            for bit in (shift, shift+width-1):
+                for unknown in ('x', 'z'):
+                    text = list(format(packed, f'0{digits}x'))
+                    text[digits-1-bit//4] = unknown
+                    vectors.append(''.join(text))
+    stim = Stim(names, widths, list(dict.fromkeys(vectors)), 'unknown_inputs')
+    stim.strict_required = True
+    return stim
 
 
 def _pack(values, widths):

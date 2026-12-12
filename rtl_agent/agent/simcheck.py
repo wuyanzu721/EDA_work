@@ -28,6 +28,9 @@ class SimResult:
 
 
 def _simulate(cfg, tb_file, rtl_files, vcd, vec, workdir, label, timeout):
+    # Verilog string literals treat Windows backslashes as escape sequences.
+    vcd = vcd.replace("\\", "/")
+    vec = vec.replace("\\", "/")
     vvp = os.path.join(workdir, f"{label}.vvp")
     cmd = [cfg.iverilog, "-g2012", f'-DVCD_PATH="{vcd}"', f'-DVEC_PATH="{vec}"', "-o", vvp, tb_file] + list(rtl_files)
     rc, out, err, s1 = run_cmd(cmd, cwd=workdir, timeout=timeout)

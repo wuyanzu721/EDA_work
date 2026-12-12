@@ -1,0 +1,208 @@
+[
+  {
+    "DATA_WIDTH": 64,
+    "STG_WIDTH": 16,
+    "verify": {
+      "ok": true,
+      "relaxed": false,
+      "stage": "done",
+      "message": "",
+      "mismatch": null,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: directed_tb.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 4))",
+      "sim": {
+        "ok": true,
+        "relaxed_ok": false,
+        "course_passed": [
+          "course-tb:directed_tb.v"
+        ],
+        "error": "",
+        "mismatch": null,
+        "bad_outputs": [],
+        "n_vectors": 15000,
+        "seconds": 0.14
+      },
+      "formal": {
+        "kind": "seq",
+        "status": "proved",
+        "depth": 4,
+        "message": "outputs and shared register relation: temporal induction succeeded (length 4)",
+        "seconds": 2.42,
+        "trace_len": 0,
+        "stop_reason": "induction_proved",
+        "requested_depth": 10,
+        "returncode": 0,
+        "assumptions": {
+          "initial_state": "undefined",
+          "inputs": "defined",
+          "gold_x": "ignored",
+          "reset_at_step_1": {
+            "rst_n": 0
+          },
+          "reset_enable_constrained": false,
+          "proof_property": "outputs_and_shared_registers"
+        },
+        "attempts": [
+          {
+            "kind": "seq",
+            "status": "proved",
+            "depth": 4,
+            "message": "temporal induction succeeded (length 4)",
+            "seconds": 2.42,
+            "trace_len": 0,
+            "stop_reason": "induction_proved",
+            "requested_depth": 10,
+            "returncode": 0,
+            "assumptions": {
+              "initial_state": "undefined",
+              "inputs": "defined",
+              "gold_x": "ignored",
+              "reset_at_step_1": {
+                "rst_n": 0
+              },
+              "reset_enable_constrained": false,
+              "proof_property": "outputs_and_shared_registers"
+            },
+            "attempts": []
+          }
+        ]
+      },
+      "seconds": 2.81
+    }
+  },
+  {
+    "DATA_WIDTH": 80,
+    "STG_WIDTH": 20,
+    "verify": {
+      "ok": true,
+      "relaxed": false,
+      "stage": "done",
+      "message": "",
+      "mismatch": null,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 4))",
+      "sim": {
+        "ok": true,
+        "relaxed_ok": false,
+        "course_passed": [],
+        "error": "",
+        "mismatch": null,
+        "bad_outputs": [],
+        "n_vectors": 15000,
+        "seconds": 0.13
+      },
+      "formal": {
+        "kind": "seq",
+        "status": "proved",
+        "depth": 4,
+        "message": "outputs and shared register relation: temporal induction succeeded (length 4)",
+        "seconds": 3.06,
+        "trace_len": 0,
+        "stop_reason": "induction_proved",
+        "requested_depth": 10,
+        "returncode": 0,
+        "assumptions": {
+          "initial_state": "undefined",
+          "inputs": "defined",
+          "gold_x": "ignored",
+          "reset_at_step_1": {
+            "rst_n": 0
+          },
+          "reset_enable_constrained": false,
+          "proof_property": "outputs_and_shared_registers"
+        },
+        "attempts": [
+          {
+            "kind": "seq",
+            "status": "proved",
+            "depth": 4,
+            "message": "temporal induction succeeded (length 4)",
+            "seconds": 3.06,
+            "trace_len": 0,
+            "stop_reason": "induction_proved",
+            "requested_depth": 10,
+            "returncode": 0,
+            "assumptions": {
+              "initial_state": "undefined",
+              "inputs": "defined",
+              "gold_x": "ignored",
+              "reset_at_step_1": {
+                "rst_n": 0
+              },
+              "reset_enable_constrained": false,
+              "proof_property": "outputs_and_shared_registers"
+            },
+            "attempts": []
+          }
+        ]
+      },
+      "seconds": 3.45
+    }
+  },
+  {
+    "DATA_WIDTH": 96,
+    "STG_WIDTH": 24,
+    "verify": {
+      "ok": true,
+      "relaxed": false,
+      "stage": "done",
+      "message": "",
+      "mismatch": null,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 4))",
+      "sim": {
+        "ok": true,
+        "relaxed_ok": false,
+        "course_passed": [],
+        "error": "",
+        "mismatch": null,
+        "bad_outputs": [],
+        "n_vectors": 15000,
+        "seconds": 0.13
+      },
+      "formal": {
+        "kind": "seq",
+        "status": "proved",
+        "depth": 4,
+        "message": "outputs and shared register relation: temporal induction succeeded (length 4)",
+        "seconds": 3.54,
+        "trace_len": 0,
+        "stop_reason": "induction_proved",
+        "requested_depth": 10,
+        "returncode": 0,
+        "assumptions": {
+          "initial_state": "undefined",
+          "inputs": "defined",
+          "gold_x": "ignored",
+          "reset_at_step_1": {
+            "rst_n": 0
+          },
+          "reset_enable_constrained": false,
+          "proof_property": "outputs_and_shared_registers"
+        },
+        "attempts": [
+          {
+            "kind": "seq",
+            "status": "proved",
+            "depth": 4,
+            "message": "temporal induction succeeded (length 4)",
+            "seconds": 3.54,
+            "trace_len": 0,
+            "stop_reason": "induction_proved",
+            "requested_depth": 10,
+            "returncode": 0,
+            "assumptions": {
+              "initial_state": "undefined",
+              "inputs": "defined",
+              "gold_x": "ignored",
+              "reset_at_step_1": {
+                "rst_n": 0
+              },
+              "reset_enable_constrained": false,
+              "proof_property": "outputs_and_shared_registers"
+            },
+            "attempts": []
+          }
+        ]
+      },
+      "seconds": 3.91
+    }
+  }
+]

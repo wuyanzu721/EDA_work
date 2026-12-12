@@ -21,16 +21,24 @@ from .vcd import parse_vcd
 class FormalResult:
     def __init__(self, kind):
         self.kind = kind            # 'comb' | 'seq'
-        self.status = "unknown"     # proved | bounded | cex | unknown | error | skipped
+        self.status = "unknown"     # proved | bounded | cex | timeout | unknown | error | skipped
         self.depth = 0
         self.trace = None           # list of {port: int} per step (inputs), for replay
         self.message = ""
         self.seconds = 0.0
+        self.stop_reason = ""
+        self.requested_depth = 0
+        self.returncode = None
+        self.assumptions = {}
+        self.attempts = []
 
     def to_dict(self):
         return {"kind": self.kind, "status": self.status, "depth": self.depth,
                 "message": self.message[-600:], "seconds": round(self.seconds, 2),
-                "trace_len": len(self.trace) if self.trace else 0}
+                "trace_len": len(self.trace) if self.trace else 0,
+                "stop_reason": self.stop_reason, "requested_depth": self.requested_depth,
+                "returncode": self.returncode, "assumptions": self.assumptions,
+                "attempts": self.attempts}
 
 
 def _load_design_cmds(files, top, name, seq):
@@ -148,44 +156,92 @@ def prove_comb(cfg, gold_files, opt_files, top, info, workdir, timeout=120):
     return res
 
 
-def prove_seq(cfg, gold_files, opt_files, top, info, workdir, depth=24, timeout=180):
+def _prove_seq(cfg, gold_files, opt_files, top, info, workdir, depth=24, timeout=180,
+               strengthen=False):
     res = FormalResult("seq")
+    res.requested_depth = depth
     os.makedirs(workdir, exist_ok=True)
     if len(info.clocks) > 1:
         res.status = "skipped"
+        res.stop_reason = "unsupported_multiclock"
         res.message = "multi-clock design: formal proof unsupported"
         return res
     vcd = os.path.join(workdir, "cex.vcd")
     script = miter_script(gold_files, opt_files, top, seq=True, ignore_x=True, modern=cfg.modern_yosys())
+    if strengthen:
+        # Add state correspondence to the PROPERTY, never to the assumptions.
+        # Both the base case and induction must prove it. Original outputs remain
+        # compared. A failed stronger property is not an output counterexample.
+        script = script.replace("miter -equiv", "expose -shared -dff gold gate; miter -equiv", 1)
     sets = []
     resets = dict(info.sync_resets)
     resets.update(info.async_resets)
     for r, lvl in resets.items():
         sets.append(f"-set-at 1 in_{r} {lvl}")
+    res.assumptions = {"initial_state": "undefined", "inputs": "defined",
+                       "gold_x": "ignored", "reset_at_step_1": resets,
+                       "reset_enable_constrained": False}
+    res.assumptions["proof_property"] = ("outputs_and_shared_registers" if strengthen else "outputs")
     tlim = max(10, int(timeout))
     script += (f"sat -tempinduct -prove trigger 0 -seq 1 -maxsteps {depth} -set-init-undef "
                f"-enable_undef -set-def-inputs {' '.join(sets)} -timeout {tlim} "
                f"-dump_vcd {_q(vcd)} miter")
+    write_text(os.path.join(workdir, "formal_seq.ys"), script + "\n")
     rc, out, err, sec = run_cmd([cfg.yosys, "-p", script], timeout=timeout + 60)
+    res.returncode = rc
     res.seconds = sec
     log = out + err
     write_text(os.path.join(workdir, "formal_seq.log"), log)
     proven_base = [int(x) for x in re.findall(r"Base case for induction length (\d+) proven", log)]
     res.depth = max(proven_base) if proven_base else 0
-    if "Induction step proven: SUCCESS" in log:
+    # Preserve completed base checks, but never hide an interrupted/failed tool
+    # invocation behind bounded evidence (the legacy bounded policy accepts it).
+    if "[TIMEOUT]" in log or re.search(r"(?:timed out|timeout occurred|TIMEOUT!)", log, re.I):
+        res.status = "timeout"
+        res.stop_reason = "timeout"
+        res.message = f"solver timed out; completed base depth {res.depth}; no complete proof"
+    elif rc != 0 or re.search(r"^ERROR:", log, re.M):
+        res.status = "error"
+        res.stop_reason = "tool_error"
+        res.message = tail(log, 800)
+    elif "Induction step proven: SUCCESS" in log:
         res.status = "proved"
+        res.stop_reason = "induction_proved"
         res.message = f"temporal induction succeeded (length {res.depth})"
     elif "model found for base case: FAIL" in log:
         res.status = "cex"
+        res.stop_reason = "base_counterexample"
         res.trace = _parse_trace(vcd, info.inputs())
         res.message = f"counter-example after {len(res.trace or [])} cycles"
-    elif res.depth > 0:
+    elif res.depth > 0 and "Reached maximum number of time steps" in log:
         res.status = "bounded"
+        res.stop_reason = "depth_limit"
         res.message = f"no counter-example within {res.depth} cycles (induction inconclusive)"
-    elif rc != 0:
-        res.status = "error"
-        res.message = tail(log, 800)
     else:
         res.status = "unknown"
-        res.message = tail(log, 400)
+        res.stop_reason = "inconclusive"
+        res.message = f"no terminal proof result; completed base depth {res.depth}; " + tail(log, 400)
     return res
+
+
+def prove_seq(cfg, gold_files, opt_files, top, info, workdir, depth=24, timeout=180):
+    """Try a stronger inductive invariant, then the original output property.
+
+    State matching can be too strong for re-encoded designs. Only a complete
+    strengthened proof is decisive; all other outcomes fall back, including
+    counterexamples to internal correspondence. No extra input constraint is used.
+    """
+    if len(info.clocks) > 1:
+        return _prove_seq(cfg, gold_files, opt_files, top, info, workdir, depth, timeout)
+    strong = _prove_seq(cfg, gold_files, opt_files, top, info,
+                        os.path.join(workdir, "state_invariant"), min(depth, 10),
+                        min(timeout, 20), strengthen=True)
+    attempt = strong.to_dict()
+    if strong.status == "proved":
+        strong.message = "outputs and shared register relation: " + strong.message
+        strong.attempts = [attempt]
+        return strong
+    result = _prove_seq(cfg, gold_files, opt_files, top, info, workdir, depth, timeout)
+    result.attempts = [attempt, result.to_dict()]
+    result.seconds += strong.seconds
+    return result

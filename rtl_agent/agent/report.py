@@ -20,7 +20,10 @@ def _metrics(r):
     if r is None:
         return {"area": None, "delay": None, "depth": None, "seq_area": None, "ltp": None}
     d = {"area": r.area, "delay": getattr(r, "delay", r.ltp), "depth": getattr(r, "depth", r.ltp),
-         "seq_area": getattr(r, "seq_area", None), "ltp": r.ltp}
+         "seq_area": getattr(r, "seq_area", None), "ltp": r.ltp,
+         "unmapped": getattr(r, "unmapped", []),
+         "area_from_cells": getattr(r, "area_from_cells", None),
+         "artifacts": getattr(r, "artifacts", None)}
     alt = getattr(r, "alt", None)
     if alt is not None:
         d["synth_flow"] = {"area": alt.area, "delay": alt.delay, "depth": alt.depth, "seq_area": alt.seq_area}

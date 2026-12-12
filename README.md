@@ -1,5 +1,9 @@
 # EDA_work：基于大模型与 Yosys 闭环的 RTL 自动优化 Agent
 
+**2026-12-12 实验分支** · [项目复盘、八题进展与下一步](rtl_agent/docs/optimization-review.md) · [case7、case8 同环境复测记录](rtl_agent/proposals/comparison.json)
+
+新增的 RTL 候选放在 [proposals](rtl_agent/proposals/)，与下方原交付报告和历史成绩分开保存。
+
 > 课程大作业：搭建一个 Agent 系统，对输入 RTL 进行**全自动优化**。综合后需满足延时要求，并使面积尽可能小。
 > **最终验收口径（老师 2026-12 说明）**：用 Yosys 做完整的面积与时序测评——**面积含寄存器**，**延时为最长路径延时**。本项目默认即按此口径优化与验收（`--metric full`，Yosys 0.70）。
 > 完整方案报告（PDF）：[`rtl_agent/docs/report/report.pdf`](rtl_agent/docs/report/report.pdf)

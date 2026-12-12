@@ -99,6 +99,19 @@ class Config:
         self.llm_thinking = _pick("LLM_THINKING", files, default="off").lower()
         self.llm_timeout = int(_pick("LLM_TIMEOUT", files, default="300"))
         self.llm_max_tokens = int(_pick("LLM_MAX_TOKENS", files, default="12000"))
+        self.llm_max_attempts = int(_pick("LLM_MAX_ATTEMPTS", files, default="4"))
+        if not 1 <= self.llm_max_attempts <= 10:
+            raise ValueError("LLM_MAX_ATTEMPTS must be between 1 and 10 (includes first request)")
+        self.llm_prices = {}
+        for kind in ("INPUT", "CACHED", "OUTPUT"):
+            value = _pick(f"LLM_PRICE_{kind}_PER_MILLION", files)
+            if value:
+                import math
+                price = float(value)
+                if not math.isfinite(price) or price < 0:
+                    raise ValueError(f"Invalid LLM_PRICE_{kind}_PER_MILLION")
+                self.llm_prices[kind.lower()] = price
+        self.llm_currency = _pick("LLM_PRICE_CURRENCY", files, default="unspecified")
         self.jobs = max(1, int(_pick("RTL_AGENT_JOBS", files, default=str(min(8, os.cpu_count() or 4)))))
 
     def yosys_version(self):

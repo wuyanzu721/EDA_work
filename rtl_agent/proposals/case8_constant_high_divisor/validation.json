@@ -1,0 +1,866 @@
+{
+  "additional_checks": [
+    {
+      "name": "selected",
+      "verify": {
+        "ok": true,
+        "relaxed": false,
+        "stage": "done",
+        "message": "",
+        "mismatch": null,
+        "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: directed.v, case8_tb.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 10))",
+        "sim": {
+          "ok": true,
+          "relaxed_ok": false,
+          "course_passed": [
+            "course-tb:directed.v",
+            "course-tb:case8_tb.v"
+          ],
+          "error": "",
+          "mismatch": null,
+          "bad_outputs": [],
+          "n_vectors": 15000,
+          "seconds": 0.1
+        },
+        "formal": {
+          "kind": "seq",
+          "status": "proved",
+          "depth": 10,
+          "message": "outputs and shared register relation: temporal induction succeeded (length 10)",
+          "seconds": 3.98,
+          "trace_len": 0,
+          "stop_reason": "induction_proved",
+          "requested_depth": 10,
+          "returncode": 0,
+          "assumptions": {
+            "initial_state": "undefined",
+            "inputs": "defined",
+            "gold_x": "ignored",
+            "reset_at_step_1": {
+              "rst": 1
+            },
+            "reset_enable_constrained": false,
+            "proof_property": "outputs_and_shared_registers"
+          },
+          "attempts": [
+            {
+              "kind": "seq",
+              "status": "proved",
+              "depth": 10,
+              "message": "temporal induction succeeded (length 10)",
+              "seconds": 3.98,
+              "trace_len": 0,
+              "stop_reason": "induction_proved",
+              "requested_depth": 10,
+              "returncode": 0,
+              "assumptions": {
+                "initial_state": "undefined",
+                "inputs": "defined",
+                "gold_x": "ignored",
+                "reset_at_step_1": {
+                  "rst": 1
+                },
+                "reset_enable_constrained": false,
+                "proof_property": "outputs_and_shared_registers"
+              },
+              "attempts": []
+            }
+          ]
+        },
+        "seconds": 4.26
+      }
+    },
+    {
+      "name": "constant_one",
+      "verify": {
+        "ok": true,
+        "relaxed": false,
+        "stage": "done",
+        "message": "",
+        "mismatch": null,
+        "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: directed.v, case8_tb.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 10))",
+        "sim": {
+          "ok": true,
+          "relaxed_ok": false,
+          "course_passed": [
+            "course-tb:directed.v",
+            "course-tb:case8_tb.v"
+          ],
+          "error": "",
+          "mismatch": null,
+          "bad_outputs": [],
+          "n_vectors": 15000,
+          "seconds": 0.1
+        },
+        "formal": {
+          "kind": "seq",
+          "status": "proved",
+          "depth": 10,
+          "message": "outputs and shared register relation: temporal induction succeeded (length 10)",
+          "seconds": 4.29,
+          "trace_len": 0,
+          "stop_reason": "induction_proved",
+          "requested_depth": 10,
+          "returncode": 0,
+          "assumptions": {
+            "initial_state": "undefined",
+            "inputs": "defined",
+            "gold_x": "ignored",
+            "reset_at_step_1": {
+              "rst": 1
+            },
+            "reset_enable_constrained": false,
+            "proof_property": "outputs_and_shared_registers"
+          },
+          "attempts": [
+            {
+              "kind": "seq",
+              "status": "proved",
+              "depth": 10,
+              "message": "temporal induction succeeded (length 10)",
+              "seconds": 4.29,
+              "trace_len": 0,
+              "stop_reason": "induction_proved",
+              "requested_depth": 10,
+              "returncode": 0,
+              "assumptions": {
+                "initial_state": "undefined",
+                "inputs": "defined",
+                "gold_x": "ignored",
+                "reset_at_step_1": {
+                  "rst": 1
+                },
+                "reset_enable_constrained": false,
+                "proof_property": "outputs_and_shared_registers"
+              },
+              "attempts": []
+            }
+          ]
+        },
+        "seconds": 4.59
+      }
+    },
+    {
+      "name": "bad_constant_zero",
+      "verify": {
+        "ok": false,
+        "relaxed": false,
+        "stage": "sim",
+        "message": "simulation mismatch on ['result']",
+        "mismatch": {
+          "kind": "value",
+          "time": 295000,
+          "signal": "result",
+          "gold": "1001110000000001",
+          "opt": "1110000000000",
+          "inputs": {
+            "clk": "1",
+            "rst": "0",
+            "dividend": "1100110",
+            "divisor": "10100",
+            "sign": "1",
+            "opn_valid": "0",
+            "res_ready": "0"
+          },
+          "inputs_prev": {
+            "clk": "0",
+            "rst": "0",
+            "dividend": "1100110",
+            "divisor": "10100",
+            "sign": "1",
+            "opn_valid": "0",
+            "res_ready": "0"
+          },
+          "outputs_gold": {
+            "result": "1001110000000001"
+          },
+          "outputs_opt": {
+            "result": "1110000000000"
+          },
+          "stimulus": "reset_first",
+          "cycle": 29,
+          "more": [
+            {
+              "time": 312000,
+              "inputs": {
+                "clk": "0",
+                "rst": "0",
+                "dividend": "1100110",
+                "divisor": "10100",
+                "sign": "0",
+                "opn_valid": "0",
+                "res_ready": "0"
+              },
+              "outputs_gold": {
+                "res_valid": "1",
+                "result": "110010000000001"
+              },
+              "outputs_opt": {
+                "res_valid": "1",
+                "result": "1110010000000000"
+              },
+              "cycle": 31
+            },
+            {
+              "time": 322000,
+              "inputs": {
+                "clk": "0",
+                "rst": "0",
+                "dividend": "11111111",
+                "divisor": "10100",
+                "sign": "1",
+                "opn_valid": "0",
+                "res_ready": "0"
+              },
+              "outputs_gold": {
+                "res_valid": "1",
+                "result": "1001110000000001"
+              },
+              "outputs_opt": {
+                "res_valid": "1",
+                "result": "1110000000000"
+              },
+              "cycle": 32
+            }
+          ]
+        },
+        "evidence": "sim: 5000 vectors/cycles strict-VCD FAIL",
+        "sim": {
+          "ok": false,
+          "relaxed_ok": false,
+          "course_passed": [],
+          "error": "",
+          "mismatch": {
+            "kind": "value",
+            "time": 295000,
+            "signal": "result",
+            "gold": "1001110000000001",
+            "opt": "1110000000000",
+            "inputs": {
+              "clk": "1",
+              "rst": "0",
+              "dividend": "1100110",
+              "divisor": "10100",
+              "sign": "1",
+              "opn_valid": "0",
+              "res_ready": "0"
+            },
+            "inputs_prev": {
+              "clk": "0",
+              "rst": "0",
+              "dividend": "1100110",
+              "divisor": "10100",
+              "sign": "1",
+              "opn_valid": "0",
+              "res_ready": "0"
+            },
+            "outputs_gold": {
+              "result": "1001110000000001"
+            },
+            "outputs_opt": {
+              "result": "1110000000000"
+            },
+            "stimulus": "reset_first",
+            "cycle": 29,
+            "more": [
+              {
+                "time": 312000,
+                "inputs": {
+                  "clk": "0",
+                  "rst": "0",
+                  "dividend": "1100110",
+                  "divisor": "10100",
+                  "sign": "0",
+                  "opn_valid": "0",
+                  "res_ready": "0"
+                },
+                "outputs_gold": {
+                  "res_valid": "1",
+                  "result": "110010000000001"
+                },
+                "outputs_opt": {
+                  "res_valid": "1",
+                  "result": "1110010000000000"
+                },
+                "cycle": 31
+              },
+              {
+                "time": 322000,
+                "inputs": {
+                  "clk": "0",
+                  "rst": "0",
+                  "dividend": "11111111",
+                  "divisor": "10100",
+                  "sign": "1",
+                  "opn_valid": "0",
+                  "res_ready": "0"
+                },
+                "outputs_gold": {
+                  "res_valid": "1",
+                  "result": "1001110000000001"
+                },
+                "outputs_opt": {
+                  "res_valid": "1",
+                  "result": "1110000000000"
+                },
+                "cycle": 32
+              }
+            ]
+          },
+          "bad_outputs": [
+            "result"
+          ],
+          "n_vectors": 5000,
+          "seconds": 0.02
+        },
+        "formal": null,
+        "seconds": 0.13
+      }
+    }
+  ],
+  "measurements": [
+    {
+      "baseline": {
+        "ok": true,
+        "metric": "full",
+        "area": 421.61,
+        "delay": 506.95,
+        "depth": 11,
+        "seq_area": 149.226,
+        "hier_area": null,
+        "ltp": 91,
+        "cells": {
+          "INV_X1": 26,
+          "NAND3_X1": 10,
+          "NOR2_X1": 14,
+          "OAI22_X1": 5,
+          "AOI22_X1": 3,
+          "AND2_X1": 15,
+          "OAI21_X1": 8,
+          "XNOR2_X1": 26,
+          "AOI221_X1": 7,
+          "AOI211_X1": 11,
+          "AOI21_X1": 18,
+          "NAND2_X1": 25,
+          "NOR3_X1": 3,
+          "MUX2_X1": 25,
+          "XOR2_X1": 10,
+          "OAI222_X1": 7,
+          "AND3_X1": 2,
+          "OR2_X1": 5,
+          "NAND4_X1": 1,
+          "OR3_X1": 4,
+          "DFF_X1": 33
+        },
+        "n_ff": 33,
+        "ltp_path": [
+          "\\SR[9]",
+          "$auto$rtlil.cc:3492:MuxGate$1733"
+        ],
+        "unknown_area_cells": [],
+        "unmapped": [],
+        "error": "",
+        "seconds": 0.26,
+        "alt": {
+          "ok": true,
+          "metric": "full",
+          "area": 404.586,
+          "delay": 523.49,
+          "depth": 11,
+          "seq_area": 149.226,
+          "hier_area": null,
+          "ltp": 94,
+          "cells": {
+            "AND2_X1": 7,
+            "OAI21_X1": 11,
+            "INV_X1": 20,
+            "OAI211_X1": 5,
+            "XOR2_X1": 16,
+            "OAI22_X1": 7,
+            "NAND2_X1": 21,
+            "AOI21_X1": 22,
+            "XNOR2_X1": 22,
+            "MUX2_X1": 12,
+            "AOI222_X1": 4,
+            "NOR2_X1": 25,
+            "NOR3_X1": 9,
+            "AND3_X1": 4,
+            "NOR4_X1": 1,
+            "AOI22_X1": 11,
+            "AOI221_X1": 2,
+            "NAND3_X1": 5,
+            "OR2_X1": 10,
+            "OR3_X1": 2,
+            "AOI211_X1": 3,
+            "NAND4_X1": 1,
+            "DFF_X1": 33
+          },
+          "n_ff": 33,
+          "ltp_path": [
+            "\\NEG_DIVISOR[0]",
+            "$auto$rtlil.cc:3492:MuxGate$1191"
+          ],
+          "unknown_area_cells": [],
+          "unmapped": [],
+          "error": "",
+          "seconds": 0.26,
+          "alt": null,
+          "area_from_cells": 404.586
+        },
+        "area_from_cells": 421.61
+      },
+      "candidate": {
+        "ok": true,
+        "metric": "full",
+        "area": 406.448,
+        "delay": 468.69,
+        "depth": 11,
+        "seq_area": 144.704,
+        "hier_area": null,
+        "ltp": 92,
+        "cells": {
+          "INV_X1": 17,
+          "NAND3_X1": 10,
+          "NOR2_X1": 23,
+          "NAND2_X1": 24,
+          "OAI21_X1": 10,
+          "OAI22_X1": 2,
+          "AOI22_X1": 2,
+          "AOI21_X1": 17,
+          "AND2_X1": 6,
+          "NOR4_X1": 2,
+          "NOR3_X1": 4,
+          "MUX2_X1": 25,
+          "XNOR2_X1": 26,
+          "XOR2_X1": 11,
+          "AOI222_X1": 6,
+          "OAI211_X1": 1,
+          "AOI221_X1": 6,
+          "AOI211_X1": 12,
+          "AND3_X1": 2,
+          "OR2_X1": 5,
+          "OR3_X1": 3,
+          "DFF_X1": 32
+        },
+        "n_ff": 32,
+        "ltp_path": [
+          "\\SR[10]",
+          "$auto$rtlil.cc:3492:MuxGate$1675"
+        ],
+        "unknown_area_cells": [],
+        "unmapped": [],
+        "error": "",
+        "seconds": 0.24,
+        "alt": {
+          "ok": true,
+          "metric": "full",
+          "area": 391.818,
+          "delay": 451.61,
+          "depth": 11,
+          "seq_area": 144.704,
+          "hier_area": null,
+          "ltp": 91,
+          "cells": {
+            "AND3_X1": 1,
+            "OR2_X1": 6,
+            "NOR2_X1": 25,
+            "XNOR2_X1": 24,
+            "MUX2_X1": 12,
+            "AOI222_X1": 7,
+            "NAND2_X1": 22,
+            "INV_X1": 19,
+            "AOI21_X1": 18,
+            "XOR2_X1": 17,
+            "NOR3_X1": 11,
+            "NAND3_X1": 6,
+            "AOI22_X1": 9,
+            "OAI21_X1": 9,
+            "AND2_X1": 7,
+            "OAI22_X1": 8,
+            "OAI211_X1": 4,
+            "NAND4_X1": 1,
+            "OAI221_X1": 1,
+            "AOI211_X1": 3,
+            "DFF_X1": 32
+          },
+          "n_ff": 32,
+          "ltp_path": [
+            "\\SR[8]",
+            "$auto$rtlil.cc:3492:MuxGate$1186"
+          ],
+          "unknown_area_cells": [],
+          "unmapped": [],
+          "error": "",
+          "seconds": 0.24,
+          "alt": null,
+          "area_from_cells": 391.818
+        },
+        "area_from_cells": 406.448
+      },
+      "robust": true,
+      "constant_one": {
+        "ok": true,
+        "metric": "full",
+        "area": 406.448,
+        "delay": 468.69,
+        "depth": 11,
+        "seq_area": 144.704,
+        "hier_area": null,
+        "ltp": 92,
+        "cells": {
+          "INV_X1": 17,
+          "NAND3_X1": 10,
+          "NOR2_X1": 23,
+          "NAND2_X1": 24,
+          "OAI21_X1": 10,
+          "OAI22_X1": 2,
+          "AOI22_X1": 2,
+          "AOI21_X1": 17,
+          "AND2_X1": 6,
+          "NOR4_X1": 2,
+          "NOR3_X1": 4,
+          "MUX2_X1": 25,
+          "XNOR2_X1": 26,
+          "XOR2_X1": 11,
+          "AOI222_X1": 6,
+          "OAI211_X1": 1,
+          "AOI221_X1": 6,
+          "AOI211_X1": 12,
+          "AND3_X1": 2,
+          "OR2_X1": 5,
+          "OR3_X1": 3,
+          "DFF_X1": 32
+        },
+        "n_ff": 32,
+        "ltp_path": [
+          "\\SR[10]",
+          "$auto$rtlil.cc:3492:MuxGate$1668"
+        ],
+        "unknown_area_cells": [],
+        "unmapped": [],
+        "error": "",
+        "seconds": 0.26,
+        "alt": {
+          "ok": true,
+          "metric": "full",
+          "area": 393.414,
+          "delay": 451.53,
+          "depth": 11,
+          "seq_area": 144.704,
+          "hier_area": null,
+          "ltp": 93,
+          "cells": {
+            "OAI21_X1": 13,
+            "AOI21_X1": 24,
+            "OR2_X1": 6,
+            "XNOR2_X1": 25,
+            "NAND2_X1": 22,
+            "NOR2_X1": 27,
+            "XOR2_X1": 13,
+            "MUX2_X1": 12,
+            "AOI222_X1": 7,
+            "AND2_X1": 6,
+            "INV_X1": 19,
+            "NOR3_X1": 9,
+            "NAND4_X1": 1,
+            "NAND3_X1": 6,
+            "AOI22_X1": 8,
+            "OAI22_X1": 6,
+            "AND3_X1": 2,
+            "OAI211_X1": 3,
+            "OAI221_X1": 1,
+            "AOI211_X1": 4,
+            "DFF_X1": 32
+          },
+          "n_ff": 32,
+          "ltp_path": [
+            "\\NEG_DIVISOR[0]",
+            "$auto$rtlil.cc:3492:MuxGate$1125"
+          ],
+          "unknown_area_cells": [],
+          "unmapped": [],
+          "error": "",
+          "seconds": 0.26,
+          "alt": null,
+          "area_from_cells": 393.414
+        },
+        "area_from_cells": 406.448
+      },
+      "constant_one_robust": true
+    },
+    {
+      "baseline": {
+        "ok": true,
+        "metric": "full",
+        "area": 421.61,
+        "delay": 506.95,
+        "depth": 11,
+        "seq_area": 149.226,
+        "hier_area": null,
+        "ltp": 91,
+        "cells": {
+          "INV_X1": 26,
+          "NAND3_X1": 10,
+          "NOR2_X1": 14,
+          "OAI22_X1": 5,
+          "AOI22_X1": 3,
+          "AND2_X1": 15,
+          "OAI21_X1": 8,
+          "XNOR2_X1": 26,
+          "AOI221_X1": 7,
+          "AOI211_X1": 11,
+          "AOI21_X1": 18,
+          "NAND2_X1": 25,
+          "NOR3_X1": 3,
+          "MUX2_X1": 25,
+          "XOR2_X1": 10,
+          "OAI222_X1": 7,
+          "AND3_X1": 2,
+          "OR2_X1": 5,
+          "NAND4_X1": 1,
+          "OR3_X1": 4,
+          "DFF_X1": 33
+        },
+        "n_ff": 33,
+        "ltp_path": [
+          "\\SR[9]",
+          "$auto$rtlil.cc:3492:MuxGate$1733"
+        ],
+        "unknown_area_cells": [],
+        "unmapped": [],
+        "error": "",
+        "seconds": 0.27,
+        "alt": {
+          "ok": true,
+          "metric": "full",
+          "area": 404.586,
+          "delay": 523.49,
+          "depth": 11,
+          "seq_area": 149.226,
+          "hier_area": null,
+          "ltp": 94,
+          "cells": {
+            "AND2_X1": 7,
+            "OAI21_X1": 11,
+            "INV_X1": 20,
+            "OAI211_X1": 5,
+            "XOR2_X1": 16,
+            "OAI22_X1": 7,
+            "NAND2_X1": 21,
+            "AOI21_X1": 22,
+            "XNOR2_X1": 22,
+            "MUX2_X1": 12,
+            "AOI222_X1": 4,
+            "NOR2_X1": 25,
+            "NOR3_X1": 9,
+            "AND3_X1": 4,
+            "NOR4_X1": 1,
+            "AOI22_X1": 11,
+            "AOI221_X1": 2,
+            "NAND3_X1": 5,
+            "OR2_X1": 10,
+            "OR3_X1": 2,
+            "AOI211_X1": 3,
+            "NAND4_X1": 1,
+            "DFF_X1": 33
+          },
+          "n_ff": 33,
+          "ltp_path": [
+            "\\NEG_DIVISOR[0]",
+            "$auto$rtlil.cc:3492:MuxGate$1191"
+          ],
+          "unknown_area_cells": [],
+          "unmapped": [],
+          "error": "",
+          "seconds": 0.27,
+          "alt": null,
+          "area_from_cells": 404.586
+        },
+        "area_from_cells": 421.61
+      },
+      "candidate": {
+        "ok": true,
+        "metric": "full",
+        "area": 406.448,
+        "delay": 468.69,
+        "depth": 11,
+        "seq_area": 144.704,
+        "hier_area": null,
+        "ltp": 92,
+        "cells": {
+          "INV_X1": 17,
+          "NAND3_X1": 10,
+          "NOR2_X1": 23,
+          "NAND2_X1": 24,
+          "OAI21_X1": 10,
+          "OAI22_X1": 2,
+          "AOI22_X1": 2,
+          "AOI21_X1": 17,
+          "AND2_X1": 6,
+          "NOR4_X1": 2,
+          "NOR3_X1": 4,
+          "MUX2_X1": 25,
+          "XNOR2_X1": 26,
+          "XOR2_X1": 11,
+          "AOI222_X1": 6,
+          "OAI211_X1": 1,
+          "AOI221_X1": 6,
+          "AOI211_X1": 12,
+          "AND3_X1": 2,
+          "OR2_X1": 5,
+          "OR3_X1": 3,
+          "DFF_X1": 32
+        },
+        "n_ff": 32,
+        "ltp_path": [
+          "\\SR[10]",
+          "$auto$rtlil.cc:3492:MuxGate$1675"
+        ],
+        "unknown_area_cells": [],
+        "unmapped": [],
+        "error": "",
+        "seconds": 0.24,
+        "alt": {
+          "ok": true,
+          "metric": "full",
+          "area": 391.818,
+          "delay": 451.61,
+          "depth": 11,
+          "seq_area": 144.704,
+          "hier_area": null,
+          "ltp": 91,
+          "cells": {
+            "AND3_X1": 1,
+            "OR2_X1": 6,
+            "NOR2_X1": 25,
+            "XNOR2_X1": 24,
+            "MUX2_X1": 12,
+            "AOI222_X1": 7,
+            "NAND2_X1": 22,
+            "INV_X1": 19,
+            "AOI21_X1": 18,
+            "XOR2_X1": 17,
+            "NOR3_X1": 11,
+            "NAND3_X1": 6,
+            "AOI22_X1": 9,
+            "OAI21_X1": 9,
+            "AND2_X1": 7,
+            "OAI22_X1": 8,
+            "OAI211_X1": 4,
+            "NAND4_X1": 1,
+            "OAI221_X1": 1,
+            "AOI211_X1": 3,
+            "DFF_X1": 32
+          },
+          "n_ff": 32,
+          "ltp_path": [
+            "\\SR[8]",
+            "$auto$rtlil.cc:3492:MuxGate$1186"
+          ],
+          "unknown_area_cells": [],
+          "unmapped": [],
+          "error": "",
+          "seconds": 0.24,
+          "alt": null,
+          "area_from_cells": 391.818
+        },
+        "area_from_cells": 406.448
+      },
+      "robust": true,
+      "constant_one": {
+        "ok": true,
+        "metric": "full",
+        "area": 406.448,
+        "delay": 468.69,
+        "depth": 11,
+        "seq_area": 144.704,
+        "hier_area": null,
+        "ltp": 92,
+        "cells": {
+          "INV_X1": 17,
+          "NAND3_X1": 10,
+          "NOR2_X1": 23,
+          "NAND2_X1": 24,
+          "OAI21_X1": 10,
+          "OAI22_X1": 2,
+          "AOI22_X1": 2,
+          "AOI21_X1": 17,
+          "AND2_X1": 6,
+          "NOR4_X1": 2,
+          "NOR3_X1": 4,
+          "MUX2_X1": 25,
+          "XNOR2_X1": 26,
+          "XOR2_X1": 11,
+          "AOI222_X1": 6,
+          "OAI211_X1": 1,
+          "AOI221_X1": 6,
+          "AOI211_X1": 12,
+          "AND3_X1": 2,
+          "OR2_X1": 5,
+          "OR3_X1": 3,
+          "DFF_X1": 32
+        },
+        "n_ff": 32,
+        "ltp_path": [
+          "\\SR[10]",
+          "$auto$rtlil.cc:3492:MuxGate$1668"
+        ],
+        "unknown_area_cells": [],
+        "unmapped": [],
+        "error": "",
+        "seconds": 0.23,
+        "alt": {
+          "ok": true,
+          "metric": "full",
+          "area": 393.414,
+          "delay": 451.53,
+          "depth": 11,
+          "seq_area": 144.704,
+          "hier_area": null,
+          "ltp": 93,
+          "cells": {
+            "OAI21_X1": 13,
+            "AOI21_X1": 24,
+            "OR2_X1": 6,
+            "XNOR2_X1": 25,
+            "NAND2_X1": 22,
+            "NOR2_X1": 27,
+            "XOR2_X1": 13,
+            "MUX2_X1": 12,
+            "AOI222_X1": 7,
+            "AND2_X1": 6,
+            "INV_X1": 19,
+            "NOR3_X1": 9,
+            "NAND4_X1": 1,
+            "NAND3_X1": 6,
+            "AOI22_X1": 8,
+            "OAI22_X1": 6,
+            "AND3_X1": 2,
+            "OAI211_X1": 3,
+            "OAI221_X1": 1,
+            "AOI211_X1": 4,
+            "DFF_X1": 32
+          },
+          "n_ff": 32,
+          "ltp_path": [
+            "\\NEG_DIVISOR[0]",
+            "$auto$rtlil.cc:3492:MuxGate$1125"
+          ],
+          "unknown_area_cells": [],
+          "unmapped": [],
+          "error": "",
+          "seconds": 0.23,
+          "alt": null,
+          "area_from_cells": 393.414
+        },
+        "area_from_cells": 406.448
+      },
+      "constant_one_robust": true
+    }
+  ],
+  "origin": "deterministic follow-up, no additional API call",
+  "gold_sha256": "d0bb171e8b6b701ca34c40328e8ab1be03995b659726f9c98f88db00796918df",
+  "candidate_sha256": "a82e4851117ae29a8c99b67564da9a9951c3d73c04604b436ac2aaec1c83a6b2",
+  "original_run_sha256": "488d8904bf5c47f90f76b9ee36d4e8a803554e85620038eb7adf17ed19923b08",
+  "export_note": "Removed trailing whitespace from archived RTL. Local synthesis artifact paths omitted."
+}

@@ -272,9 +272,11 @@ class BudgetTests(unittest.TestCase):
         self.assertEqual(optimizer.OptState.calls_left(st), 0)
 
     def test_output_token_setting_is_respected(self):
-        st = NS(cfg=NS(llm_max_tokens=1024), llm=Mock())
-        candidate = NS(messages=[], id="c01", strategy="test")
-        optimizer._call(st, candidate, thinking=False)
+        st = NS(cfg=NS(llm_max_tokens=1024), llm=Mock(), candidates=[], base=None)
+        candidate = optimizer.Candidate("c01", "test", strategy="test")
+        with tempfile.TemporaryDirectory() as root:
+            st.outdir = root
+            optimizer._call(st, candidate, thinking=False)
         self.assertEqual(st.llm.chat.call_args.kwargs["max_tokens"], 1024)
 
 
