@@ -72,11 +72,16 @@ def run(split, out, mode):
             raise RuntimeError((name, st.error or "alternate baseline failed"))
         final = st.final
         m = final.synth if final else st.base
-        if final and (not m.alt or not m.alt.ok or not st.final_verify or not st.final_verify.ok):
+        if final and (not m.alt or not m.alt.ok or not st.final_verify or not st.final_verify.ok
+                      or st.final_tier != "strict" or st.final_verify.formal.status != "proved"):
             raise RuntimeError((name, "missing verification/alternate flow"))
+        if st.usage.logical_calls:
+            raise RuntimeError((name, "unexpected API call"))
         row = dict(name=name, mode=mode, split=split, sha256=hashlib.sha256(gold.read_bytes()).hexdigest(),
                    base=metrics(st.base), result=metrics(m), count=len(st.candidates),
-                   chosen=final.origin if final else None, robust=bool(final and robust_gain(m, st.base)),
+                   chosen=final.origin if final else None, parent=final.parent if final else None,
+                   children=sum(bool(c.parent) for c in st.candidates),
+                   robust=bool(final and robust_gain(m, st.base)),
                    verification=st.final_verify.evidence() if final else None,
                    seconds=round(time.monotonic()-start, 3))
         rows.append(row)
@@ -88,6 +93,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("split", choices=("dev", "held"))
     parser.add_argument("out", type=Path)
-    parser.add_argument("--mode", default="base", choices=("base", "single", "frontier"))
+    parser.add_argument("--mode", default="base", choices=("base", "first", "single", "frontier"))
     args = parser.parse_args()
     run(args.split, args.out, args.mode)

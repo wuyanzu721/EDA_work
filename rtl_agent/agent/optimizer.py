@@ -852,13 +852,14 @@ def node_finalize(st):
 
 
 def build_graph():
-    from . import decision
+    from . import decision, transfer_search
     g = StateGraph("rtl-opt")
     g.add_node("decision", lambda st: decision.run(st, node_evaluate))
     g.add_edge("decision", "finalize")
     g.add_node("setup", node_setup)
     g.add_node("arithmetic", node_arithmetic)
     g.add_node("evaluate_arithmetic", node_evaluate)
+    g.add_node("transfer_search", lambda st: transfer_search.run(st, node_evaluate))
     g.add_node("generate", node_generate)
     g.add_node("evaluate", node_evaluate)
     g.add_node("repair", node_repair)
@@ -880,7 +881,14 @@ def build_graph():
         return "arithmetic" if s.budget.arithmetic else after_arithmetic(s)
     g.add_conditional_edges("setup", after_setup)
     g.add_edge("arithmetic", "evaluate_arithmetic")
-    g.add_conditional_edges("evaluate_arithmetic", after_arithmetic)
+    def after_first_pass(s):
+        if (getattr(s.cfg, "transfer_search", "base") in ("first", "single", "frontier")
+                and s.budget.metric == "full" and s.budget.accept == "proved"
+                and not s.budget.allow_relaxed and (s.budget.max_calls == 0 or s.budget.call_limit == 0)):
+            return "transfer_search"
+        return after_arithmetic(s)
+    g.add_conditional_edges("evaluate_arithmetic", after_first_pass)
+    g.add_conditional_edges("transfer_search", after_arithmetic)
     g.add_edge("generate", "evaluate")
     g.add_conditional_edges("evaluate", route_after_evaluate)
     g.add_edge("repair", "evaluate")
