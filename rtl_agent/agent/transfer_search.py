@@ -14,8 +14,7 @@ CHILD_LIMIT = 8
 PARENT_LIMIT = 3
 
 
-def _local(code, nets):
-    # Entire continuous RHS only. Reorder terms without changing assignment width.
+def _rotations(code, nets):
     name = f"({IDENT})"
     prefix = rf"\bassign\s+{name}\s*=\s*"
     # A double-width word supports a rotate with a single shifter. Preserve
@@ -36,6 +35,12 @@ def _local(code, nets):
             yield "rotate_limit", match.span(2), f"({count} < {w+1}) ? {word} : {w}'b0"
         else:
             yield "rotate", match.span(2), word
+
+
+def _local(code, nets):
+    name = f"({IDENT})"
+    prefix = rf"\bassign\s+{name}\s*=\s*"
+    yield from _rotations(code, nets)
     for match in re.finditer(prefix + rf"({name}\s*\+\s*{name}\s*\+\s*{name})\s*;", code):
         dst, _, a, b, c = match.groups()
         widths = {_width(nets, x) for x in (dst, a, b, c)}
@@ -66,14 +71,19 @@ def _local(code, nets):
                 yield "branch_order", match.span(1), expr
 
 
-def edits(src):
+def edits(src, rotate_only=False):
+    if rotate_only and (">>" not in src or "<<" not in src):
+        return
     code = mask_comments(src)
     if (len(re.findall(r"\bmodule\b", code)) != 1 or
             re.search(r"\b(?:signed|function|task|generate|genvar)\b|\\|\x60", code)):
         return
     nets = _declarations(code)
-    for label, (lo, hi), replacement in _local(code, nets):
+    generate = _rotations if rotate_only else _local
+    for label, (lo, hi), replacement in generate(code, nets):
         yield label, src[:lo] + replacement + src[hi:]
+    if rotate_only:
+        return
     choices = _increments(src)
     for k, text in choices.get("increment", []):
         yield "increment_" + k, text

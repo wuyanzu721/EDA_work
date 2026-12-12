@@ -136,11 +136,15 @@ def main(argv=None):
     ap.add_argument("--budget", choices=["quick", "normal", "high"], default="quick")
     ap.add_argument("--resynth", choices=["off", "full", "fallback"], default="off")
     ap.add_argument("--no-arithmetic", action="store_true")
-    ap.add_argument("--transfer-search", choices=["base", "first", "single", "frontier"], default="base")
+    ap.add_argument("--transfer-search", choices=["base", "rotate", "first", "single", "frontier"],
+                    help="base reproduces prior arithmetic search, rotate is the new strict default")
     ap.add_argument("--out", help="new directory; existing directory is refused")
     ap.add_argument("--inputs", nargs="+", help="experiment directories for compare")
     args = ap.parse_args(argv)
-    if args.transfer_search != "base" and (
+    if args.transfer_search is None:
+        args.transfer_search = ("rotate" if args.mode in ("offline", "ai") and args.policy == "default"
+                                and not args.no_arithmetic else "base")
+    if args.transfer_search in ("first", "single", "frontier") and (
             args.mode != "offline" or args.policy != "default" or args.no_arithmetic or args.resynth != "off"):
         ap.error("transfer search requires ordinary offline arithmetic search without resynthesis")
     if args.policy != 'default':

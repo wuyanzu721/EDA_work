@@ -225,6 +225,14 @@ def node_arithmetic(st):
                           f"Estimated register bits saved: {evidence['estimated_saved_bits']}.")
                 st.pending.append(c)
         else:
+            if getattr(st.cfg, "transfer_search", "rotate") == "rotate":
+                from itertools import islice
+                from .transfer_search import edits
+                for strategy, text in islice(edits(st.src, rotate_only=True), 4):
+                    c = st.new_cand(f"arithmetic:{strategy}", strategy="arithmetic")
+                    c.text = text
+                    c.plan = "Use a doubled word for rotate-right, preserving Z conversion and oversized counts."
+                    st.pending.append(c)
             for strategy, text in high_zero(st):
                 c = st.new_cand(f"arithmetic:high_zero_{strategy}", strategy="arithmetic")
                 c.text = text

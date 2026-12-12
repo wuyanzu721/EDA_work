@@ -93,6 +93,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("split", choices=("dev", "held"))
     parser.add_argument("out", type=Path)
-    parser.add_argument("--mode", default="base", choices=("base", "first", "single", "frontier"))
+    parser.add_argument("--mode", default="rotate", choices=("base", "rotate", "first", "single", "frontier"))
     args = parser.parse_args()
     run(args.split, args.out, args.mode)

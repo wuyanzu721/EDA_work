@@ -79,6 +79,12 @@ class TransferTests(unittest.TestCase):
                     src.replace("assign y", "// assign y"), src + "module extra; endmodule"):
             self.assertFalse(list(search.edits(bad)))
 
+    def test_default_scope(self):
+        for name, src in designs("dev"):
+            proposals = list(search.edits(src, rotate_only=True))
+            self.assertEqual(bool(proposals), name.startswith("rotate_"))
+            self.assertTrue(all(label.startswith("rotate") for label, _ in proposals))
+
     @unittest.skipUnless(shutil.which("iverilog") and shutil.which("vvp"), "needs Icarus")
     def test_rotate_all_four_state_inputs(self):
         # Includes high impedance at count zero, unknown counts and count > width.
