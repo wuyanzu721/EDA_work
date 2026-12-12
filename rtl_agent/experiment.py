@@ -51,6 +51,7 @@ def make_manifest(cfg, args, out, cases):
             z.write(ROOT / rel, rel)
     return {"schema_version": 1, "mode": args.mode, "feedback": args.feedback,
             "rewrite_mode": args.rewrite, "guidance": getattr(args,'guidance','off'), "platform": platform.platform(),
+            "decision_policy": args.policy,
             "model": cfg.llm_model if args.mode == "ai" else None,
             "endpoint": cfg.llm_base if args.mode == "ai" else None,
             "max_calls_per_case": args.max_calls if args.mode == "ai" else 0,
@@ -127,6 +128,8 @@ def main(argv=None):
     ap.add_argument("--model", default=None)
     ap.add_argument("--rewrite", choices=["whole", "local", "blocks", "blocks-json", "blocks-tool", "expressions-tool", "comb-tool"], default="whole")
     ap.add_argument('--guidance', choices=['off','on','scoped','pipeline'], default='off')
+    ap.add_argument('--policy', choices=['default', 'fixed', 'direct', 'tools', 'hybrid'], default='default',
+                    help='experimental policies replace the ordinary search graph for comparison')
     ap.add_argument("--max-calls", type=int, default=2)
     ap.add_argument("--max-attempts", type=int, default=2)
     ap.add_argument("--budget", choices=["quick", "normal", "high"], default="quick")
@@ -135,6 +138,11 @@ def main(argv=None):
     ap.add_argument("--out", help="new directory; existing directory is refused")
     ap.add_argument("--inputs", nargs="+", help="experiment directories for compare")
     args = ap.parse_args(argv)
+    if args.policy != 'default':
+        expected = 'offline' if args.policy == 'fixed' else 'ai'
+        if (args.mode != expected or args.guidance != 'off' or args.rewrite != 'whole'
+                or args.no_arithmetic or args.feedback != 'on' or args.resynth != 'off'):
+            ap.error(f'{args.policy} requires {expected} with default search flags')
     if args.guidance in ('on','scoped') and args.rewrite != 'blocks-tool':
         ap.error('evidence guidance currently supports the frozen blocks-tool interface only')
     if args.guidance == 'pipeline' and args.rewrite != 'whole':
@@ -164,7 +172,7 @@ def main(argv=None):
         write_json(str(out / "conditions.json"), manifests)
         differences = [k for k in ("source_sha256", "liberty_sha256", "yosys", "model", "feedback", "rewrite_mode", "guidance",
                                    "max_calls_per_case", "max_attempts_per_call", "budget", "resynth",
-                                   "arithmetic", "inputs", "comb_unknown_inputs")
+                                   "arithmetic", "inputs", "comb_unknown_inputs", "decision_policy")
                        if any(m.get(k) != manifests[0].get(k) for m in manifests[1:])]
         write_json(str(out / "comparison-notes.json"), {
             "differing_conditions": differences,
@@ -177,6 +185,7 @@ def main(argv=None):
         overrides["LLM_MODEL"] = args.model
     cfg = Config(overrides=overrides)
     cfg.rewrite_mode = args.rewrite
+    cfg.decision_policy = args.policy
     cfg.evidence_guidance = args.guidance in ('on','scoped')
     cfg.pipeline_guidance = args.guidance == 'pipeline'
     cfg.guidance_mode = args.guidance

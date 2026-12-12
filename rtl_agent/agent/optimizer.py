@@ -204,6 +204,7 @@ class OptState:
 # ---------------------------------------------------------------------- nodes
 def node_arithmetic(st):
     from .arithmetic import candidates
+    from .comb_portfolio import high_zero
     from .phase_counter import candidates as phase_candidates
     from .pipeline_rewrite import candidates as pipeline_candidates
     from .register_rewrite import candidates as register_candidates
@@ -222,6 +223,12 @@ def node_arithmetic(st):
                 c.text, c.guidance = text, evidence
                 c.plan = ("Precompute full-width sums. Preserve the carry and output cycle. "
                           f"Estimated register bits saved: {evidence['estimated_saved_bits']}.")
+                st.pending.append(c)
+        else:
+            for strategy, text in high_zero(st):
+                c = st.new_cand(f"arithmetic:high_zero_{strategy}", strategy="arithmetic")
+                c.text = text
+                c.plan = "Factor high shift controls for the top two bits of a logical right shift."
                 st.pending.append(c)
         generate = phase_candidates if st.info.is_sequential else structure_candidates
         for strategy, text in generate(st.src, st.top):
@@ -845,7 +852,10 @@ def node_finalize(st):
 
 
 def build_graph():
+    from . import decision
     g = StateGraph("rtl-opt")
+    g.add_node("decision", lambda st: decision.run(st, node_evaluate))
+    g.add_edge("decision", "finalize")
     g.add_node("setup", node_setup)
     g.add_node("arithmetic", node_arithmetic)
     g.add_node("evaluate_arithmetic", node_evaluate)
@@ -862,8 +872,13 @@ def build_graph():
     g.add_conditional_edges("evaluate_resynth", route_after_resynth)
     g.add_edge("rescue", "evaluate")
     after_arithmetic = lambda s: "generate" if s.budget_left() else _end_phase(s)
-    g.add_conditional_edges("setup", lambda s: "finalize" if s.error else
-                            ("arithmetic" if s.budget.arithmetic else after_arithmetic(s)))
+    def after_setup(s):
+        if s.error:
+            return "finalize"
+        if getattr(s.cfg, "decision_policy", "default") != "default":
+            return "decision"
+        return "arithmetic" if s.budget.arithmetic else after_arithmetic(s)
+    g.add_conditional_edges("setup", after_setup)
     g.add_edge("arithmetic", "evaluate_arithmetic")
     g.add_conditional_edges("evaluate_arithmetic", after_arithmetic)
     g.add_edge("generate", "evaluate")

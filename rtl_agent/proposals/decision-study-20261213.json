@@ -1,0 +1,636 @@
+{
+  "trial": {
+    "fixed": {
+      "source_sha256": "ace836e34c7a49515cb02744ddc5abedbbe571f387b80e656751d149f6b54c27",
+      "results": {
+        "case1": {
+          "tokens": 0,
+          "runtime_s": 3.96,
+          "logical_calls": 0,
+          "http_attempts": 0,
+          "model": null,
+          "attempts": [],
+          "actions": [
+            {
+              "step": "shift_order",
+              "diagnostic": "",
+              "outcomes": [
+                "no-gain",
+                "fail-sim",
+                "no-gain",
+                "fail-sim",
+                "no-gain",
+                "fail-sim"
+              ]
+            },
+            {
+              "step": "shift_invert",
+              "diagnostic": "",
+              "outcomes": [
+                "no-gain",
+                "fail-sim",
+                "no-gain",
+                "fail-sim",
+                "no-gain",
+                "fail-sim"
+              ]
+            }
+          ]
+        },
+        "case2": {
+          "tokens": 0,
+          "runtime_s": 1.52,
+          "logical_calls": 0,
+          "http_attempts": 0,
+          "model": null,
+          "attempts": [],
+          "actions": [
+            {
+              "step": "increment",
+              "diagnostic": "",
+              "outcomes": [
+                "no-gain",
+                "no-gain",
+                "no-gain",
+                "no-gain"
+              ]
+            },
+            {
+              "step": "zero_group",
+              "diagnostic": "",
+              "outcomes": [
+                "no-gain",
+                "no-gain",
+                "no-gain",
+                "no-gain",
+                "no-gain",
+                "no-gain",
+                "no-gain",
+                "no-gain",
+                "no-gain"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "direct": {
+      "source_sha256": "ace836e34c7a49515cb02744ddc5abedbbe571f387b80e656751d149f6b54c27",
+      "results": {
+        "case1": {
+          "tokens": 4477,
+          "runtime_s": 6.88,
+          "logical_calls": 2,
+          "http_attempts": 2,
+          "model": "deepseek-flash",
+          "attempts": [
+            {
+              "tag": "decision_1",
+              "model": "deepseek-flash",
+              "prompt_tokens": 1646,
+              "completion_tokens": 203,
+              "cached_tokens": 0,
+              "seconds": 1.55,
+              "estimated_cost": null
+            },
+            {
+              "tag": "decision_2",
+              "model": "deepseek-flash",
+              "prompt_tokens": 1884,
+              "completion_tokens": 744,
+              "cached_tokens": 128,
+              "seconds": 2.18,
+              "estimated_cost": null
+            }
+          ],
+          "actions": [
+            {
+              "step": "rewrite",
+              "diagnostic": "",
+              "outcomes": [
+                "fail-sim"
+              ]
+            },
+            {
+              "step": "rewrite",
+              "diagnostic": "",
+              "outcomes": [
+                "no-gain"
+              ]
+            }
+          ]
+        },
+        "case2": {
+          "tokens": 3435,
+          "runtime_s": 4.09,
+          "logical_calls": 2,
+          "http_attempts": 2,
+          "model": "deepseek-flash",
+          "attempts": [
+            {
+              "tag": "decision_1",
+              "model": "deepseek-flash",
+              "prompt_tokens": 1152,
+              "completion_tokens": 704,
+              "cached_tokens": 256,
+              "seconds": 2.54,
+              "estimated_cost": null
+            },
+            {
+              "tag": "decision_2",
+              "model": "deepseek-flash",
+              "prompt_tokens": 1423,
+              "completion_tokens": 156,
+              "cached_tokens": 256,
+              "seconds": 0.95,
+              "estimated_cost": null
+            }
+          ],
+          "actions": [
+            {
+              "step": "rewrite",
+              "diagnostic": "",
+              "outcomes": [
+                "no-gain"
+              ]
+            },
+            {
+              "step": "stop",
+              "diagnostic": "",
+              "outcomes": []
+            }
+          ]
+        }
+      }
+    },
+    "tools": {
+      "source_sha256": "ace836e34c7a49515cb02744ddc5abedbbe571f387b80e656751d149f6b54c27",
+      "results": {
+        "case1": {
+          "tokens": 5333,
+          "runtime_s": 7.75,
+          "logical_calls": 2,
+          "http_attempts": 2,
+          "model": "deepseek-flash",
+          "attempts": [
+            {
+              "tag": "decision_1",
+              "model": "deepseek-flash",
+              "prompt_tokens": 1667,
+              "completion_tokens": 152,
+              "cached_tokens": 128,
+              "seconds": 1.79,
+              "estimated_cost": null
+            },
+            {
+              "tag": "decision_2",
+              "model": "deepseek-flash",
+              "prompt_tokens": 2388,
+              "completion_tokens": 1126,
+              "cached_tokens": 128,
+              "seconds": 2.96,
+              "estimated_cost": null
+            }
+          ],
+          "actions": [
+            {
+              "step": "shift_order",
+              "diagnostic": "",
+              "outcomes": [
+                "no-gain",
+                "fail-sim",
+                "no-gain",
+                "fail-sim",
+                "no-gain",
+                "fail-sim"
+              ]
+            },
+            {
+              "step": "error",
+              "diagnostic": "only rewrite can supply RTL",
+              "outcomes": []
+            }
+          ]
+        },
+        "case2": {
+          "tokens": 1798,
+          "runtime_s": 2.8,
+          "logical_calls": 1,
+          "http_attempts": 1,
+          "model": "deepseek-flash",
+          "attempts": [
+            {
+              "tag": "decision_1",
+              "model": "deepseek-flash",
+              "prompt_tokens": 1173,
+              "completion_tokens": 625,
+              "cached_tokens": 128,
+              "seconds": 2.41,
+              "estimated_cost": null
+            }
+          ],
+          "actions": [
+            {
+              "step": "error",
+              "diagnostic": "only rewrite can supply RTL",
+              "outcomes": []
+            }
+          ]
+        }
+      }
+    },
+    "hybrid": {
+      "source_sha256": "ace836e34c7a49515cb02744ddc5abedbbe571f387b80e656751d149f6b54c27",
+      "results": {
+        "case1": {
+          "tokens": 4011,
+          "runtime_s": 5.54,
+          "logical_calls": 2,
+          "http_attempts": 2,
+          "model": "deepseek-flash",
+          "attempts": [
+            {
+              "tag": "decision_1",
+              "model": "deepseek-flash",
+              "prompt_tokens": 1691,
+              "completion_tokens": 189,
+              "cached_tokens": 128,
+              "seconds": 1.21,
+              "estimated_cost": null
+            },
+            {
+              "tag": "decision_2",
+              "model": "deepseek-flash",
+              "prompt_tokens": 1915,
+              "completion_tokens": 216,
+              "cached_tokens": 128,
+              "seconds": 1.22,
+              "estimated_cost": null
+            }
+          ],
+          "actions": [
+            {
+              "step": "rewrite",
+              "diagnostic": "",
+              "outcomes": [
+                "fail-sim"
+              ]
+            },
+            {
+              "step": "rewrite",
+              "diagnostic": "",
+              "outcomes": [
+                "fail-sim"
+              ]
+            }
+          ]
+        },
+        "case2": {
+          "tokens": 3966,
+          "runtime_s": 5.68,
+          "logical_calls": 2,
+          "http_attempts": 2,
+          "model": "deepseek-flash",
+          "attempts": [
+            {
+              "tag": "decision_1",
+              "model": "deepseek-flash",
+              "prompt_tokens": 1197,
+              "completion_tokens": 626,
+              "cached_tokens": 128,
+              "seconds": 2.17,
+              "estimated_cost": null
+            },
+            {
+              "tag": "decision_2",
+              "model": "deepseek-flash",
+              "prompt_tokens": 1436,
+              "completion_tokens": 707,
+              "cached_tokens": 128,
+              "seconds": 2.64,
+              "estimated_cost": null
+            }
+          ],
+          "actions": [
+            {
+              "step": "rewrite",
+              "diagnostic": "",
+              "outcomes": [
+                "no-gain"
+              ]
+            },
+            {
+              "step": "rewrite",
+              "diagnostic": "",
+              "outcomes": [
+                "no-gain"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "recheck": {
+      "source_sha256": "a0c36246320d4c4e14a1fa360a86e4aefe295ad5ec32a338bbf4c17872d50559",
+      "results": {
+        "case2": {
+          "tokens": 1292,
+          "runtime_s": 4.12,
+          "logical_calls": 1,
+          "http_attempts": 1,
+          "model": "deepseek-flash",
+          "attempts": [
+            {
+              "tag": "decision_1",
+              "model": "deepseek-flash",
+              "prompt_tokens": 1145,
+              "completion_tokens": 147,
+              "cached_tokens": 128,
+              "seconds": 1.24,
+              "estimated_cost": null
+            }
+          ],
+          "actions": [
+            {
+              "step": "increment",
+              "diagnostic": "",
+              "outcomes": [
+                "no-gain",
+                "no-gain",
+                "no-gain",
+                "no-gain"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "offline": {
+    "rounding-trial": {
+      "count": 480,
+      "primary_screen": 0,
+      "dual_screen": 0,
+      "verified": 0
+    },
+    "rounding-groups": {
+      "count": 48,
+      "primary_screen": 0,
+      "dual_screen": 0,
+      "verified": 0
+    },
+    "rounding-priority": {
+      "count": 120,
+      "primary_screen": 0,
+      "dual_screen": 0,
+      "verified": 0
+    },
+    "shift-layers": {
+      "count": 216,
+      "primary_screen": 0,
+      "dual_screen": 0,
+      "verified": 0
+    },
+    "shift-share": {
+      "count": 256,
+      "primary_screen": 33,
+      "dual_screen": 24,
+      "verified": 4
+    }
+  },
+  "additional_shifts": [
+    {
+      "width": 4,
+      "original": "module dut(input [3:0] x, input [1:0] s, output [3:0] y);\nwire [3:0] stage1=s[1] ? (x >> 2) : x;\nwire [3:0] stage0=s[0] ? (stage1 >> 1) : stage1;\nassign y=stage0; endmodule\n",
+      "status": "optimized",
+      "robust": true,
+      "attempts": [
+        "verified",
+        "no-gain",
+        "verified"
+      ]
+    },
+    {
+      "width": 16,
+      "original": "module dut(input [15:0] x, input [3:0] s, output [15:0] y);\nwire [15:0] stage3=s[3] ? (x >> 8) : x;\nwire [15:0] stage2=s[2] ? (stage3 >> 4) : stage3;\nwire [15:0] stage1=s[1] ? (stage2 >> 2) : stage2;\nwire [15:0] stage0=s[0] ? (stage1 >> 1) : stage1;\nassign y=stage0; endmodule\n",
+      "status": "no-gain",
+      "robust": null,
+      "attempts": [
+        "relaxed",
+        "no-gain",
+        "no-gain"
+      ]
+    },
+    {
+      "width": 32,
+      "original": "module dut(input [31:0] x, input [4:0] s, output [31:0] y);\nwire [31:0] stage4=s[4] ? (x >> 16) : x;\nwire [31:0] stage3=s[3] ? (stage4 >> 8) : stage4;\nwire [31:0] stage2=s[2] ? (stage3 >> 4) : stage3;\nwire [31:0] stage1=s[1] ? (stage2 >> 2) : stage2;\nwire [31:0] stage0=s[0] ? (stage1 >> 1) : stage1;\nassign y=stage0; endmodule\n",
+      "status": "no-gain",
+      "robust": null,
+      "attempts": [
+        "not-better",
+        "not-better",
+        "no-gain"
+      ]
+    }
+  ],
+  "final": {
+    "yosys": "Yosys 0.70 (git sha1 28ba3cb92, Release, GNU /opt/rh/gcc-toolset-14/root/usr/bin/c++ 14.2.1)",
+    "liberty_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "source_sha256": "08a635221eb52e45322f41e0c503642f2399abbe368afab0a4076b73f05abc9b",
+    "inputs": {
+      "case1": {
+        "rtl": "dbfdb5cbbbd3f15709ef5918308c5400839cedf66f3bcb97af48f9b0de986571",
+        "tb": "67604afda23aaa72fdc9bd0d91bfc14e6f8c114f385188e969da73c8e36955dc",
+        "directed": {
+          "shift_edges.v": "4a21f6abcc9a497a43d8f9589a032a4b6dccaf55cd41680e5c46ae632071023b"
+        }
+      },
+      "case2": {
+        "rtl": "1d42362b0d09e1fc16e12aab9dfee39583fb9af141fc363710e35c959cc16873",
+        "tb": "2edd7e7e145cf7f90ed746c33182bddfa83d1a1fcfe18c385e7afcce75034803",
+        "directed": {}
+      },
+      "case3": {
+        "rtl": "ec8a083638dbd36009fa8dea9ebcfc6e080c8bd781905576a597edb70857c7ca",
+        "tb": "2f8011547cf9fa1c2b3ef00f1c02d8bbcac7e9e6defbdcf9bebfd84a4d8ef604",
+        "directed": {}
+      },
+      "case4": {
+        "rtl": "29234fb08eb361ace4da727583d7b5f4bed2d1a164fdff4811f3657da0a3ed84",
+        "tb": "c9f87ddffa8316103bce7fe7b0c2f0f4127862397bb40462effab29c7fe529da",
+        "directed": {}
+      },
+      "case5": {
+        "rtl": "67067237d33fa00128ceb7f60c3139cc1daae46d5c4af1d3e0ba140e63846fa2",
+        "tb": "3f2f035d89ee37705412c2f1da9d1e8ee359e7ef3a968452d9761f12432b04a6",
+        "directed": {
+          "accu_edges.v": "87534132ee7f9d88d93c6b762ecc1d5f93162baae2759b4ab670419f00c01c99"
+        }
+      },
+      "case6": {
+        "rtl": "5ee34c8a8e29aa89ced8dba30da4a48974bf25f6fe366e2e447ec095fe67bda9",
+        "tb": "63478c5aaf1be530cb1d7483283fbcd65afe3aa324c857c1593a5be452ddf5fe",
+        "directed": {
+          "stack_edges.v": "bb7fe61e418a348ae73e4fd3e20995a83577bc1ec0b1265772175f8199303919"
+        }
+      },
+      "case7": {
+        "rtl": "78ddd3f77dac5c273a906698773f19087d4a915c0a003857137188da4c26b8cb",
+        "tb": "e7fb491c0a01f9c7b693a3266f2c7454afe91984c9272c0146b910efdadc176a",
+        "directed": {
+          "adder_edges.v": "e6f8029f745659271566f8ef2b72c26f9a181eff0e1b25320859dc959ce99147"
+        }
+      },
+      "case8": {
+        "rtl": "d0bb171e8b6b701ca34c40328e8ab1be03995b659726f9c98f88db00796918df",
+        "tb": "08498880fac12bde1ffefb9100f640ac33b56ef93c0a39a82e726f6c1547bb41",
+        "directed": {
+          "divider_edges.v": "c6bfe4a897a7178b7f541454b4846135f5e8b7db6e62874d6a4483313b7f2498"
+        }
+      }
+    },
+    "max_calls_per_case": 0,
+    "arithmetic": true,
+    "resynth": "off",
+    "accept": "proved",
+    "allow_relaxed": false,
+    "results": {
+      "case1": {
+        "status": "optimized",
+        "robust_gain": true,
+        "verification": "sim: 2060 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, shift_edges.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+        "runtime_s": 4.52,
+        "area_before": 39.368,
+        "area_after": 37.772,
+        "delay_before_ps": 169.35,
+        "delay_after_ps": 168.87,
+        "sha256": "79a3cc875d13c96315420f1a077d1f427f0ac4b1f8513e6ed1f192919099b83a",
+        "alternate": {
+          "area": 38.304,
+          "delay": 169.31,
+          "depth": 4,
+          "seq_area": 0
+        }
+      },
+      "case2": {
+        "status": "no-gain",
+        "robust_gain": null,
+        "verification": null,
+        "runtime_s": 0.4,
+        "area_before": 88.046,
+        "area_after": 88.046,
+        "delay_before_ps": 915.54,
+        "delay_after_ps": 915.54,
+        "sha256": "1d42362b0d09e1fc16e12aab9dfee39583fb9af141fc363710e35c959cc16873",
+        "alternate": {
+          "area": 89.642,
+          "delay": 887.96,
+          "depth": 12,
+          "seq_area": 0
+        }
+      },
+      "case3": {
+        "status": "optimized",
+        "robust_gain": true,
+        "verification": "sim: 20030 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+        "runtime_s": 3.94,
+        "area_before": 423.206,
+        "area_after": 422.142,
+        "delay_before_ps": 1152.03,
+        "delay_after_ps": 1101.28,
+        "sha256": "2dc67ca9fb12cc674471f83c32c0650cac50a60d3aaa2dccd6dc16f0ca266f35",
+        "alternate": {
+          "area": 428.792,
+          "delay": 1135.73,
+          "depth": 32,
+          "seq_area": 0
+        }
+      },
+      "case4": {
+        "status": "optimized",
+        "robust_gain": true,
+        "verification": "sim: 20030 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+        "runtime_s": 13.23,
+        "area_before": 755.972,
+        "area_after": 750.652,
+        "delay_before_ps": 3097.18,
+        "delay_after_ps": 2865.79,
+        "sha256": "43ebb97adb9252f90fda9ff4114b8cccff65432a75b5cad7e510dcdb49b0bddf",
+        "alternate": {
+          "area": 759.696,
+          "delay": 3158.14,
+          "depth": 57,
+          "seq_area": 0
+        }
+      },
+      "case5": {
+        "status": "optimized",
+        "robust_gain": true,
+        "verification": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, accu_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+        "runtime_s": 2.02,
+        "area_before": 149.226,
+        "area_after": 148.96,
+        "delay_before_ps": 367.06,
+        "delay_after_ps": 345.29,
+        "sha256": "6681590508db8a76fdd46ec362ffbc5d5db047b1ee0f4322a266091feda5dea7",
+        "alternate": {
+          "area": 148.428,
+          "delay": 366.62,
+          "depth": 10,
+          "seq_area": 69.16
+        }
+      },
+      "case6": {
+        "status": "optimized",
+        "robust_gain": true,
+        "verification": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, stack_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+        "runtime_s": 3.08,
+        "area_before": 229.558,
+        "area_after": 226.366,
+        "delay_before_ps": 229.41,
+        "delay_after_ps": 218.19,
+        "sha256": "32ea4326f6407592c9f1e3549f305ce12badcd27c14441dba7e37d9adfcf4dbd",
+        "alternate": {
+          "area": 226.366,
+          "delay": 267.15,
+          "depth": 5,
+          "seq_area": 113.05
+        }
+      },
+      "case7": {
+        "status": "optimized",
+        "robust_gain": true,
+        "verification": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, adder_edges.v; formal: PROVED (outputs, shared registers and pipeline sums: temporal induction succeeded (length 1))",
+        "runtime_s": 8.89,
+        "area_before": 2525.67,
+        "area_after": 2057.51,
+        "delay_before_ps": 659.13,
+        "delay_after_ps": 646.42,
+        "sha256": "81280cf5b60ad8f2e1ee4030804b532eb2fd042546cd6940eee8a6dbbcae13a3",
+        "alternate": {
+          "area": 2057.51,
+          "delay": 610.31,
+          "depth": 17,
+          "seq_area": 1436.4
+        }
+      },
+      "case8": {
+        "status": "optimized",
+        "robust_gain": true,
+        "verification": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, divider_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 10))",
+        "runtime_s": 10.33,
+        "area_before": 421.61,
+        "area_after": 406.448,
+        "delay_before_ps": 506.95,
+        "delay_after_ps": 468.69,
+        "sha256": "d02e8d5508eaa7432af344fa34fa83c5d76d1808e339b0a4dc958f770a36a3eb",
+        "alternate": {
+          "area": 391.818,
+          "delay": 451.61,
+          "depth": 11,
+          "seq_area": 144.704
+        }
+      }
+    }
+  }
+}

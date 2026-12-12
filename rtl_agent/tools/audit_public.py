@@ -18,7 +18,7 @@ def digest(path):
 
 
 def directed_tests(case):
-    fixtures = {'case5': 'accu_edges.v', 'case6': 'stack_edges.v',
+    fixtures = {'case1': 'shift_edges.v', 'case5': 'accu_edges.v', 'case6': 'stack_edges.v',
                 'case7': 'adder_edges.v', 'case8': 'divider_edges.v'}
     return [ROOT / 'tests/fixtures' / fixtures[case]] if case in fixtures else []
 
