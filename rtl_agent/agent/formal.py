@@ -224,7 +224,29 @@ def _prove_seq(cfg, gold_files, opt_files, top, info, workdir, depth=24, timeout
     return res
 
 
-def prove_seq(cfg, gold_files, opt_files, top, info, workdir, depth=24, timeout=180):
+def _sum_proof(cfg, gold_files, opt_files, top, info, workdir, depth, timeout, relations):
+    """Prove every stage relation together with the ordinary output property."""
+    from .pipeline_rewrite import expose_sums
+    from .util import read_text
+    if len(gold_files) != 1 or len(opt_files) != 1:
+        return None
+    paths = []
+    os.makedirs(workdir, exist_ok=True)
+    for role, file in [('original', gold_files[0]), ('candidate', opt_files[0])]:
+        src = expose_sums(read_text(file), relations, role == 'original')
+        if not src:
+            return None
+        path = os.path.join(workdir, role + '_observed.v')
+        write_text(path, src)
+        paths.append(path)
+    result = _prove_seq(cfg, paths[:1], paths[1:], top, info, workdir,
+                        min(depth, 10), min(timeout, 20), strengthen=True)
+    result.assumptions['proof_property'] = 'outputs_shared_registers_and_pipeline_sums'
+    result.message = 'outputs, shared registers and pipeline sums: ' + result.message
+    return result
+
+
+def prove_seq(cfg, gold_files, opt_files, top, info, workdir, depth=24, timeout=180, sum_relations=()):
     """Try a stronger inductive invariant, then the original output property.
 
     State matching can be too strong for re-encoded designs. Only a complete
@@ -233,15 +255,25 @@ def prove_seq(cfg, gold_files, opt_files, top, info, workdir, depth=24, timeout=
     """
     if len(info.clocks) > 1:
         return _prove_seq(cfg, gold_files, opt_files, top, info, workdir, depth, timeout)
+    attempts = []
+    if sum_relations:
+        sums = _sum_proof(cfg, gold_files, opt_files, top, info,
+                          os.path.join(workdir, 'pipeline_invariant'), depth, timeout, sum_relations)
+        if sums:
+            attempts.append(sums.to_dict())
+            if sums.status == 'proved':
+                sums.attempts = attempts
+                return sums
     strong = _prove_seq(cfg, gold_files, opt_files, top, info,
                         os.path.join(workdir, "state_invariant"), min(depth, 10),
                         min(timeout, 20), strengthen=True)
-    attempt = strong.to_dict()
+    attempts.append(strong.to_dict())
     if strong.status == "proved":
         strong.message = "outputs and shared register relation: " + strong.message
-        strong.attempts = [attempt]
+        strong.seconds = sum(t['seconds'] for t in attempts)
+        strong.attempts = attempts
         return strong
     result = _prove_seq(cfg, gold_files, opt_files, top, info, workdir, depth, timeout)
-    result.attempts = [attempt, result.to_dict()]
-    result.seconds += strong.seconds
+    result.attempts = attempts + [result.to_dict()]
+    result.seconds += sum(t['seconds'] for t in attempts)
     return result

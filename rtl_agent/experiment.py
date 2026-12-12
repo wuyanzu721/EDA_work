@@ -22,6 +22,7 @@ from agent.synth import analyze, evaluate
 from agent.verify import Verifier
 from agent.util import write_json
 from run import run_one
+from tools.audit_public import directed_tests
 
 
 def digest(path):
@@ -64,12 +65,13 @@ def make_manifest(cfg, args, out, cases):
             "git_head": command_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"]),
             "upstream_snapshot": "b708e05146a86a3e2178aea981261407ed41d60b",
             "inputs": {case: {"rtl": digest(ROOT / "cases/public" / case / "rtl.v"),
-                               "tb": digest(ROOT / "cases/public/tb" / (case + "_tb.v"))} for case in cases},
+                               "tb": digest(ROOT / "cases/public/tb" / (case + "_tb.v")),
+                               "directed": {p.name: digest(p) for p in directed_tests(case)}} for case in cases},
             "note": "Working-tree source.zip, not git_head alone, identifies this experiment. "
                     "ABC library timing is not routed STA or a confirmed TA acceptance configuration."}
 
 
-def baseline(cfg, rtl, tb, out):
+def baseline(cfg, rtl, tb, out, extra=()):
     src = rtl.read_text(encoding="utf-8")
     from agent.verilog_utils import detect_top
     top = detect_top(src)
@@ -78,7 +80,7 @@ def baseline(cfg, rtl, tb, out):
         raise RuntimeError(error)
     metrics = evaluate(cfg, [str(rtl)], top)
     with contextlib.nullcontext(str(out / "verification_work")) as work:
-        verifier = Verifier(cfg, info, [str(rtl)], work, accept="proved", course_tbs=[str(tb)], unknown_inputs=True)
+        verifier = Verifier(cfg, info, [str(rtl)], work, accept="proved", course_tbs=[str(tb), *extra], unknown_inputs=True)
         ok, error = verifier.prepare()
         verified = verifier.verify([str(rtl)], "self") if ok else None
         result = {"top": top, "status": "baseline" if metrics.ok and ok and verified.ok else "error",
@@ -207,15 +209,17 @@ def main(argv=None):
             shutil.copyfile(rtl, dest / "input.v")
             shutil.copyfile(tb, dest / "stimulus.v")
             rtl, tb = dest / "input.v", dest / "stimulus.v"
+            extra = [shutil.copyfile(p, dest / p.name) for p in directed_tests(case)]
+            extra = list(map(str, extra))
             start = time.monotonic()
             try:
                 if args.mode == "baseline":
-                    d = baseline(cfg, rtl, tb, dest)
+                    d = baseline(cfg, rtl, tb, dest, extra)
                 else:
                     # All experiments use the same strict policy and metric.
                     with (dest / "console.log").open("w", encoding="utf-8") as log, contextlib.redirect_stderr(log):
                         st = run_one(cfg, str(rtl), str(dest), None, args.budget, True,
-                                     resynth=args.resynth, allow_relaxed=False, accept="proved", tbs=[str(tb)],
+                                     resynth=args.resynth, allow_relaxed=False, accept="proved", tbs=[str(tb), *extra],
                                      arithmetic=not args.no_arithmetic,
                                      call_limit=args.max_calls if args.mode == "ai" else 0, metric="full")
                     # Keep verification evidence under the experiment, rather than temporary storage.

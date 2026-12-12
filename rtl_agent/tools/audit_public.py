@@ -17,6 +17,12 @@ def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def directed_tests(case):
+    fixtures = {'case5': 'accu_edges.v', 'case6': 'stack_edges.v',
+                'case7': 'adder_edges.v', 'case8': 'divider_edges.v'}
+    return [ROOT / 'tests/fixtures' / fixtures[case]] if case in fixtures else []
+
+
 def audit(cfg, folder, case, alternatives):
     source = ROOT / 'cases/public' / case / 'rtl.v'
     tb = ROOT / 'cases/public/tb' / (case + '_tb.v')
@@ -24,9 +30,7 @@ def audit(cfg, folder, case, alternatives):
     info, error = analyze(cfg, [str(source)], top, source.read_text())
     if not info:
         raise RuntimeError(error)
-    stimuli = [tb]
-    if case == 'case5':
-        stimuli.append(ROOT / 'tests/fixtures/accu_edges.v')
+    stimuli = [tb, *directed_tests(case)]
     v = Verifier(cfg, info, [str(source)], str(folder / case), budget='high',
                  accept='proved', formal_timeout=90, course_tbs=list(map(str, stimuli)), unknown_inputs=True)
     ready, error = v.prepare()

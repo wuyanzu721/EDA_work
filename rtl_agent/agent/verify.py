@@ -95,7 +95,7 @@ class Verifier:
             probs.append("parameter names/defaults changed")
         return (not probs), "; ".join(probs)
 
-    def verify(self, cand_files, label, do_formal=True):
+    def verify(self, cand_files, label, do_formal=True, sum_relations=()):
         import time
         t0 = time.time()
         res = VerifyResult()
@@ -131,7 +131,7 @@ class Verifier:
             if self.info.is_sequential:
                 fr = formal.prove_seq(self.cfg, self.gold_files, cand_files, self.info.top, self.info, fdir,
                                       depth=10 if self.budget == "normal" else 30,
-                                      timeout=self.formal_timeout)
+                                      timeout=self.formal_timeout, sum_relations=sum_relations)
             else:
                 fr = formal.prove_comb(self.cfg, self.gold_files, cand_files, self.info.top, self.info, fdir,
                                        timeout=self.formal_timeout)

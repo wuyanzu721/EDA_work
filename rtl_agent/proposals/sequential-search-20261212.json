@@ -1,0 +1,1000 @@
+{
+  "settings": {
+    "yosys": "Yosys 0.70 (git sha1 28ba3cb92, Release, GNU /opt/rh/gcc-toolset-14/root/usr/bin/c++ 14.2.1)",
+    "liberty_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "resynth": "off",
+    "arithmetic": true,
+    "accept": "proved",
+    "allow_relaxed": false,
+    "comb_unknown_inputs": true,
+    "budget": "quick",
+    "max_calls_per_case": 0
+  },
+  "source_sha256": "d6285966bba6f71582d3fb2a2a81ef5d62ced36308c4bbb2b4a0e8fa96b7a9c5",
+  "old_source_sha256": "f2b579b28fe134dbf2d8df787cad9795bd7f77461641e58cb4ab5dfd3acf66fc",
+  "cases": {
+    "case1": {
+      "inputs": {
+        "rtl": "dbfdb5cbbbd3f15709ef5918308c5400839cedf66f3bcb97af48f9b0de986571",
+        "tb": "67604afda23aaa72fdc9bd0d91bfc14e6f8c114f385188e969da73c8e36955dc",
+        "directed": {}
+      },
+      "before": {
+        "status": "no-gain",
+        "robust_gain": null,
+        "verification": null,
+        "runtime_s": 2.13,
+        "logical_calls": 0
+      },
+      "after": {
+        "status": "no-gain",
+        "robust_gain": null,
+        "verification": null,
+        "runtime_s": 2.35,
+        "logical_calls": 0
+      },
+      "file": "cases/public/case1/rtl.v",
+      "file_sha256": "dbfdb5cbbbd3f15709ef5918308c5400839cedf66f3bcb97af48f9b0de986571",
+      "generated_sha256": "dbfdb5cbbbd3f15709ef5918308c5400839cedf66f3bcb97af48f9b0de986571",
+      "baseline": [
+        [
+          39.368,
+          169.35,
+          4,
+          0
+        ],
+        [
+          39.368,
+          169.35,
+          4,
+          0
+        ]
+      ],
+      "output": [
+        [
+          39.368,
+          169.35,
+          4,
+          0
+        ],
+        [
+          39.368,
+          169.35,
+          4,
+          0
+        ]
+      ],
+      "independent_verification": "sim: 2060 vectors/cycles strict-VCD PASS; course stimuli PASS: case1_tb.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+      "archive_status": "done"
+    },
+    "case2": {
+      "inputs": {
+        "rtl": "1d42362b0d09e1fc16e12aab9dfee39583fb9af141fc363710e35c959cc16873",
+        "tb": "2edd7e7e145cf7f90ed746c33182bddfa83d1a1fcfe18c385e7afcce75034803",
+        "directed": {}
+      },
+      "before": {
+        "status": "no-gain",
+        "robust_gain": null,
+        "verification": null,
+        "runtime_s": 0.31,
+        "logical_calls": 0
+      },
+      "after": {
+        "status": "no-gain",
+        "robust_gain": null,
+        "verification": null,
+        "runtime_s": 0.3,
+        "logical_calls": 0
+      },
+      "file": "cases/public/case2/rtl.v",
+      "file_sha256": "1d42362b0d09e1fc16e12aab9dfee39583fb9af141fc363710e35c959cc16873",
+      "generated_sha256": "1d42362b0d09e1fc16e12aab9dfee39583fb9af141fc363710e35c959cc16873",
+      "baseline": [
+        [
+          88.046,
+          915.54,
+          11,
+          0
+        ],
+        [
+          89.642,
+          887.96,
+          12,
+          0
+        ]
+      ],
+      "output": [
+        [
+          88.046,
+          915.54,
+          11,
+          0
+        ],
+        [
+          89.642,
+          887.96,
+          12,
+          0
+        ]
+      ],
+      "independent_verification": "sim: 20034 vectors/cycles strict-VCD PASS; course stimuli PASS: case2_tb.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+      "archive_status": "done"
+    },
+    "case3": {
+      "inputs": {
+        "rtl": "ec8a083638dbd36009fa8dea9ebcfc6e080c8bd781905576a597edb70857c7ca",
+        "tb": "2f8011547cf9fa1c2b3ef00f1c02d8bbcac7e9e6defbdcf9bebfd84a4d8ef604",
+        "directed": {}
+      },
+      "before": {
+        "status": "optimized",
+        "robust_gain": true,
+        "verification": "sim: 20030 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+        "runtime_s": 2.99,
+        "logical_calls": 0
+      },
+      "after": {
+        "status": "optimized",
+        "robust_gain": true,
+        "verification": "sim: 20030 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+        "runtime_s": 3.0,
+        "logical_calls": 0
+      },
+      "file": "proposals/case3_grouped_zero/optimized.v",
+      "file_sha256": "2dc67ca9fb12cc674471f83c32c0650cac50a60d3aaa2dccd6dc16f0ca266f35",
+      "generated_sha256": "2dc67ca9fb12cc674471f83c32c0650cac50a60d3aaa2dccd6dc16f0ca266f35",
+      "baseline": [
+        [
+          423.206,
+          1152.03,
+          32,
+          0
+        ],
+        [
+          428.792,
+          1194.69,
+          32,
+          0
+        ]
+      ],
+      "output": [
+        [
+          422.142,
+          1101.28,
+          32,
+          0
+        ],
+        [
+          428.792,
+          1135.73,
+          32,
+          0
+        ]
+      ],
+      "independent_verification": "sim: 20030 vectors/cycles strict-VCD PASS; course stimuli PASS: case3_tb.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+      "archive_status": "sim"
+    },
+    "case4": {
+      "inputs": {
+        "rtl": "29234fb08eb361ace4da727583d7b5f4bed2d1a164fdff4811f3657da0a3ed84",
+        "tb": "c9f87ddffa8316103bce7fe7b0c2f0f4127862397bb40462effab29c7fe529da",
+        "directed": {}
+      },
+      "before": {
+        "status": "optimized",
+        "robust_gain": true,
+        "verification": "sim: 20030 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+        "runtime_s": 10.17,
+        "logical_calls": 0
+      },
+      "after": {
+        "status": "optimized",
+        "robust_gain": true,
+        "verification": "sim: 20030 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+        "runtime_s": 10.11,
+        "logical_calls": 0
+      },
+      "file": "proposals/case4_shared_negation/optimized.v",
+      "file_sha256": "43ebb97adb9252f90fda9ff4114b8cccff65432a75b5cad7e510dcdb49b0bddf",
+      "generated_sha256": "43ebb97adb9252f90fda9ff4114b8cccff65432a75b5cad7e510dcdb49b0bddf",
+      "baseline": [
+        [
+          755.972,
+          3097.18,
+          63,
+          0
+        ],
+        [
+          771.134,
+          3219.0,
+          57,
+          0
+        ]
+      ],
+      "output": [
+        [
+          750.652,
+          2865.79,
+          59,
+          0
+        ],
+        [
+          759.696,
+          3158.14,
+          57,
+          0
+        ]
+      ],
+      "independent_verification": "sim: 20030 vectors/cycles strict-VCD PASS; course stimuli PASS: case4_tb.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+      "archive_status": "done"
+    },
+    "case5": {
+      "inputs": {
+        "rtl": "67067237d33fa00128ceb7f60c3139cc1daae46d5c4af1d3e0ba140e63846fa2",
+        "tb": "3f2f035d89ee37705412c2f1da9d1e8ee359e7ef3a968452d9761f12432b04a6",
+        "directed": {
+          "accu_edges.v": "87534132ee7f9d88d93c6b762ecc1d5f93162baae2759b4ab670419f00c01c99"
+        }
+      },
+      "before": {
+        "status": "optimized",
+        "robust_gain": true,
+        "verification": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, accu_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+        "runtime_s": 1.46,
+        "logical_calls": 0
+      },
+      "after": {
+        "status": "optimized",
+        "robust_gain": true,
+        "verification": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, accu_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+        "runtime_s": 1.53,
+        "logical_calls": 0
+      },
+      "file": "proposals/case5_phase_wrap/optimized.v",
+      "file_sha256": "6681590508db8a76fdd46ec362ffbc5d5db047b1ee0f4322a266091feda5dea7",
+      "generated_sha256": "6681590508db8a76fdd46ec362ffbc5d5db047b1ee0f4322a266091feda5dea7",
+      "baseline": [
+        [
+          149.226,
+          367.06,
+          10,
+          13
+        ],
+        [
+          157.472,
+          369.34,
+          10,
+          13
+        ]
+      ],
+      "output": [
+        [
+          148.96,
+          345.29,
+          10,
+          13
+        ],
+        [
+          148.428,
+          366.62,
+          10,
+          13
+        ]
+      ],
+      "independent_verification": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: case5_tb.v, accu_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "archive_status": "done"
+    },
+    "case6": {
+      "inputs": {
+        "rtl": "5ee34c8a8e29aa89ced8dba30da4a48974bf25f6fe366e2e447ec095fe67bda9",
+        "tb": "63478c5aaf1be530cb1d7483283fbcd65afe3aa324c857c1593a5be452ddf5fe",
+        "directed": {
+          "stack_edges.v": "bb7fe61e418a348ae73e4fd3e20995a83577bc1ec0b1265772175f8199303919"
+        }
+      },
+      "before": {
+        "status": "no-gain",
+        "robust_gain": null,
+        "verification": null,
+        "runtime_s": 0.3,
+        "logical_calls": 0
+      },
+      "after": {
+        "status": "optimized",
+        "robust_gain": true,
+        "verification": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, stack_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+        "runtime_s": 2.21,
+        "logical_calls": 0
+      },
+      "file": "proposals/case6_zero_flags/optimized.v",
+      "file_sha256": "32ea4326f6407592c9f1e3549f305ce12badcd27c14441dba7e37d9adfcf4dbd",
+      "generated_sha256": "32ea4326f6407592c9f1e3549f305ce12badcd27c14441dba7e37d9adfcf4dbd",
+      "baseline": [
+        [
+          229.558,
+          229.41,
+          5,
+          24
+        ],
+        [
+          227.962,
+          288.71,
+          5,
+          25
+        ]
+      ],
+      "output": [
+        [
+          226.366,
+          218.19,
+          5,
+          24
+        ],
+        [
+          226.366,
+          267.15,
+          5,
+          25
+        ]
+      ],
+      "independent_verification": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: case6_tb.v, stack_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "archive_status": "sim"
+    },
+    "case7": {
+      "inputs": {
+        "rtl": "78ddd3f77dac5c273a906698773f19087d4a915c0a003857137188da4c26b8cb",
+        "tb": "e7fb491c0a01f9c7b693a3266f2c7454afe91984c9272c0146b910efdadc176a",
+        "directed": {
+          "adder_edges.v": "e6f8029f745659271566f8ef2b72c26f9a181eff0e1b25320859dc959ce99147"
+        }
+      },
+      "before": {
+        "status": "optimized",
+        "robust_gain": false,
+        "verification": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, adder_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+        "runtime_s": 6.03,
+        "logical_calls": 0
+      },
+      "after": {
+        "status": "optimized",
+        "robust_gain": true,
+        "verification": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, adder_edges.v; formal: PROVED (outputs, shared registers and pipeline sums: temporal induction succeeded (length 1))",
+        "runtime_s": 6.9,
+        "logical_calls": 0
+      },
+      "file": "proposals/pipeline_ai_20261212_case7/optimized.v",
+      "file_sha256": "bbd04e91eae46f77f2c71380de051da1e8d9c41b7f6b865ebbe7362f2bec2248",
+      "generated_sha256": "81280cf5b60ad8f2e1ee4030804b532eb2fd042546cd6940eee8a6dbbcae13a3",
+      "baseline": [
+        [
+          2525.67,
+          659.13,
+          18,
+          360
+        ],
+        [
+          2471.14,
+          651.79,
+          18,
+          360
+        ]
+      ],
+      "output": [
+        [
+          2057.51,
+          646.42,
+          17,
+          270
+        ],
+        [
+          2057.51,
+          610.31,
+          17,
+          270
+        ]
+      ],
+      "independent_verification": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: case7_tb.v, adder_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 4))",
+      "archive_status": "sim"
+    },
+    "case8": {
+      "inputs": {
+        "rtl": "d0bb171e8b6b701ca34c40328e8ab1be03995b659726f9c98f88db00796918df",
+        "tb": "08498880fac12bde1ffefb9100f640ac33b56ef93c0a39a82e726f6c1547bb41",
+        "directed": {
+          "divider_edges.v": "c6bfe4a897a7178b7f541454b4846135f5e8b7db6e62874d6a4483313b7f2498"
+        }
+      },
+      "before": {
+        "status": "no-gain",
+        "robust_gain": null,
+        "verification": null,
+        "runtime_s": 0.38,
+        "logical_calls": 0
+      },
+      "after": {
+        "status": "optimized",
+        "robust_gain": true,
+        "verification": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, divider_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 10))",
+        "runtime_s": 7.43,
+        "logical_calls": 0
+      },
+      "file": "proposals/case8_compact_divisor/optimized.v",
+      "file_sha256": "34988b2abbc28d2aa2c4fc60425f0e3f915ede69ab9cb6388b7aa2a69f61be1d",
+      "generated_sha256": "d02e8d5508eaa7432af344fa34fa83c5d76d1808e339b0a4dc958f770a36a3eb",
+      "baseline": [
+        [
+          421.61,
+          506.95,
+          11,
+          33
+        ],
+        [
+          404.586,
+          523.49,
+          11,
+          33
+        ]
+      ],
+      "output": [
+        [
+          406.448,
+          468.69,
+          11,
+          32
+        ],
+        [
+          391.818,
+          451.61,
+          11,
+          32
+        ]
+      ],
+      "independent_verification": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: case8_tb.v, divider_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 10))",
+      "archive_status": "sim"
+    }
+  },
+  "metrics_format": "[primary, alternate], each [area_um2, delay_ps, path_depth, FF_bits]",
+  "pipeline_matrix": [
+    {
+      "case": "w1_d1",
+      "width": 1,
+      "delay": 1,
+      "proposals": 0
+    },
+    {
+      "case": "w2_d1",
+      "width": 2,
+      "delay": 1,
+      "proposals": 1,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: directed.v; formal: PROVED (outputs, shared registers and pipeline sums: temporal induction succeeded (length 1))",
+      "verified": true,
+      "primary": true,
+      "robust": true,
+      "gold": [
+        56.658,
+        166.18,
+        4,
+        7
+      ],
+      "gate": [
+        52.402,
+        109.04,
+        3,
+        6
+      ],
+      "alt_gold": [
+        57.722,
+        158.11,
+        4,
+        7
+      ],
+      "alt_gate": [
+        52.402,
+        109.04,
+        3,
+        6
+      ]
+    },
+    {
+      "case": "w4_d2",
+      "width": 4,
+      "delay": 2,
+      "proposals": 1,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: directed.v; formal: PROVED (outputs, shared registers and pipeline sums: temporal induction succeeded (length 1))",
+      "verified": true,
+      "primary": true,
+      "robust": true,
+      "gold": [
+        152.152,
+        239.1,
+        6,
+        21
+      ],
+      "gate": [
+        121.562,
+        154.92,
+        4,
+        15
+      ],
+      "alt_gold": [
+        145.236,
+        217.4,
+        6,
+        21
+      ],
+      "alt_gate": [
+        121.562,
+        154.92,
+        4,
+        15
+      ]
+    },
+    {
+      "case": "w8_d3",
+      "width": 8,
+      "delay": 3,
+      "proposals": 1,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: directed.v; formal: PROVED (outputs, shared registers and pipeline sums: temporal induction succeeded (length 1))",
+      "verified": true,
+      "primary": true,
+      "robust": true,
+      "gold": [
+        389.158,
+        382.98,
+        10,
+        57
+      ],
+      "gate": [
+        275.842,
+        274.37,
+        8,
+        36
+      ],
+      "alt_gold": [
+        377.72,
+        319.1,
+        10,
+        57
+      ],
+      "alt_gate": [
+        275.842,
+        268.7,
+        8,
+        36
+      ]
+    },
+    {
+      "case": "w16_d3",
+      "width": 16,
+      "delay": 3,
+      "proposals": 1,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: directed.v; formal: PROVED (outputs, shared registers and pipeline sums: temporal induction succeeded (length 1))",
+      "verified": true,
+      "primary": true,
+      "robust": true,
+      "gold": [
+        766.08,
+        657.2,
+        18,
+        113
+      ],
+      "gate": [
+        528.542,
+        601.46,
+        16,
+        68
+      ],
+      "alt_gold": [
+        745.864,
+        574.34,
+        18,
+        113
+      ],
+      "alt_gate": [
+        529.872,
+        534.26,
+        16,
+        68
+      ]
+    },
+    {
+      "case": "shared_capture",
+      "width": 4,
+      "delay": 2,
+      "proposals": 1,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: directed.v; formal: PROVED (outputs, shared registers and pipeline sums: temporal induction succeeded (length 1))",
+      "verified": true,
+      "primary": true,
+      "robust": true,
+      "gold": [
+        182.742,
+        239.1,
+        6,
+        21
+      ],
+      "gate": [
+        140.98,
+        154.92,
+        5,
+        15
+      ],
+      "alt_gold": [
+        180.082,
+        194.48,
+        6,
+        21
+      ],
+      "alt_gate": [
+        140.98,
+        154.92,
+        5,
+        15
+      ]
+    },
+    {
+      "case": "output_always",
+      "width": 4,
+      "delay": 2,
+      "proposals": 1,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: directed.v; formal: PROVED (outputs, shared registers and pipeline sums: temporal induction succeeded (length 1))",
+      "verified": true,
+      "primary": true,
+      "robust": true,
+      "gold": [
+        142.31,
+        207.62,
+        5,
+        21
+      ],
+      "gate": [
+        112.784,
+        131.17,
+        4,
+        15
+      ],
+      "alt_gold": [
+        136.192,
+        189.58,
+        5,
+        21
+      ],
+      "alt_gate": [
+        112.784,
+        130.42,
+        4,
+        15
+      ]
+    },
+    {
+      "case": "sync_low",
+      "width": 4,
+      "delay": 2,
+      "proposals": 1,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: directed.v; formal: PROVED (outputs, shared registers and pipeline sums: temporal induction succeeded (length 1))",
+      "verified": true,
+      "primary": true,
+      "robust": true,
+      "gold": [
+        158.27,
+        288.97,
+        6,
+        21
+      ],
+      "gate": [
+        117.838,
+        189.33,
+        5,
+        15
+      ],
+      "alt_gold": [
+        146.034,
+        203.44,
+        7,
+        21
+      ],
+      "alt_gate": [
+        117.306,
+        185.44,
+        5,
+        15
+      ]
+    },
+    {
+      "case": "async_high",
+      "width": 4,
+      "delay": 2,
+      "proposals": 1,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: directed.v; formal: PROVED (outputs, shared registers and pipeline sums: temporal induction succeeded (length 1))",
+      "verified": true,
+      "primary": true,
+      "robust": true,
+      "gold": [
+        164.654,
+        256.04,
+        6,
+        21
+      ],
+      "gate": [
+        130.074,
+        135.58,
+        4,
+        15
+      ],
+      "alt_gold": [
+        156.408,
+        217.4,
+        6,
+        21
+      ],
+      "alt_gate": [
+        129.542,
+        154.92,
+        4,
+        15
+      ]
+    },
+    {
+      "case": "sync_high",
+      "width": 4,
+      "delay": 2,
+      "proposals": 1,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: directed.v; formal: PROVED (outputs, shared registers and pipeline sums: temporal induction succeeded (length 1))",
+      "verified": true,
+      "primary": true,
+      "robust": true,
+      "gold": [
+        161.994,
+        295.65,
+        6,
+        21
+      ],
+      "gate": [
+        117.572,
+        210.37,
+        5,
+        15
+      ],
+      "alt_gold": [
+        144.172,
+        238.66,
+        7,
+        21
+      ],
+      "alt_gate": [
+        117.572,
+        210.37,
+        5,
+        15
+      ]
+    },
+    {
+      "case": "no_reset",
+      "width": 4,
+      "delay": 2,
+      "proposals": 0
+    },
+    {
+      "case": "nonzero_reset",
+      "width": 4,
+      "delay": 2,
+      "proposals": 1,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: directed.v; formal: PROVED (outputs, shared registers and pipeline sums: temporal induction succeeded (length 1))",
+      "verified": true,
+      "primary": true,
+      "robust": true,
+      "gold": [
+        152.152,
+        239.1,
+        6,
+        21
+      ],
+      "gate": [
+        121.562,
+        154.92,
+        4,
+        15
+      ],
+      "alt_gold": [
+        145.236,
+        217.4,
+        6,
+        21
+      ],
+      "alt_gate": [
+        121.562,
+        154.92,
+        4,
+        15
+      ]
+    },
+    {
+      "case": "independent_capture",
+      "width": 4,
+      "delay": 2,
+      "proposals": 0
+    },
+    {
+      "case": "extra_consumer",
+      "width": 4,
+      "delay": 2,
+      "proposals": 0
+    },
+    {
+      "case": "signed_operands",
+      "width": 4,
+      "delay": 2,
+      "proposals": 0
+    },
+    {
+      "case": "width6d4",
+      "width": 6,
+      "delay": 4,
+      "proposals": 1,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: directed.v; formal: PROVED (outputs, shared registers and pipeline sums: temporal induction succeeded (length 1))",
+      "verified": true,
+      "primary": true,
+      "robust": true,
+      "gold": [
+        355.908,
+        317.59,
+        8,
+        55
+      ],
+      "gate": [
+        249.242,
+        203.08,
+        6,
+        35
+      ],
+      "alt_gold": [
+        349.524,
+        255.29,
+        8,
+        55
+      ],
+      "alt_gate": [
+        249.242,
+        203.08,
+        6,
+        35
+      ]
+    },
+    {
+      "case": "width12d5",
+      "width": 12,
+      "delay": 5,
+      "proposals": 1,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: directed.v; formal: PROVED (outputs, shared registers and pipeline sums: temporal induction succeeded (length 1))",
+      "verified": true,
+      "primary": true,
+      "robust": false,
+      "gold": [
+        1055.488,
+        529.93,
+        14,
+        133
+      ],
+      "gate": [
+        658.616,
+        507.58,
+        13,
+        78
+      ],
+      "alt_gold": [
+        1040.326,
+        410.38,
+        14,
+        133
+      ],
+      "alt_gate": [
+        660.212,
+        459.12,
+        13,
+        78
+      ]
+    },
+    {
+      "case": "width24d2",
+      "width": 24,
+      "delay": 2,
+      "proposals": 1,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: directed.v; formal: PROVED (outputs, shared registers and pipeline sums: temporal induction succeeded (length 1))",
+      "verified": true,
+      "primary": true,
+      "robust": false,
+      "gold": [
+        935.522,
+        1129.93,
+        26,
+        121
+      ],
+      "gate": [
+        636.006,
+        1009.21,
+        24,
+        75
+      ],
+      "alt_gold": [
+        827.792,
+        879.87,
+        27,
+        121
+      ],
+      "alt_gate": [
+        639.198,
+        1048.28,
+        24,
+        75
+      ]
+    },
+    {
+      "case": "width17d1",
+      "width": 17,
+      "delay": 1,
+      "proposals": 1,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: directed.v; formal: PROVED (outputs, shared registers and pipeline sums: temporal induction succeeded (length 1))",
+      "verified": true,
+      "primary": true,
+      "robust": true,
+      "gold": [
+        452.2,
+        692.22,
+        19,
+        52
+      ],
+      "gate": [
+        366.548,
+        568.31,
+        17,
+        36
+      ],
+      "alt_gold": [
+        439.432,
+        609.97,
+        19,
+        52
+      ],
+      "alt_gate": [
+        362.292,
+        608.56,
+        17,
+        36
+      ]
+    }
+  ],
+  "prior_proof_timeout": {
+    "case": "width12d5",
+    "width": 12,
+    "delay": 5,
+    "proposals": 1,
+    "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: directed.v; formal: timeout (solver timed out; completed base depth 14; no complete proof)",
+    "verified": false,
+    "primary": false,
+    "robust": false,
+    "gold": [
+      1055.488,
+      529.93,
+      14,
+      133
+    ],
+    "gate": [
+      658.616,
+      507.58,
+      13,
+      78
+    ],
+    "alt_gold": [
+      1040.326,
+      410.38,
+      14,
+      133
+    ],
+    "alt_gate": [
+      660.212,
+      459.12,
+      13,
+      78
+    ]
+  }
+}

@@ -205,8 +205,24 @@ class OptState:
 def node_arithmetic(st):
     from .arithmetic import candidates
     from .phase_counter import candidates as phase_candidates
+    from .pipeline_rewrite import candidates as pipeline_candidates
+    from .register_rewrite import candidates as register_candidates
     from .structure_search import candidates as structure_candidates
     if (st.budget.metric == "full" and st.budget.accept == "proved" and not st.budget.allow_relaxed):
+        if st.info.is_sequential:
+            for strategy, text in register_candidates(st.src, st.top):
+                c = st.new_cand(f"arithmetic:{strategy}", strategy="arithmetic")
+                c.text = text
+                c.plan = ("Store the low bits of a captured negative operand and reconstruct its extension."
+                          if strategy.startswith("compact_negative") else
+                          "Simplify zero flags and try modular decrement without changing control flow.")
+                st.pending.append(c)
+            for strategy, text, evidence in pipeline_candidates(st.cfg, st.src, st.top):
+                c = st.new_cand(f"arithmetic:{strategy}", strategy="arithmetic")
+                c.text, c.guidance = text, evidence
+                c.plan = ("Precompute full-width sums. Preserve the carry and output cycle. "
+                          f"Estimated register bits saved: {evidence['estimated_saved_bits']}.")
+                st.pending.append(c)
         generate = phase_candidates if st.info.is_sequential else structure_candidates
         for strategy, text in generate(st.src, st.top):
             c = st.new_cand(f"arithmetic:{strategy}", strategy="arithmetic")
@@ -545,8 +561,14 @@ def node_evaluate(st):
             log(f"{c.id} ({c.origin}): {c.status} {c.problem[:160]!r}", "eval")
 
 
+def _check_candidate(verifier, c, label):
+    if c.origin.startswith('arithmetic:precompute_') and c.guidance:
+        return verifier.verify([c.file], label, sum_relations=c.guidance['sum_relations'])
+    return verifier.verify([c.file], label)
+
+
 def _verify(st, c):
-    r = st.verifier.verify([c.file], c.id)
+    r = _check_candidate(st.verifier, c, c.id)
     c.verify = r
     if r.relaxed and c.status != "timing-worse":
         # usable only as a fallback (identical after reset; differs in power-up X / glitch events)
@@ -792,7 +814,7 @@ def node_finalize(st):
         # strict candidates first; relaxed ones only if no strict candidate has a gain
         for tier, pool in ((("strict", strict), ("relaxed", relaxed)) if ok else ()):
             for c in pool[:4]:
-                r = deep.verify([c.file], f"final_{c.id}")
+                r = _check_candidate(deep, c, f"final_{c.id}")
                 good = r.ok or (tier == "relaxed" and r.relaxed)
                 if good:
                     chosen = c
