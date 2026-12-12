@@ -53,6 +53,7 @@ def make_manifest(cfg, args, out, cases):
             "rewrite_mode": args.rewrite, "guidance": getattr(args,'guidance','off'), "platform": platform.platform(),
             "decision_policy": args.policy,
             "transfer_search": args.transfer_search,
+            "case_decode": cfg.case_decode,
             "model": cfg.llm_model if args.mode == "ai" else None,
             "endpoint": cfg.llm_base if args.mode == "ai" else None,
             "max_calls_per_case": args.max_calls if args.mode == "ai" else 0,
@@ -136,6 +137,7 @@ def main(argv=None):
     ap.add_argument("--budget", choices=["quick", "normal", "high"], default="quick")
     ap.add_argument("--resynth", choices=["off", "full", "fallback"], default="off")
     ap.add_argument("--no-arithmetic", action="store_true")
+    ap.add_argument("--no-case-decode", action="store_true", help="disable case factoring for comparisons")
     ap.add_argument("--transfer-search", choices=["base", "rotate", "first", "single", "frontier"],
                     help="base reproduces prior arithmetic search, rotate is the new strict default")
     ap.add_argument("--out", help="new directory; existing directory is refused")
@@ -181,7 +183,7 @@ def main(argv=None):
         write_json(str(out / "conditions.json"), manifests)
         differences = [k for k in ("source_sha256", "liberty_sha256", "yosys", "model", "feedback", "rewrite_mode", "guidance",
                                    "max_calls_per_case", "max_attempts_per_call", "budget", "resynth",
-                    "arithmetic", "inputs", "comb_unknown_inputs", "decision_policy", "transfer_search")
+                    "arithmetic", "inputs", "comb_unknown_inputs", "decision_policy", "transfer_search", "case_decode")
                        if any(m.get(k) != manifests[0].get(k) for m in manifests[1:])]
         write_json(str(out / "comparison-notes.json"), {
             "differing_conditions": differences,
@@ -196,6 +198,7 @@ def main(argv=None):
     cfg.rewrite_mode = args.rewrite
     cfg.decision_policy = args.policy
     cfg.transfer_search = args.transfer_search
+    cfg.case_decode = not args.no_case_decode and not args.no_arithmetic and args.policy == "default"
     cfg.evidence_guidance = args.guidance in ('on','scoped')
     cfg.pipeline_guidance = args.guidance == 'pipeline'
     cfg.guidance_mode = args.guidance

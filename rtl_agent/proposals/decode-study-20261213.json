@@ -1,0 +1,1764 @@
+{
+  "decode-off": {
+    "source_sha256": "6b6ae5f0b6669c57defc0d8cb821e3bde4d58db3f5c7cbdfa3e05ed20b4e17d1",
+    "liberty_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "yosys": "Yosys 0.70 (git sha1 28ba3cb92, Release, GNU /opt/rh/gcc-toolset-14/root/usr/bin/c++ 14.2.1)",
+    "case_decode": false,
+    "mode": "offline",
+    "inputs": {
+      "case1": {
+        "rtl": "dbfdb5cbbbd3f15709ef5918308c5400839cedf66f3bcb97af48f9b0de986571",
+        "tb": "67604afda23aaa72fdc9bd0d91bfc14e6f8c114f385188e969da73c8e36955dc",
+        "directed": {
+          "shift_edges.v": "4a21f6abcc9a497a43d8f9589a032a4b6dccaf55cd41680e5c46ae632071023b"
+        }
+      },
+      "case2": {
+        "rtl": "1d42362b0d09e1fc16e12aab9dfee39583fb9af141fc363710e35c959cc16873",
+        "tb": "2edd7e7e145cf7f90ed746c33182bddfa83d1a1fcfe18c385e7afcce75034803",
+        "directed": {
+          "rounding_edges.v": "071549927363bc4a499e928e87bd5d37fa5fbda96ee8788de02a4a31f8b3e7de"
+        }
+      },
+      "case3": {
+        "rtl": "ec8a083638dbd36009fa8dea9ebcfc6e080c8bd781905576a597edb70857c7ca",
+        "tb": "2f8011547cf9fa1c2b3ef00f1c02d8bbcac7e9e6defbdcf9bebfd84a4d8ef604",
+        "directed": {}
+      },
+      "case4": {
+        "rtl": "29234fb08eb361ace4da727583d7b5f4bed2d1a164fdff4811f3657da0a3ed84",
+        "tb": "c9f87ddffa8316103bce7fe7b0c2f0f4127862397bb40462effab29c7fe529da",
+        "directed": {}
+      },
+      "case5": {
+        "rtl": "67067237d33fa00128ceb7f60c3139cc1daae46d5c4af1d3e0ba140e63846fa2",
+        "tb": "3f2f035d89ee37705412c2f1da9d1e8ee359e7ef3a968452d9761f12432b04a6",
+        "directed": {
+          "accu_edges.v": "87534132ee7f9d88d93c6b762ecc1d5f93162baae2759b4ab670419f00c01c99"
+        }
+      },
+      "case6": {
+        "rtl": "5ee34c8a8e29aa89ced8dba30da4a48974bf25f6fe366e2e447ec095fe67bda9",
+        "tb": "63478c5aaf1be530cb1d7483283fbcd65afe3aa324c857c1593a5be452ddf5fe",
+        "directed": {
+          "stack_edges.v": "bb7fe61e418a348ae73e4fd3e20995a83577bc1ec0b1265772175f8199303919"
+        }
+      },
+      "case7": {
+        "rtl": "78ddd3f77dac5c273a906698773f19087d4a915c0a003857137188da4c26b8cb",
+        "tb": "e7fb491c0a01f9c7b693a3266f2c7454afe91984c9272c0146b910efdadc176a",
+        "directed": {
+          "adder_edges.v": "e6f8029f745659271566f8ef2b72c26f9a181eff0e1b25320859dc959ce99147"
+        }
+      },
+      "case8": {
+        "rtl": "d0bb171e8b6b701ca34c40328e8ab1be03995b659726f9c98f88db00796918df",
+        "tb": "08498880fac12bde1ffefb9100f640ac33b56ef93c0a39a82e726f6c1547bb41",
+        "directed": {
+          "divider_edges.v": "c6bfe4a897a7178b7f541454b4846135f5e8b7db6e62874d6a4483313b7f2498"
+        }
+      }
+    },
+    "seconds": 36.61,
+    "cases": {
+      "case1": {
+        "input_sha256": "dbfdb5cbbbd3f15709ef5918308c5400839cedf66f3bcb97af48f9b0de986571",
+        "output_sha256": "79a3cc875d13c96315420f1a077d1f427f0ac4b1f8513e6ed1f192919099b83a",
+        "base": {
+          "main": {
+            "area": 39.368,
+            "delay": 169.35,
+            "depth": 4,
+            "seq_area": 0
+          },
+          "alternate": {
+            "area": 39.368,
+            "delay": 169.35,
+            "depth": 4,
+            "seq_area": 0
+          }
+        },
+        "final": {
+          "main": {
+            "area": 37.772,
+            "delay": 168.87,
+            "depth": 4,
+            "seq_area": 0
+          },
+          "alternate": {
+            "area": 38.304,
+            "delay": 169.31,
+            "depth": 4,
+            "seq_area": 0
+          }
+        },
+        "tier": "strict",
+        "robust_gain": true,
+        "evidence": "sim: 2060 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, shift_edges.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+        "candidates": 3,
+        "api_calls": 0,
+        "time_s": 3.38
+      },
+      "case2": {
+        "input_sha256": "1d42362b0d09e1fc16e12aab9dfee39583fb9af141fc363710e35c959cc16873",
+        "output_sha256": "1d42362b0d09e1fc16e12aab9dfee39583fb9af141fc363710e35c959cc16873",
+        "base": {
+          "main": {
+            "area": 88.046,
+            "delay": 915.54,
+            "depth": 11,
+            "seq_area": 0
+          },
+          "alternate": {
+            "area": 89.642,
+            "delay": 887.96,
+            "depth": 12,
+            "seq_area": 0
+          }
+        },
+        "final": {
+          "main": {
+            "area": 88.046,
+            "delay": 915.54,
+            "depth": 11,
+            "seq_area": 0
+          },
+          "alternate": {
+            "area": 89.642,
+            "delay": 887.96,
+            "depth": 12,
+            "seq_area": 0
+          }
+        },
+        "tier": null,
+        "robust_gain": false,
+        "evidence": null,
+        "candidates": 0,
+        "api_calls": 0,
+        "time_s": 0.5,
+        "control_candidates": []
+      },
+      "case3": {
+        "input_sha256": "ec8a083638dbd36009fa8dea9ebcfc6e080c8bd781905576a597edb70857c7ca",
+        "output_sha256": "2dc67ca9fb12cc674471f83c32c0650cac50a60d3aaa2dccd6dc16f0ca266f35",
+        "base": {
+          "main": {
+            "area": 423.206,
+            "delay": 1152.03,
+            "depth": 32,
+            "seq_area": 0
+          },
+          "alternate": {
+            "area": 428.792,
+            "delay": 1194.69,
+            "depth": 32,
+            "seq_area": 0
+          }
+        },
+        "final": {
+          "main": {
+            "area": 422.142,
+            "delay": 1101.28,
+            "depth": 32,
+            "seq_area": 0
+          },
+          "alternate": {
+            "area": 428.792,
+            "delay": 1135.73,
+            "depth": 32,
+            "seq_area": 0
+          }
+        },
+        "tier": "strict",
+        "robust_gain": true,
+        "evidence": "sim: 20030 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+        "candidates": 30,
+        "api_calls": 0,
+        "time_s": 2.9
+      },
+      "case4": {
+        "input_sha256": "29234fb08eb361ace4da727583d7b5f4bed2d1a164fdff4811f3657da0a3ed84",
+        "output_sha256": "43ebb97adb9252f90fda9ff4114b8cccff65432a75b5cad7e510dcdb49b0bddf",
+        "base": {
+          "main": {
+            "area": 755.972,
+            "delay": 3097.18,
+            "depth": 63,
+            "seq_area": 0
+          },
+          "alternate": {
+            "area": 771.134,
+            "delay": 3219.0,
+            "depth": 57,
+            "seq_area": 0
+          }
+        },
+        "final": {
+          "main": {
+            "area": 750.652,
+            "delay": 2865.79,
+            "depth": 59,
+            "seq_area": 0
+          },
+          "alternate": {
+            "area": 759.696,
+            "delay": 3158.14,
+            "depth": 57,
+            "seq_area": 0
+          }
+        },
+        "tier": "strict",
+        "robust_gain": true,
+        "evidence": "sim: 20030 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+        "candidates": 49,
+        "api_calls": 0,
+        "time_s": 10.04
+      },
+      "case5": {
+        "input_sha256": "67067237d33fa00128ceb7f60c3139cc1daae46d5c4af1d3e0ba140e63846fa2",
+        "output_sha256": "6681590508db8a76fdd46ec362ffbc5d5db047b1ee0f4322a266091feda5dea7",
+        "base": {
+          "main": {
+            "area": 149.226,
+            "delay": 367.06,
+            "depth": 10,
+            "seq_area": 69.16
+          },
+          "alternate": {
+            "area": 157.472,
+            "delay": 369.34,
+            "depth": 10,
+            "seq_area": 69.16
+          }
+        },
+        "final": {
+          "main": {
+            "area": 148.96,
+            "delay": 345.29,
+            "depth": 10,
+            "seq_area": 69.16
+          },
+          "alternate": {
+            "area": 148.428,
+            "delay": 366.62,
+            "depth": 10,
+            "seq_area": 69.16
+          }
+        },
+        "tier": "strict",
+        "robust_gain": true,
+        "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, accu_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+        "candidates": 2,
+        "api_calls": 0,
+        "time_s": 1.5
+      },
+      "case6": {
+        "input_sha256": "5ee34c8a8e29aa89ced8dba30da4a48974bf25f6fe366e2e447ec095fe67bda9",
+        "output_sha256": "32ea4326f6407592c9f1e3549f305ce12badcd27c14441dba7e37d9adfcf4dbd",
+        "base": {
+          "main": {
+            "area": 229.558,
+            "delay": 229.41,
+            "depth": 5,
+            "seq_area": 108.528
+          },
+          "alternate": {
+            "area": 227.962,
+            "delay": 288.71,
+            "depth": 5,
+            "seq_area": 113.05
+          }
+        },
+        "final": {
+          "main": {
+            "area": 226.366,
+            "delay": 218.19,
+            "depth": 5,
+            "seq_area": 108.528
+          },
+          "alternate": {
+            "area": 226.366,
+            "delay": 267.15,
+            "depth": 5,
+            "seq_area": 113.05
+          }
+        },
+        "tier": "strict",
+        "robust_gain": true,
+        "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, stack_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+        "candidates": 2,
+        "api_calls": 0,
+        "time_s": 2.24
+      },
+      "case7": {
+        "input_sha256": "78ddd3f77dac5c273a906698773f19087d4a915c0a003857137188da4c26b8cb",
+        "output_sha256": "81280cf5b60ad8f2e1ee4030804b532eb2fd042546cd6940eee8a6dbbcae13a3",
+        "base": {
+          "main": {
+            "area": 2525.67,
+            "delay": 659.13,
+            "depth": 18,
+            "seq_area": 1915.2
+          },
+          "alternate": {
+            "area": 2471.14,
+            "delay": 651.79,
+            "depth": 18,
+            "seq_area": 1915.2
+          }
+        },
+        "final": {
+          "main": {
+            "area": 2057.51,
+            "delay": 646.42,
+            "depth": 17,
+            "seq_area": 1436.4
+          },
+          "alternate": {
+            "area": 2057.51,
+            "delay": 610.31,
+            "depth": 17,
+            "seq_area": 1436.4
+          }
+        },
+        "tier": "strict",
+        "robust_gain": true,
+        "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, adder_edges.v; formal: PROVED (outputs, shared registers and pipeline sums: temporal induction succeeded (length 1))",
+        "candidates": 19,
+        "api_calls": 0,
+        "time_s": 7.36
+      },
+      "case8": {
+        "input_sha256": "d0bb171e8b6b701ca34c40328e8ab1be03995b659726f9c98f88db00796918df",
+        "output_sha256": "d02e8d5508eaa7432af344fa34fa83c5d76d1808e339b0a4dc958f770a36a3eb",
+        "base": {
+          "main": {
+            "area": 421.61,
+            "delay": 506.95,
+            "depth": 11,
+            "seq_area": 149.226
+          },
+          "alternate": {
+            "area": 404.586,
+            "delay": 523.49,
+            "depth": 11,
+            "seq_area": 149.226
+          }
+        },
+        "final": {
+          "main": {
+            "area": 406.448,
+            "delay": 468.69,
+            "depth": 11,
+            "seq_area": 144.704
+          },
+          "alternate": {
+            "area": 391.818,
+            "delay": 451.61,
+            "depth": 11,
+            "seq_area": 144.704
+          }
+        },
+        "tier": "strict",
+        "robust_gain": true,
+        "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, divider_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 10))",
+        "candidates": 1,
+        "api_calls": 0,
+        "time_s": 8.69
+      }
+    }
+  },
+  "decode-regression": {
+    "source_sha256": "8e26784bf1d2c00f0a87337711775a4cda91a84df76e7786ce5146e0e1558d94",
+    "liberty_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "yosys": "Yosys 0.70 (git sha1 28ba3cb92, Release, GNU /opt/rh/gcc-toolset-14/root/usr/bin/c++ 14.2.1)",
+    "case_decode": true,
+    "mode": "offline",
+    "inputs": {
+      "case1": {
+        "rtl": "dbfdb5cbbbd3f15709ef5918308c5400839cedf66f3bcb97af48f9b0de986571",
+        "tb": "67604afda23aaa72fdc9bd0d91bfc14e6f8c114f385188e969da73c8e36955dc",
+        "directed": {
+          "shift_edges.v": "4a21f6abcc9a497a43d8f9589a032a4b6dccaf55cd41680e5c46ae632071023b"
+        }
+      },
+      "case2": {
+        "rtl": "1d42362b0d09e1fc16e12aab9dfee39583fb9af141fc363710e35c959cc16873",
+        "tb": "2edd7e7e145cf7f90ed746c33182bddfa83d1a1fcfe18c385e7afcce75034803",
+        "directed": {
+          "rounding_edges.v": "071549927363bc4a499e928e87bd5d37fa5fbda96ee8788de02a4a31f8b3e7de"
+        }
+      },
+      "case3": {
+        "rtl": "ec8a083638dbd36009fa8dea9ebcfc6e080c8bd781905576a597edb70857c7ca",
+        "tb": "2f8011547cf9fa1c2b3ef00f1c02d8bbcac7e9e6defbdcf9bebfd84a4d8ef604",
+        "directed": {}
+      },
+      "case4": {
+        "rtl": "29234fb08eb361ace4da727583d7b5f4bed2d1a164fdff4811f3657da0a3ed84",
+        "tb": "c9f87ddffa8316103bce7fe7b0c2f0f4127862397bb40462effab29c7fe529da",
+        "directed": {}
+      },
+      "case5": {
+        "rtl": "67067237d33fa00128ceb7f60c3139cc1daae46d5c4af1d3e0ba140e63846fa2",
+        "tb": "3f2f035d89ee37705412c2f1da9d1e8ee359e7ef3a968452d9761f12432b04a6",
+        "directed": {
+          "accu_edges.v": "87534132ee7f9d88d93c6b762ecc1d5f93162baae2759b4ab670419f00c01c99"
+        }
+      },
+      "case6": {
+        "rtl": "5ee34c8a8e29aa89ced8dba30da4a48974bf25f6fe366e2e447ec095fe67bda9",
+        "tb": "63478c5aaf1be530cb1d7483283fbcd65afe3aa324c857c1593a5be452ddf5fe",
+        "directed": {
+          "stack_edges.v": "bb7fe61e418a348ae73e4fd3e20995a83577bc1ec0b1265772175f8199303919"
+        }
+      },
+      "case7": {
+        "rtl": "78ddd3f77dac5c273a906698773f19087d4a915c0a003857137188da4c26b8cb",
+        "tb": "e7fb491c0a01f9c7b693a3266f2c7454afe91984c9272c0146b910efdadc176a",
+        "directed": {
+          "adder_edges.v": "e6f8029f745659271566f8ef2b72c26f9a181eff0e1b25320859dc959ce99147"
+        }
+      },
+      "case8": {
+        "rtl": "d0bb171e8b6b701ca34c40328e8ab1be03995b659726f9c98f88db00796918df",
+        "tb": "08498880fac12bde1ffefb9100f640ac33b56ef93c0a39a82e726f6c1547bb41",
+        "directed": {
+          "divider_edges.v": "c6bfe4a897a7178b7f541454b4846135f5e8b7db6e62874d6a4483313b7f2498"
+        }
+      }
+    },
+    "seconds": 36.57,
+    "cases": {
+      "case1": {
+        "input_sha256": "dbfdb5cbbbd3f15709ef5918308c5400839cedf66f3bcb97af48f9b0de986571",
+        "output_sha256": "79a3cc875d13c96315420f1a077d1f427f0ac4b1f8513e6ed1f192919099b83a",
+        "base": {
+          "main": {
+            "area": 39.368,
+            "delay": 169.35,
+            "depth": 4,
+            "seq_area": 0
+          },
+          "alternate": {
+            "area": 39.368,
+            "delay": 169.35,
+            "depth": 4,
+            "seq_area": 0
+          }
+        },
+        "final": {
+          "main": {
+            "area": 37.772,
+            "delay": 168.87,
+            "depth": 4,
+            "seq_area": 0
+          },
+          "alternate": {
+            "area": 38.304,
+            "delay": 169.31,
+            "depth": 4,
+            "seq_area": 0
+          }
+        },
+        "tier": "strict",
+        "robust_gain": true,
+        "evidence": "sim: 2060 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, shift_edges.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+        "candidates": 3,
+        "api_calls": 0,
+        "time_s": 3.41
+      },
+      "case2": {
+        "input_sha256": "1d42362b0d09e1fc16e12aab9dfee39583fb9af141fc363710e35c959cc16873",
+        "output_sha256": "24f0853336ac74bb4fc2628740a51cdb2f3dbc5ae6640fee4944c225b75ce2bd",
+        "base": {
+          "main": {
+            "area": 88.046,
+            "delay": 915.54,
+            "depth": 11,
+            "seq_area": 0
+          },
+          "alternate": {
+            "area": 89.642,
+            "delay": 887.96,
+            "depth": 12,
+            "seq_area": 0
+          }
+        },
+        "final": {
+          "main": {
+            "area": 86.45,
+            "delay": 848.61,
+            "depth": 11,
+            "seq_area": 0
+          },
+          "alternate": {
+            "area": 88.844,
+            "delay": 758.51,
+            "depth": 12,
+            "seq_area": 0
+          }
+        },
+        "tier": "strict",
+        "robust_gain": true,
+        "evidence": "sim: 20034 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, rounding_edges.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+        "candidates": 5,
+        "api_calls": 0,
+        "time_s": 2.17,
+        "control_candidates": [
+          {
+            "choice": "arithmetic:decode_group4_eq",
+            "status": "no-gain",
+            "metrics": [
+              [
+                88.312,
+                808.09,
+                12
+              ],
+              [
+                88.578,
+                840.85,
+                12
+              ]
+            ]
+          },
+          {
+            "choice": "arithmetic:decode_group4_bits_4",
+            "status": "verified",
+            "metrics": [
+              [
+                86.45,
+                848.61,
+                11
+              ],
+              [
+                88.844,
+                758.51,
+                12
+              ]
+            ]
+          },
+          {
+            "choice": "arithmetic:decode_group4_bits_3",
+            "status": "no-gain",
+            "metrics": [
+              [
+                88.312,
+                808.43,
+                12
+              ],
+              [
+                88.046,
+                731.62,
+                12
+              ]
+            ]
+          },
+          {
+            "choice": "arithmetic:decode_group4_bits_2",
+            "status": "no-gain",
+            "metrics": [
+              [
+                88.046,
+                790.13,
+                12
+              ],
+              [
+                88.046,
+                731.62,
+                12
+              ]
+            ]
+          },
+          {
+            "choice": "arithmetic:decode_group4_bits_1",
+            "status": "no-gain",
+            "metrics": [
+              [
+                88.312,
+                808.09,
+                12
+              ],
+              [
+                88.046,
+                731.62,
+                12
+              ]
+            ]
+          }
+        ]
+      },
+      "case3": {
+        "input_sha256": "ec8a083638dbd36009fa8dea9ebcfc6e080c8bd781905576a597edb70857c7ca",
+        "output_sha256": "2dc67ca9fb12cc674471f83c32c0650cac50a60d3aaa2dccd6dc16f0ca266f35",
+        "base": {
+          "main": {
+            "area": 423.206,
+            "delay": 1152.03,
+            "depth": 32,
+            "seq_area": 0
+          },
+          "alternate": {
+            "area": 428.792,
+            "delay": 1194.69,
+            "depth": 32,
+            "seq_area": 0
+          }
+        },
+        "final": {
+          "main": {
+            "area": 422.142,
+            "delay": 1101.28,
+            "depth": 32,
+            "seq_area": 0
+          },
+          "alternate": {
+            "area": 428.792,
+            "delay": 1135.73,
+            "depth": 32,
+            "seq_area": 0
+          }
+        },
+        "tier": "strict",
+        "robust_gain": true,
+        "evidence": "sim: 20030 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+        "candidates": 30,
+        "api_calls": 0,
+        "time_s": 3.16
+      },
+      "case4": {
+        "input_sha256": "29234fb08eb361ace4da727583d7b5f4bed2d1a164fdff4811f3657da0a3ed84",
+        "output_sha256": "43ebb97adb9252f90fda9ff4114b8cccff65432a75b5cad7e510dcdb49b0bddf",
+        "base": {
+          "main": {
+            "area": 755.972,
+            "delay": 3097.18,
+            "depth": 63,
+            "seq_area": 0
+          },
+          "alternate": {
+            "area": 771.134,
+            "delay": 3219.0,
+            "depth": 57,
+            "seq_area": 0
+          }
+        },
+        "final": {
+          "main": {
+            "area": 750.652,
+            "delay": 2865.79,
+            "depth": 59,
+            "seq_area": 0
+          },
+          "alternate": {
+            "area": 759.696,
+            "delay": 3158.14,
+            "depth": 57,
+            "seq_area": 0
+          }
+        },
+        "tier": "strict",
+        "robust_gain": true,
+        "evidence": "sim: 20030 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+        "candidates": 49,
+        "api_calls": 0,
+        "time_s": 10.07
+      },
+      "case5": {
+        "input_sha256": "67067237d33fa00128ceb7f60c3139cc1daae46d5c4af1d3e0ba140e63846fa2",
+        "output_sha256": "6681590508db8a76fdd46ec362ffbc5d5db047b1ee0f4322a266091feda5dea7",
+        "base": {
+          "main": {
+            "area": 149.226,
+            "delay": 367.06,
+            "depth": 10,
+            "seq_area": 69.16
+          },
+          "alternate": {
+            "area": 157.472,
+            "delay": 369.34,
+            "depth": 10,
+            "seq_area": 69.16
+          }
+        },
+        "final": {
+          "main": {
+            "area": 148.96,
+            "delay": 345.29,
+            "depth": 10,
+            "seq_area": 69.16
+          },
+          "alternate": {
+            "area": 148.428,
+            "delay": 366.62,
+            "depth": 10,
+            "seq_area": 69.16
+          }
+        },
+        "tier": "strict",
+        "robust_gain": true,
+        "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, accu_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+        "candidates": 2,
+        "api_calls": 0,
+        "time_s": 1.46
+      },
+      "case6": {
+        "input_sha256": "5ee34c8a8e29aa89ced8dba30da4a48974bf25f6fe366e2e447ec095fe67bda9",
+        "output_sha256": "32ea4326f6407592c9f1e3549f305ce12badcd27c14441dba7e37d9adfcf4dbd",
+        "base": {
+          "main": {
+            "area": 229.558,
+            "delay": 229.41,
+            "depth": 5,
+            "seq_area": 108.528
+          },
+          "alternate": {
+            "area": 227.962,
+            "delay": 288.71,
+            "depth": 5,
+            "seq_area": 113.05
+          }
+        },
+        "final": {
+          "main": {
+            "area": 226.366,
+            "delay": 218.19,
+            "depth": 5,
+            "seq_area": 108.528
+          },
+          "alternate": {
+            "area": 226.366,
+            "delay": 267.15,
+            "depth": 5,
+            "seq_area": 113.05
+          }
+        },
+        "tier": "strict",
+        "robust_gain": true,
+        "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, stack_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+        "candidates": 2,
+        "api_calls": 0,
+        "time_s": 2.05
+      },
+      "case7": {
+        "input_sha256": "78ddd3f77dac5c273a906698773f19087d4a915c0a003857137188da4c26b8cb",
+        "output_sha256": "81280cf5b60ad8f2e1ee4030804b532eb2fd042546cd6940eee8a6dbbcae13a3",
+        "base": {
+          "main": {
+            "area": 2525.67,
+            "delay": 659.13,
+            "depth": 18,
+            "seq_area": 1915.2
+          },
+          "alternate": {
+            "area": 2471.14,
+            "delay": 651.79,
+            "depth": 18,
+            "seq_area": 1915.2
+          }
+        },
+        "final": {
+          "main": {
+            "area": 2057.51,
+            "delay": 646.42,
+            "depth": 17,
+            "seq_area": 1436.4
+          },
+          "alternate": {
+            "area": 2057.51,
+            "delay": 610.31,
+            "depth": 17,
+            "seq_area": 1436.4
+          }
+        },
+        "tier": "strict",
+        "robust_gain": true,
+        "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, adder_edges.v; formal: PROVED (outputs, shared registers and pipeline sums: temporal induction succeeded (length 1))",
+        "candidates": 19,
+        "api_calls": 0,
+        "time_s": 6.74
+      },
+      "case8": {
+        "input_sha256": "d0bb171e8b6b701ca34c40328e8ab1be03995b659726f9c98f88db00796918df",
+        "output_sha256": "d02e8d5508eaa7432af344fa34fa83c5d76d1808e339b0a4dc958f770a36a3eb",
+        "base": {
+          "main": {
+            "area": 421.61,
+            "delay": 506.95,
+            "depth": 11,
+            "seq_area": 149.226
+          },
+          "alternate": {
+            "area": 404.586,
+            "delay": 523.49,
+            "depth": 11,
+            "seq_area": 149.226
+          }
+        },
+        "final": {
+          "main": {
+            "area": 406.448,
+            "delay": 468.69,
+            "depth": 11,
+            "seq_area": 144.704
+          },
+          "alternate": {
+            "area": 391.818,
+            "delay": 451.61,
+            "depth": 11,
+            "seq_area": 144.704
+          }
+        },
+        "tier": "strict",
+        "robust_gain": true,
+        "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, divider_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 10))",
+        "candidates": 1,
+        "api_calls": 0,
+        "time_s": 7.51
+      }
+    }
+  },
+  "decode-final": {
+    "source_sha256": "6b6ae5f0b6669c57defc0d8cb821e3bde4d58db3f5c7cbdfa3e05ed20b4e17d1",
+    "liberty_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "yosys": "Yosys 0.70 (git sha1 28ba3cb92, Release, GNU /opt/rh/gcc-toolset-14/root/usr/bin/c++ 14.2.1)",
+    "case_decode": true,
+    "mode": "offline",
+    "inputs": {
+      "case1": {
+        "rtl": "dbfdb5cbbbd3f15709ef5918308c5400839cedf66f3bcb97af48f9b0de986571",
+        "tb": "67604afda23aaa72fdc9bd0d91bfc14e6f8c114f385188e969da73c8e36955dc",
+        "directed": {
+          "shift_edges.v": "4a21f6abcc9a497a43d8f9589a032a4b6dccaf55cd41680e5c46ae632071023b"
+        }
+      },
+      "case2": {
+        "rtl": "1d42362b0d09e1fc16e12aab9dfee39583fb9af141fc363710e35c959cc16873",
+        "tb": "2edd7e7e145cf7f90ed746c33182bddfa83d1a1fcfe18c385e7afcce75034803",
+        "directed": {
+          "rounding_edges.v": "071549927363bc4a499e928e87bd5d37fa5fbda96ee8788de02a4a31f8b3e7de"
+        }
+      },
+      "case3": {
+        "rtl": "ec8a083638dbd36009fa8dea9ebcfc6e080c8bd781905576a597edb70857c7ca",
+        "tb": "2f8011547cf9fa1c2b3ef00f1c02d8bbcac7e9e6defbdcf9bebfd84a4d8ef604",
+        "directed": {}
+      },
+      "case4": {
+        "rtl": "29234fb08eb361ace4da727583d7b5f4bed2d1a164fdff4811f3657da0a3ed84",
+        "tb": "c9f87ddffa8316103bce7fe7b0c2f0f4127862397bb40462effab29c7fe529da",
+        "directed": {}
+      },
+      "case5": {
+        "rtl": "67067237d33fa00128ceb7f60c3139cc1daae46d5c4af1d3e0ba140e63846fa2",
+        "tb": "3f2f035d89ee37705412c2f1da9d1e8ee359e7ef3a968452d9761f12432b04a6",
+        "directed": {
+          "accu_edges.v": "87534132ee7f9d88d93c6b762ecc1d5f93162baae2759b4ab670419f00c01c99"
+        }
+      },
+      "case6": {
+        "rtl": "5ee34c8a8e29aa89ced8dba30da4a48974bf25f6fe366e2e447ec095fe67bda9",
+        "tb": "63478c5aaf1be530cb1d7483283fbcd65afe3aa324c857c1593a5be452ddf5fe",
+        "directed": {
+          "stack_edges.v": "bb7fe61e418a348ae73e4fd3e20995a83577bc1ec0b1265772175f8199303919"
+        }
+      },
+      "case7": {
+        "rtl": "78ddd3f77dac5c273a906698773f19087d4a915c0a003857137188da4c26b8cb",
+        "tb": "e7fb491c0a01f9c7b693a3266f2c7454afe91984c9272c0146b910efdadc176a",
+        "directed": {
+          "adder_edges.v": "e6f8029f745659271566f8ef2b72c26f9a181eff0e1b25320859dc959ce99147"
+        }
+      },
+      "case8": {
+        "rtl": "d0bb171e8b6b701ca34c40328e8ab1be03995b659726f9c98f88db00796918df",
+        "tb": "08498880fac12bde1ffefb9100f640ac33b56ef93c0a39a82e726f6c1547bb41",
+        "directed": {
+          "divider_edges.v": "c6bfe4a897a7178b7f541454b4846135f5e8b7db6e62874d6a4483313b7f2498"
+        }
+      }
+    },
+    "seconds": 37.68,
+    "cases": {
+      "case1": {
+        "input_sha256": "dbfdb5cbbbd3f15709ef5918308c5400839cedf66f3bcb97af48f9b0de986571",
+        "output_sha256": "79a3cc875d13c96315420f1a077d1f427f0ac4b1f8513e6ed1f192919099b83a",
+        "base": {
+          "main": {
+            "area": 39.368,
+            "delay": 169.35,
+            "depth": 4,
+            "seq_area": 0
+          },
+          "alternate": {
+            "area": 39.368,
+            "delay": 169.35,
+            "depth": 4,
+            "seq_area": 0
+          }
+        },
+        "final": {
+          "main": {
+            "area": 37.772,
+            "delay": 168.87,
+            "depth": 4,
+            "seq_area": 0
+          },
+          "alternate": {
+            "area": 38.304,
+            "delay": 169.31,
+            "depth": 4,
+            "seq_area": 0
+          }
+        },
+        "tier": "strict",
+        "robust_gain": true,
+        "evidence": "sim: 2060 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, shift_edges.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+        "candidates": 3,
+        "api_calls": 0,
+        "time_s": 3.75
+      },
+      "case2": {
+        "input_sha256": "1d42362b0d09e1fc16e12aab9dfee39583fb9af141fc363710e35c959cc16873",
+        "output_sha256": "24f0853336ac74bb4fc2628740a51cdb2f3dbc5ae6640fee4944c225b75ce2bd",
+        "base": {
+          "main": {
+            "area": 88.046,
+            "delay": 915.54,
+            "depth": 11,
+            "seq_area": 0
+          },
+          "alternate": {
+            "area": 89.642,
+            "delay": 887.96,
+            "depth": 12,
+            "seq_area": 0
+          }
+        },
+        "final": {
+          "main": {
+            "area": 86.45,
+            "delay": 848.61,
+            "depth": 11,
+            "seq_area": 0
+          },
+          "alternate": {
+            "area": 88.844,
+            "delay": 758.51,
+            "depth": 12,
+            "seq_area": 0
+          }
+        },
+        "tier": "strict",
+        "robust_gain": true,
+        "evidence": "sim: 20034 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, rounding_edges.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+        "candidates": 5,
+        "api_calls": 0,
+        "time_s": 2.29,
+        "control_candidates": [
+          {
+            "choice": "arithmetic:decode_group4_eq",
+            "status": "no-gain",
+            "metrics": [
+              [
+                88.312,
+                808.09,
+                12
+              ],
+              [
+                88.578,
+                840.85,
+                12
+              ]
+            ]
+          },
+          {
+            "choice": "arithmetic:decode_group4_bits_4",
+            "status": "verified",
+            "metrics": [
+              [
+                86.45,
+                848.61,
+                11
+              ],
+              [
+                88.844,
+                758.51,
+                12
+              ]
+            ]
+          },
+          {
+            "choice": "arithmetic:decode_group4_bits_3",
+            "status": "no-gain",
+            "metrics": [
+              [
+                88.312,
+                808.43,
+                12
+              ],
+              [
+                88.046,
+                731.62,
+                12
+              ]
+            ]
+          },
+          {
+            "choice": "arithmetic:decode_group4_bits_2",
+            "status": "no-gain",
+            "metrics": [
+              [
+                88.046,
+                790.13,
+                12
+              ],
+              [
+                88.046,
+                731.62,
+                12
+              ]
+            ]
+          },
+          {
+            "choice": "arithmetic:decode_group4_bits_1",
+            "status": "no-gain",
+            "metrics": [
+              [
+                88.312,
+                808.09,
+                12
+              ],
+              [
+                88.046,
+                731.62,
+                12
+              ]
+            ]
+          }
+        ]
+      },
+      "case3": {
+        "input_sha256": "ec8a083638dbd36009fa8dea9ebcfc6e080c8bd781905576a597edb70857c7ca",
+        "output_sha256": "2dc67ca9fb12cc674471f83c32c0650cac50a60d3aaa2dccd6dc16f0ca266f35",
+        "base": {
+          "main": {
+            "area": 423.206,
+            "delay": 1152.03,
+            "depth": 32,
+            "seq_area": 0
+          },
+          "alternate": {
+            "area": 428.792,
+            "delay": 1194.69,
+            "depth": 32,
+            "seq_area": 0
+          }
+        },
+        "final": {
+          "main": {
+            "area": 422.142,
+            "delay": 1101.28,
+            "depth": 32,
+            "seq_area": 0
+          },
+          "alternate": {
+            "area": 428.792,
+            "delay": 1135.73,
+            "depth": 32,
+            "seq_area": 0
+          }
+        },
+        "tier": "strict",
+        "robust_gain": true,
+        "evidence": "sim: 20030 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+        "candidates": 30,
+        "api_calls": 0,
+        "time_s": 3.12
+      },
+      "case4": {
+        "input_sha256": "29234fb08eb361ace4da727583d7b5f4bed2d1a164fdff4811f3657da0a3ed84",
+        "output_sha256": "43ebb97adb9252f90fda9ff4114b8cccff65432a75b5cad7e510dcdb49b0bddf",
+        "base": {
+          "main": {
+            "area": 755.972,
+            "delay": 3097.18,
+            "depth": 63,
+            "seq_area": 0
+          },
+          "alternate": {
+            "area": 771.134,
+            "delay": 3219.0,
+            "depth": 57,
+            "seq_area": 0
+          }
+        },
+        "final": {
+          "main": {
+            "area": 750.652,
+            "delay": 2865.79,
+            "depth": 59,
+            "seq_area": 0
+          },
+          "alternate": {
+            "area": 759.696,
+            "delay": 3158.14,
+            "depth": 57,
+            "seq_area": 0
+          }
+        },
+        "tier": "strict",
+        "robust_gain": true,
+        "evidence": "sim: 20030 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+        "candidates": 49,
+        "api_calls": 0,
+        "time_s": 10.43
+      },
+      "case5": {
+        "input_sha256": "67067237d33fa00128ceb7f60c3139cc1daae46d5c4af1d3e0ba140e63846fa2",
+        "output_sha256": "6681590508db8a76fdd46ec362ffbc5d5db047b1ee0f4322a266091feda5dea7",
+        "base": {
+          "main": {
+            "area": 149.226,
+            "delay": 367.06,
+            "depth": 10,
+            "seq_area": 69.16
+          },
+          "alternate": {
+            "area": 157.472,
+            "delay": 369.34,
+            "depth": 10,
+            "seq_area": 69.16
+          }
+        },
+        "final": {
+          "main": {
+            "area": 148.96,
+            "delay": 345.29,
+            "depth": 10,
+            "seq_area": 69.16
+          },
+          "alternate": {
+            "area": 148.428,
+            "delay": 366.62,
+            "depth": 10,
+            "seq_area": 69.16
+          }
+        },
+        "tier": "strict",
+        "robust_gain": true,
+        "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, accu_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+        "candidates": 2,
+        "api_calls": 0,
+        "time_s": 1.58
+      },
+      "case6": {
+        "input_sha256": "5ee34c8a8e29aa89ced8dba30da4a48974bf25f6fe366e2e447ec095fe67bda9",
+        "output_sha256": "32ea4326f6407592c9f1e3549f305ce12badcd27c14441dba7e37d9adfcf4dbd",
+        "base": {
+          "main": {
+            "area": 229.558,
+            "delay": 229.41,
+            "depth": 5,
+            "seq_area": 108.528
+          },
+          "alternate": {
+            "area": 227.962,
+            "delay": 288.71,
+            "depth": 5,
+            "seq_area": 113.05
+          }
+        },
+        "final": {
+          "main": {
+            "area": 226.366,
+            "delay": 218.19,
+            "depth": 5,
+            "seq_area": 108.528
+          },
+          "alternate": {
+            "area": 226.366,
+            "delay": 267.15,
+            "depth": 5,
+            "seq_area": 113.05
+          }
+        },
+        "tier": "strict",
+        "robust_gain": true,
+        "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, stack_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+        "candidates": 2,
+        "api_calls": 0,
+        "time_s": 2.11
+      },
+      "case7": {
+        "input_sha256": "78ddd3f77dac5c273a906698773f19087d4a915c0a003857137188da4c26b8cb",
+        "output_sha256": "81280cf5b60ad8f2e1ee4030804b532eb2fd042546cd6940eee8a6dbbcae13a3",
+        "base": {
+          "main": {
+            "area": 2525.67,
+            "delay": 659.13,
+            "depth": 18,
+            "seq_area": 1915.2
+          },
+          "alternate": {
+            "area": 2471.14,
+            "delay": 651.79,
+            "depth": 18,
+            "seq_area": 1915.2
+          }
+        },
+        "final": {
+          "main": {
+            "area": 2057.51,
+            "delay": 646.42,
+            "depth": 17,
+            "seq_area": 1436.4
+          },
+          "alternate": {
+            "area": 2057.51,
+            "delay": 610.31,
+            "depth": 17,
+            "seq_area": 1436.4
+          }
+        },
+        "tier": "strict",
+        "robust_gain": true,
+        "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, adder_edges.v; formal: PROVED (outputs, shared registers and pipeline sums: temporal induction succeeded (length 1))",
+        "candidates": 19,
+        "api_calls": 0,
+        "time_s": 7.09
+      },
+      "case8": {
+        "input_sha256": "d0bb171e8b6b701ca34c40328e8ab1be03995b659726f9c98f88db00796918df",
+        "output_sha256": "d02e8d5508eaa7432af344fa34fa83c5d76d1808e339b0a4dc958f770a36a3eb",
+        "base": {
+          "main": {
+            "area": 421.61,
+            "delay": 506.95,
+            "depth": 11,
+            "seq_area": 149.226
+          },
+          "alternate": {
+            "area": 404.586,
+            "delay": 523.49,
+            "depth": 11,
+            "seq_area": 149.226
+          }
+        },
+        "final": {
+          "main": {
+            "area": 406.448,
+            "delay": 468.69,
+            "depth": 11,
+            "seq_area": 144.704
+          },
+          "alternate": {
+            "area": 391.818,
+            "delay": 451.61,
+            "depth": 11,
+            "seq_area": 144.704
+          }
+        },
+        "tier": "strict",
+        "robust_gain": true,
+        "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, divider_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 10))",
+        "candidates": 1,
+        "api_calls": 0,
+        "time_s": 7.31
+      }
+    }
+  },
+  "additional_tests": [
+    {
+      "name": "round_5",
+      "count": 5,
+      "chosen": "arithmetic:decode_group4_bits_4",
+      "metrics": [
+        [
+          27.93,
+          289.63,
+          5
+        ],
+        [
+          27.132,
+          265.59,
+          5
+        ],
+        [
+          30.058,
+          288.1,
+          5
+        ],
+        [
+          27.132,
+          265.59,
+          5
+        ]
+      ],
+      "evidence": "sim: 4110 vectors/cycles strict-VCD PASS; formal: PROVED (ABC iprove: miter output is constant 0)",
+      "input_sha256": "393ab56280d038d4ec2e3d32e2f9764dac7e2ebf39d4090e8b95a295ddd0ca36",
+      "output_sha256": "f588b6f2403199ac95a2d6436c6c6ddee0e52f7bc6e416dd83f7a235af44d0be"
+    },
+    {
+      "name": "round_8",
+      "count": 5,
+      "chosen": "arithmetic:decode_group4_eq",
+      "metrics": [
+        [
+          37.24,
+          375.62,
+          6
+        ],
+        [
+          36.974,
+          278.29,
+          6
+        ],
+        [
+          37.772,
+          348.71,
+          7
+        ],
+        [
+          36.442,
+          342.43,
+          7
+        ]
+      ],
+      "evidence": "sim: 32782 vectors/cycles strict-VCD PASS; formal: PROVED (ABC iprove: miter output is constant 0)",
+      "input_sha256": "b4dbe2a4e439051543bff25bd5dc860323a94fd7899ee4608e7e4db42e117eb6",
+      "output_sha256": "54900646b437b9a79050786f66c8f1392a5a820bdc7bb46b1692d4c8f201a116"
+    },
+    {
+      "name": "round_12",
+      "count": 5,
+      "chosen": null,
+      "metrics": [
+        [
+          49.21,
+          491.7,
+          7
+        ],
+        [
+          49.21,
+          491.7,
+          7
+        ],
+        [
+          50.54,
+          451.51,
+          8
+        ],
+        [
+          50.54,
+          451.51,
+          8
+        ]
+      ],
+      "evidence": null,
+      "input_sha256": "013a6388f5eb8749531d2a38dea33560de4a171146b0b4cf973ed26e3890582f",
+      "output_sha256": "013a6388f5eb8749531d2a38dea33560de4a171146b0b4cf973ed26e3890582f"
+    },
+    {
+      "name": "round_16",
+      "count": 5,
+      "chosen": null,
+      "metrics": [
+        [
+          62.51,
+          553.67,
+          9
+        ],
+        [
+          62.51,
+          553.67,
+          9
+        ],
+        [
+          63.042,
+          597.86,
+          9
+        ],
+        [
+          63.042,
+          597.86,
+          9
+        ]
+      ],
+      "evidence": null,
+      "input_sha256": "ed29bfbca5859bbd7da65e9b4b029312bb48b333874d547e9ac176992ab45a01",
+      "output_sha256": "ed29bfbca5859bbd7da65e9b4b029312bb48b333874d547e9ac176992ab45a01"
+    },
+    {
+      "name": "round_20",
+      "count": 5,
+      "chosen": null,
+      "metrics": [
+        [
+          75.81,
+          800.78,
+          10
+        ],
+        [
+          75.81,
+          800.78,
+          10
+        ],
+        [
+          75.012,
+          591.93,
+          11
+        ],
+        [
+          75.012,
+          591.93,
+          11
+        ]
+      ],
+      "evidence": null,
+      "input_sha256": "8c1574a4ace5b0e76fc99866deb72187305f266885b365ba6e3b57a74ee4f17c",
+      "output_sha256": "8c1574a4ace5b0e76fc99866deb72187305f266885b365ba6e3b57a74ee4f17c"
+    },
+    {
+      "name": "round_23",
+      "count": 5,
+      "chosen": "arithmetic:decode_group4_bits_2",
+      "metrics": [
+        [
+          85.652,
+          871.81,
+          11
+        ],
+        [
+          83.79,
+          798.63,
+          11
+        ],
+        [
+          85.386,
+          789.8,
+          12
+        ],
+        [
+          85.12,
+          787.27,
+          11
+        ]
+      ],
+      "evidence": "sim: 20034 vectors/cycles strict-VCD PASS; formal: PROVED (ABC iprove: miter output is constant 0)",
+      "input_sha256": "06be4b7e3cabe486970980feb981fc91d9737873bf3f92b4ab15724b41c88657",
+      "output_sha256": "e3779ca501cd6274ea39d1645e77b7e80e053a1e8860afbdee5fe6a0e3fd6bda"
+    },
+    {
+      "name": "round_25",
+      "count": 5,
+      "chosen": null,
+      "metrics": [
+        [
+          91.77,
+          842.27,
+          12
+        ],
+        [
+          91.77,
+          842.27,
+          12
+        ],
+        [
+          92.036,
+          844.91,
+          12
+        ],
+        [
+          92.036,
+          844.91,
+          12
+        ]
+      ],
+      "evidence": null,
+      "input_sha256": "a14c8b535224f954bca095dd8c65cd141743a2bbdb59466ae9c6985ccaa0695b",
+      "output_sha256": "a14c8b535224f954bca095dd8c65cd141743a2bbdb59466ae9c6985ccaa0695b"
+    },
+    {
+      "name": "round_32",
+      "count": 5,
+      "chosen": null,
+      "metrics": [
+        [
+          114.38,
+          1207.35,
+          14
+        ],
+        [
+          114.38,
+          1207.35,
+          14
+        ],
+        [
+          114.114,
+          1016.13,
+          15
+        ],
+        [
+          114.114,
+          1016.13,
+          15
+        ]
+      ],
+      "evidence": null,
+      "input_sha256": "c80135a1d6c2e80b42d128316c3d09877a653afb52c79354836d9ebb9a7300d5",
+      "output_sha256": "c80135a1d6c2e80b42d128316c3d09877a653afb52c79354836d9ebb9a7300d5"
+    },
+    {
+      "name": "logic_5",
+      "count": 5,
+      "chosen": "arithmetic:decode_group4_bits_2",
+      "metrics": [
+        [
+          36.176,
+          206.6,
+          4
+        ],
+        [
+          32.186,
+          119.86,
+          4
+        ],
+        [
+          37.772,
+          215.75,
+          4
+        ],
+        [
+          32.186,
+          119.86,
+          4
+        ]
+      ],
+      "evidence": "sim: 16410 vectors/cycles strict-VCD PASS; formal: PROVED (ABC iprove: miter output is constant 0)",
+      "input_sha256": "cc30cae079f694dabe05aa1674edc97cda4ecdf43874e3bc9457ab852c9fe88b",
+      "output_sha256": "323d85127a28508385711c4bd100b281fab4803e155fab6685bfad59b05f66e0"
+    },
+    {
+      "name": "alu_5",
+      "count": 5,
+      "chosen": "arithmetic:decode_group4_bits_8",
+      "metrics": [
+        [
+          77.406,
+          287.51,
+          7
+        ],
+        [
+          61.446,
+          256.19,
+          7
+        ],
+        [
+          72.884,
+          385.95,
+          8
+        ],
+        [
+          72.618,
+          315.08,
+          8
+        ]
+      ],
+      "evidence": "sim: 16410 vectors/cycles strict-VCD PASS; formal: PROVED (ABC iprove: miter output is constant 0)",
+      "input_sha256": "9a229bb9e32f7944d4ca6f583351062ee812b0dc23429edf9309631e98993e85",
+      "output_sha256": "1704f8704fce60c15aee47edfb8da7988550687312772f1a8572d0794a466f52"
+    },
+    {
+      "name": "logic_8",
+      "count": 5,
+      "chosen": "arithmetic:decode_group4_bits_2",
+      "metrics": [
+        [
+          56.392,
+          253.48,
+          4
+        ],
+        [
+          51.338,
+          119.86,
+          4
+        ],
+        [
+          61.712,
+          264.05,
+          4
+        ],
+        [
+          51.338,
+          119.86,
+          4
+        ]
+      ],
+      "evidence": "sim: 20036 vectors/cycles strict-VCD PASS; formal: PROVED (ABC iprove: miter output is constant 0)",
+      "input_sha256": "4439964b1d5abc4de6fe38011d82c13dbd05aeab26a2d40220293d93621276aa",
+      "output_sha256": "ddf9cf9bd8ddd56ae5ab1e35ef24521e8306fa219eaa9609fda98a93d2bcdf52"
+    },
+    {
+      "name": "alu_8",
+      "count": 5,
+      "chosen": null,
+      "metrics": [
+        [
+          136.192,
+          441.97,
+          10
+        ],
+        [
+          136.192,
+          441.97,
+          10
+        ],
+        [
+          122.892,
+          513.87,
+          12
+        ],
+        [
+          122.892,
+          513.87,
+          12
+        ]
+      ],
+      "evidence": null,
+      "input_sha256": "25edf6b75b61faca9ca79de1de0a0cf0204a52475baeb13f239bfd3580bc02a1",
+      "output_sha256": "25edf6b75b61faca9ca79de1de0a0cf0204a52475baeb13f239bfd3580bc02a1"
+    },
+    {
+      "name": "logic_13",
+      "count": 5,
+      "chosen": "arithmetic:decode_group4_bits_2",
+      "metrics": [
+        [
+          85.12,
+          349.65,
+          4
+        ],
+        [
+          83.258,
+          119.86,
+          4
+        ],
+        [
+          85.386,
+          356.42,
+          4
+        ],
+        [
+          83.258,
+          119.86,
+          4
+        ]
+      ],
+      "evidence": "sim: 20040 vectors/cycles strict-VCD PASS; formal: PROVED (ABC iprove: miter output is constant 0)",
+      "input_sha256": "fa3d771bb3c9da4d3af89f50065b71bbb9de435459a2b054a606ec582dcda9e3",
+      "output_sha256": "7c236df8f486d3dfc3723413118426718355c292a179ac9937790fa0d6413cf9"
+    },
+    {
+      "name": "alu_13",
+      "count": 5,
+      "chosen": null,
+      "metrics": [
+        [
+          231.154,
+          542.12,
+          14
+        ],
+        [
+          231.154,
+          542.12,
+          14
+        ],
+        [
+          232.218,
+          778.42,
+          15
+        ],
+        [
+          232.218,
+          778.42,
+          15
+        ]
+      ],
+      "evidence": null,
+      "input_sha256": "7496af512fd70be42be17890afa31a02b7e6a1085cb060c0457db65f8e6e3830",
+      "output_sha256": "7496af512fd70be42be17890afa31a02b7e6a1085cb060c0457db65f8e6e3830"
+    },
+    {
+      "name": "logic_24",
+      "count": 5,
+      "chosen": "arithmetic:decode_group4_eq",
+      "metrics": [
+        [
+          154.28,
+          538.81,
+          4
+        ],
+        [
+          138.32,
+          256.31,
+          4
+        ],
+        [
+          172.368,
+          545.36,
+          4
+        ],
+        [
+          137.522,
+          260.42,
+          4
+        ]
+      ],
+      "evidence": "sim: 20036 vectors/cycles strict-VCD PASS; formal: PROVED (ABC iprove: miter output is constant 0)",
+      "input_sha256": "02d3c979fc1e92c8f5222f4d246f45873c1b6365366725aac1c88bf787cab92d",
+      "output_sha256": "947d309d5fe6953e3d1b73f786778e5a98c9f4b3d6b6c440e6b897aae60cb9c4"
+    },
+    {
+      "name": "alu_24",
+      "count": 5,
+      "chosen": null,
+      "metrics": [
+        [
+          445.816,
+          926.96,
+          25
+        ],
+        [
+          445.816,
+          926.96,
+          25
+        ],
+        [
+          428.792,
+          1246.28,
+          25
+        ],
+        [
+          428.792,
+          1246.28,
+          25
+        ]
+      ],
+      "evidence": null,
+      "input_sha256": "a7df9c240b74ccc958c281009c8208fbc2cacd2775644aa0538c4aa34bf7f4f3",
+      "output_sha256": "a7df9c240b74ccc958c281009c8208fbc2cacd2775644aa0538c4aa34bf7f4f3"
+    }
+  ],
+  "additional_metrics_order": [
+    "main_original",
+    "main_result",
+    "alternate_original",
+    "alternate_result"
+  ],
+  "metrics_fields": [
+    "area_um2",
+    "delay_ps",
+    "depth"
+  ]
+}

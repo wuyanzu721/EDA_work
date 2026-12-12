@@ -225,6 +225,13 @@ def node_arithmetic(st):
                           f"Estimated register bits saved: {evidence['estimated_saved_bits']}.")
                 st.pending.append(c)
         else:
+            if getattr(st.cfg, "case_decode", True):
+                from .case_decode import candidates as decode_candidates
+                for strategy, text in decode_candidates(st.src):
+                    c = st.new_cand(f"arithmetic:decode_{strategy}", strategy="arithmetic")
+                    c.text = text
+                    c.plan = "Keep exact case membership and factor the selection tree inside valid labels."
+                    st.pending.append(c)
             if getattr(st.cfg, "transfer_search", "rotate") == "rotate":
                 from itertools import islice
                 from .transfer_search import edits
@@ -513,6 +520,13 @@ def _prepare(st, c):
                      "flow does not map memories, which hides their logic instead of reducing it. Implement "
                      "storage as registers like the original (constant-index or reset-loop style).")
         return
+    if c.origin.startswith("arithmetic:decode_"):
+        from .synth import robust_gain
+        if (not getattr(c.synth, "alt", None) or not getattr(st.base, "alt", None)
+                or not robust_gain(c.synth, st.base)):
+            c.status = "no-gain"
+            c.problem = "[metrics] decoder rewrite requires gain and non-increasing depth on both flows"
+            return
     if area_gain(c.synth, st.base) and not timing_kept(c.synth, st.base):
         c.status, c.repairable = "timing-worse", True
         c.problem = (f"[metrics] {c.synth.describe()}: the area is good but the timing is worse than the "
