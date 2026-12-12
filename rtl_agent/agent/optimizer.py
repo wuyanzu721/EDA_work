@@ -5,6 +5,7 @@
                                    +-> finalize -> END
 """
 
+import hashlib
 import os
 import shutil
 import tempfile
@@ -44,6 +45,8 @@ class Candidate:
         self.repairable = False
         self.patch = None             # Application is distinct from correctness and PPA gain.
         self.guidance = None
+        self.rtl_sha256 = None
+        self.duplicate_of = None
         self.repair_contract = None
 
     def score(self, base):
@@ -70,7 +73,8 @@ class Candidate:
                 "course": self.course.to_dict() if self.course else None,
                 "verify": self.verify.to_dict() if self.verify else None,
                 "feedback": getattr(self, "feedback", None), "patch": self.patch, "guidance": self.guidance,
-                "repair_contract": self.repair_contract}
+                "repair_contract": self.repair_contract,
+                "rtl_sha256": self.rtl_sha256, "duplicate_of": self.duplicate_of}
 
 
 class Budget:
@@ -116,6 +120,7 @@ class OptState:
         self.verifier = None
         self.candidates = []
         self.pending = []
+        self.duplicate_rounds = 0
         self.best = None
         self.history = []
         self.refine_rounds = 0
@@ -199,6 +204,14 @@ class OptState:
 # ---------------------------------------------------------------------- nodes
 def node_arithmetic(st):
     from .arithmetic import candidates
+    from .phase_counter import candidates as phase_candidates
+    if (st.info.is_sequential and st.budget.metric == "full"
+            and st.budget.accept == "proved" and not st.budget.allow_relaxed):
+        for strategy, text in phase_candidates(st.src, st.top):
+            c = st.new_cand(f"arithmetic:{strategy}", strategy="arithmetic")
+            c.text = text
+            c.plan = "Group enabled accumulator updates and try " + strategy
+            st.pending.append(c)
     for strategy, text in candidates(st.src, st.top):
         c = st.new_cand(f"arithmetic:{strategy}", strategy="arithmetic")
         c.text = text
@@ -226,7 +239,7 @@ def node_setup(st):
         + f" (demo script: area={st.base_course.area} ltp={st.base_course.ltp}); {info.summary()}", "setup")
     st.verifier = Verifier(st.cfg, info, [st.rtl_file], os.path.join(st.workdir, "verify"),
                            accept=st.budget.accept, course_tbs=st.course_tbs,
-                           unknown_inputs=getattr(st.cfg, 'rewrite_mode', '') == 'comb-tool')
+                           unknown_inputs=_check_unknown_inputs(st))
     ok, err = st.verifier.prepare()
     if not ok:
         st.error = f"reference simulation failed: {err}"
@@ -238,6 +251,11 @@ def node_setup(st):
         log(f"provided testbench ignored: {d}", "setup")
     if st.verifier.event_sensitive:
         log(f"event-sensitive outputs: {st.verifier.event_sensitive}", "setup")
+
+
+def _check_unknown_inputs(st):
+    return ((st.budget.accept == 'proved' and not st.budget.allow_relaxed)
+            or getattr(st.cfg, 'rewrite_mode', '') == 'comb-tool')
 
 
 def _strategies(st):
@@ -378,8 +396,7 @@ def _extract_plan(resp):
     return "\n".join(lines[:8])
 
 
-def _prepare(st, c):
-    """Extraction, sanity checks and synthesis (cheap). Sets status for failures."""
+def _extract_rtl(st, c):
     if c.status == "format" and c.problem.startswith("[local patch]"):
         return
     if c.text is None:
@@ -389,6 +406,41 @@ def _prepare(st, c):
         c.status, c.repairable = "format", True
         c.problem = f"No complete ```verilog block defining module `{st.top}` was found."
         return
+    c.rtl_sha256 = hashlib.sha256(c.text.encode()).hexdigest()
+
+
+def _unique_pending(st, pending):
+    """Claim exact RTL in proposal order before workers start synthesis."""
+    seen = {hashlib.sha256(st.src.encode()).hexdigest(): "original"}
+    for old in st.candidates:
+        if old in pending or not old.rtl_sha256 or old.duplicate_of:
+            continue
+        # Allow retries after a tool failure or incomplete proof.
+        if old.status == "synth-error" or getattr(getattr(old.verify, "formal", None), "status", None) in (
+                "bounded", "unknown", "skipped", "timeout", "error"):
+            continue
+        seen.setdefault(old.rtl_sha256, old.id)
+    unique = []
+    for c in pending:
+        _extract_rtl(st, c)
+        if c.rtl_sha256 is None:
+            continue
+        if c.rtl_sha256 in seen:
+            c.duplicate_of = seen[c.rtl_sha256]
+            c.status, c.repairable = "duplicate", False
+            c.problem = f"Identical RTL to {c.duplicate_of}. Try a different structure."
+            continue
+        seen[c.rtl_sha256] = c.id
+        unique.append(c)
+    return unique
+
+
+def _prepare(st, c):
+    """Check and synthesize one proposal."""
+    if not c.rtl_sha256:
+        _extract_rtl(st, c)
+        if not c.rtl_sha256:
+            return
     issues = sanity_issues(c.text, st.top, st.src)
     if issues:
         c.status, c.repairable = "sanity", True
@@ -452,23 +504,21 @@ def node_evaluate(st):
     st.pending = []
     if not pend:
         return
-    with ThreadPoolExecutor(min(len(pend), st.cfg.jobs)) as ex:
-        list(ex.map(lambda c: _prepare(st, c), pend))
+    unique = _unique_pending(st, pend)
+    generated = [c for c in pend if c.strategy not in ("resynth", "arithmetic")]
+    if generated:
+        st.duplicate_rounds = st.duplicate_rounds + 1 if all(c.duplicate_of for c in generated) else 0
+    if unique:
+        with ThreadPoolExecutor(min(len(unique), st.cfg.jobs)) as ex:
+            list(ex.map(lambda c: _prepare(st, c), unique))
     thr = st.best_key()
     best_area = st.best.synth.area if st.best else st.base.area
     to_verify = [c for c in pend
                  if (c.status == "synth-ok" and c.key(st.base) < thr)
                  or (c.status == "timing-worse" and c.synth.area < best_area
                      and (c.strategy != "arithmetic" or st.budget.resynth != "off"))]
-    # Seed/effort variants of ABC often converge to the same netlist; on big designs every
-    # verification costs minutes, so verify one candidate per synthesized signature.
-    seen = set()
-    for c in sorted(to_verify, key=lambda c: c.score(st.base)):
-        sig = (c.status, c.synth.area, c.synth.delay, c.synth.depth, tuple(sorted(c.synth.cells.items())))
-        if c.strategy in ("resynth", "arithmetic") and sig in seen:
-            to_verify.remove(c)
-            c.status, c.problem = "duplicate", "same area/delay/cell mix as a candidate already verified"
-        seen.add(sig)
+    # Matching timing and cell counts do not establish functional identity.
+    # Only exact RTL repeats have been removed, before synthesis.
     for c in pend:
         if c.status in ("synth-ok", "timing-worse") and c not in to_verify:
             c.status = "not-better"
@@ -568,6 +618,9 @@ def _end_phase(st):
 def route_after_evaluate(st):
     if st.error:
         return "finalize"
+    if st.duplicate_rounds >= 2:
+        st.stop_reason = "two consecutive rounds returned only identical RTL"
+        return _end_phase(st)
     if not st.budget_left():
         st.stop_reason = st.stop_reason or "budget exhausted"
         return _end_phase(st)
@@ -621,6 +674,8 @@ def node_resynth(st):
 
 
 def route_after_resynth(st):
+    if st.duplicate_rounds >= 2:
+        return "finalize"
     if (st.best is None and not st.rescue_done and st.budget.rescue_calls > 0 and st.llm.available()
             and not st.error and st.elapsed() < st.budget.time_limit
             and (st.budget.call_limit is None or st.usage.logical_calls < st.budget.call_limit)):
@@ -723,7 +778,7 @@ def node_finalize(st):
     if st.verifier is not None and (strict or relaxed):
         deep = Verifier(st.cfg, st.info, [st.rtl_file], os.path.join(st.workdir, "final"), budget="high",
                         formal_timeout=240, accept=st.budget.accept, course_tbs=st.course_tbs,
-                        unknown_inputs=getattr(st.cfg, 'rewrite_mode', '') == 'comb-tool')
+                        unknown_inputs=_check_unknown_inputs(st))
         ok, err = deep.prepare()
         if not ok:
             st.error = f"final reference simulation failed: {err}"

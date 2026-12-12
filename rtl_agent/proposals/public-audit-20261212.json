@@ -1,0 +1,840 @@
+{
+  "yosys": [
+    0,
+    70
+  ],
+  "liberty_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+  "formal": "proved",
+  "budget": "high",
+  "comb_unknown_inputs": true,
+  "cases": {
+    "case1": {
+      "source_sha256": "dbfdb5cbbbd3f15709ef5918308c5400839cedf66f3bcb97af48f9b0de986571",
+      "testbench_sha256": {
+        "case1_tb.v": "67604afda23aaa72fdc9bd0d91bfc14e6f8c114f385188e969da73c8e36955dc"
+      },
+      "baseline": {
+        "primary": {
+          "ok": true,
+          "area": 39.368,
+          "delay": 169.35,
+          "depth": 4,
+          "seq_area": 0,
+          "n_ff": 0
+        },
+        "alternate": {
+          "ok": true,
+          "area": 39.368,
+          "delay": 169.35,
+          "depth": 4,
+          "seq_area": 0,
+          "n_ff": 0
+        }
+      },
+      "candidates": [
+        {
+          "source": "main",
+          "sha256": "dbfdb5cbbbd3f15709ef5918308c5400839cedf66f3bcb97af48f9b0de986571",
+          "synthesis": {
+            "primary": {
+              "ok": true,
+              "area": 39.368,
+              "delay": 169.35,
+              "depth": 4,
+              "seq_area": 0,
+              "n_ff": 0
+            },
+            "alternate": {
+              "ok": true,
+              "area": 39.368,
+              "delay": 169.35,
+              "depth": 4,
+              "seq_area": 0,
+              "n_ff": 0
+            }
+          },
+          "verification": {
+            "ok": true,
+            "stage": "done",
+            "evidence": "sim: 2060 vectors/cycles strict-VCD PASS; course stimuli PASS: case1_tb.v; formal: PROVED (ABC iprove: miter output is constant 0)"
+          },
+          "gain": false,
+          "robust": false,
+          "path": "results/score_20261204_full70/public/case1/optimized.v"
+        }
+      ]
+    },
+    "case2": {
+      "source_sha256": "1d42362b0d09e1fc16e12aab9dfee39583fb9af141fc363710e35c959cc16873",
+      "testbench_sha256": {
+        "case2_tb.v": "2edd7e7e145cf7f90ed746c33182bddfa83d1a1fcfe18c385e7afcce75034803"
+      },
+      "baseline": {
+        "primary": {
+          "ok": true,
+          "area": 88.046,
+          "delay": 915.54,
+          "depth": 11,
+          "seq_area": 0,
+          "n_ff": 0
+        },
+        "alternate": {
+          "ok": true,
+          "area": 89.642,
+          "delay": 887.96,
+          "depth": 12,
+          "seq_area": 0,
+          "n_ff": 0
+        }
+      },
+      "candidates": [
+        {
+          "source": "main",
+          "sha256": "1d42362b0d09e1fc16e12aab9dfee39583fb9af141fc363710e35c959cc16873",
+          "synthesis": {
+            "primary": {
+              "ok": true,
+              "area": 88.046,
+              "delay": 915.54,
+              "depth": 11,
+              "seq_area": 0,
+              "n_ff": 0
+            },
+            "alternate": {
+              "ok": true,
+              "area": 89.642,
+              "delay": 887.96,
+              "depth": 12,
+              "seq_area": 0,
+              "n_ff": 0
+            }
+          },
+          "verification": {
+            "ok": true,
+            "stage": "done",
+            "evidence": "sim: 20034 vectors/cycles strict-VCD PASS; course stimuli PASS: case2_tb.v; formal: PROVED (ABC iprove: miter output is constant 0)"
+          },
+          "gain": false,
+          "robust": false,
+          "path": "results/score_20261204_full70/public/case2/optimized.v"
+        }
+      ]
+    },
+    "case3": {
+      "source_sha256": "ec8a083638dbd36009fa8dea9ebcfc6e080c8bd781905576a597edb70857c7ca",
+      "testbench_sha256": {
+        "case3_tb.v": "2f8011547cf9fa1c2b3ef00f1c02d8bbcac7e9e6defbdcf9bebfd84a4d8ef604"
+      },
+      "baseline": {
+        "primary": {
+          "ok": true,
+          "area": 423.206,
+          "delay": 1152.03,
+          "depth": 32,
+          "seq_area": 0,
+          "n_ff": 0
+        },
+        "alternate": {
+          "ok": true,
+          "area": 428.792,
+          "delay": 1194.69,
+          "depth": 32,
+          "seq_area": 0,
+          "n_ff": 0
+        }
+      },
+      "candidates": [
+        {
+          "source": "main",
+          "sha256": "801cead7a0a25bda199e0d3a48c08b9ac0e68c1d4cd4cbaf516855c39eb33814",
+          "synthesis": {
+            "primary": {
+              "ok": true,
+              "area": 421.344,
+              "delay": 1138.86,
+              "depth": 31,
+              "seq_area": 0,
+              "n_ff": 0
+            },
+            "alternate": {
+              "ok": true,
+              "area": 430.92,
+              "delay": 1372.99,
+              "depth": 32,
+              "seq_area": 0,
+              "n_ff": 0
+            }
+          },
+          "verification": {
+            "ok": false,
+            "stage": "sim",
+            "evidence": "sim: 20030 vectors/cycles strict-VCD FAIL; course stimuli PASS: case3_tb.v",
+            "mismatch": {
+              "kind": "value",
+              "time": 0,
+              "signal": "c",
+              "gold": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "opt": "x",
+              "inputs": {
+                "a": "xxxx",
+                "b": "0"
+              },
+              "inputs_prev": {
+                "a": "x",
+                "b": "x"
+              },
+              "outputs_gold": {
+                "c": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+              },
+              "outputs_opt": {
+                "c": "x"
+              },
+              "stimulus": "unknown_inputs",
+              "cycle": null,
+              "more": [
+                {
+                  "time": 22000,
+                  "inputs": {
+                    "a": "x0000000000000000000000000000",
+                    "b": "0"
+                  },
+                  "outputs_gold": {
+                    "c": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                  },
+                  "outputs_opt": {
+                    "c": "x0"
+                  },
+                  "cycle": null
+                },
+                {
+                  "time": 42000,
+                  "inputs": {
+                    "a": "1111111111111111111111111111xxxx",
+                    "b": "0"
+                  },
+                  "outputs_gold": {
+                    "c": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                  },
+                  "outputs_opt": {
+                    "c": "x"
+                  },
+                  "cycle": null
+                }
+              ]
+            }
+          },
+          "gain": false,
+          "robust": false,
+          "path": "results/score_20261204_full70/public/case3/optimized.v"
+        },
+        {
+          "source": "case3_split_zero",
+          "sha256": "991b1830d289d224fa693156f4ff7c3803057e51dc78251307db841bc62449fa",
+          "synthesis": {
+            "primary": {
+              "ok": true,
+              "area": 422.674,
+              "delay": 1116.45,
+              "depth": 32,
+              "seq_area": 0,
+              "n_ff": 0
+            },
+            "alternate": {
+              "ok": true,
+              "area": 429.59,
+              "delay": 1294.11,
+              "depth": 32,
+              "seq_area": 0,
+              "n_ff": 0
+            }
+          },
+          "verification": {
+            "ok": true,
+            "stage": "done",
+            "evidence": "sim: 20030 vectors/cycles strict-VCD PASS; course stimuli PASS: case3_tb.v; formal: PROVED (ABC iprove: miter output is constant 0)"
+          },
+          "gain": true,
+          "robust": false,
+          "path": "proposals/case3_split_zero/optimized.v"
+        }
+      ]
+    },
+    "case4": {
+      "source_sha256": "29234fb08eb361ace4da727583d7b5f4bed2d1a164fdff4811f3657da0a3ed84",
+      "testbench_sha256": {
+        "case4_tb.v": "c9f87ddffa8316103bce7fe7b0c2f0f4127862397bb40462effab29c7fe529da"
+      },
+      "baseline": {
+        "primary": {
+          "ok": true,
+          "area": 755.972,
+          "delay": 3097.18,
+          "depth": 63,
+          "seq_area": 0,
+          "n_ff": 0
+        },
+        "alternate": {
+          "ok": true,
+          "area": 771.134,
+          "delay": 3219.0,
+          "depth": 57,
+          "seq_area": 0,
+          "n_ff": 0
+        }
+      },
+      "candidates": [
+        {
+          "source": "main",
+          "sha256": "29234fb08eb361ace4da727583d7b5f4bed2d1a164fdff4811f3657da0a3ed84",
+          "synthesis": {
+            "primary": {
+              "ok": true,
+              "area": 755.972,
+              "delay": 3097.18,
+              "depth": 63,
+              "seq_area": 0,
+              "n_ff": 0
+            },
+            "alternate": {
+              "ok": true,
+              "area": 771.134,
+              "delay": 3219.0,
+              "depth": 57,
+              "seq_area": 0,
+              "n_ff": 0
+            }
+          },
+          "verification": {
+            "ok": true,
+            "stage": "done",
+            "evidence": "sim: 20030 vectors/cycles strict-VCD PASS; course stimuli PASS: case4_tb.v; formal: PROVED (ABC iprove: miter output is constant 0)"
+          },
+          "gain": false,
+          "robust": false,
+          "path": "results/score_20261204_full70/public/case4/optimized.v"
+        }
+      ]
+    },
+    "case5": {
+      "source_sha256": "67067237d33fa00128ceb7f60c3139cc1daae46d5c4af1d3e0ba140e63846fa2",
+      "testbench_sha256": {
+        "case5_tb.v": "3f2f035d89ee37705412c2f1da9d1e8ee359e7ef3a968452d9761f12432b04a6",
+        "accu_edges.v": "87534132ee7f9d88d93c6b762ecc1d5f93162baae2759b4ab670419f00c01c99"
+      },
+      "baseline": {
+        "primary": {
+          "ok": true,
+          "area": 149.226,
+          "delay": 367.06,
+          "depth": 10,
+          "seq_area": 69.16,
+          "n_ff": 13
+        },
+        "alternate": {
+          "ok": true,
+          "area": 157.472,
+          "delay": 369.34,
+          "depth": 10,
+          "seq_area": 69.16,
+          "n_ff": 13
+        }
+      },
+      "candidates": [
+        {
+          "source": "main",
+          "sha256": "67067237d33fa00128ceb7f60c3139cc1daae46d5c4af1d3e0ba140e63846fa2",
+          "synthesis": {
+            "primary": {
+              "ok": true,
+              "area": 149.226,
+              "delay": 367.06,
+              "depth": 10,
+              "seq_area": 69.16,
+              "n_ff": 13
+            },
+            "alternate": {
+              "ok": true,
+              "area": 157.472,
+              "delay": 369.34,
+              "depth": 10,
+              "seq_area": 69.16,
+              "n_ff": 13
+            }
+          },
+          "verification": {
+            "ok": true,
+            "stage": "done",
+            "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: case5_tb.v, accu_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))"
+          },
+          "gain": false,
+          "robust": false,
+          "path": "results/score_20261204_full70/public/case5/optimized.v"
+        },
+        {
+          "source": "case5_phase_wrap",
+          "sha256": "6681590508db8a76fdd46ec362ffbc5d5db047b1ee0f4322a266091feda5dea7",
+          "synthesis": {
+            "primary": {
+              "ok": true,
+              "area": 148.96,
+              "delay": 345.29,
+              "depth": 10,
+              "seq_area": 69.16,
+              "n_ff": 13
+            },
+            "alternate": {
+              "ok": true,
+              "area": 148.428,
+              "delay": 366.62,
+              "depth": 10,
+              "seq_area": 69.16,
+              "n_ff": 13
+            }
+          },
+          "verification": {
+            "ok": true,
+            "stage": "done",
+            "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: case5_tb.v, accu_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))"
+          },
+          "gain": true,
+          "robust": true,
+          "path": "proposals/case5_phase_wrap/optimized.v"
+        },
+        {
+          "source": "case5_phase_gray",
+          "sha256": "4c3be8aabef274457a3c1b6a2fc718473994e369109a8525cc92946ec297f798",
+          "synthesis": {
+            "primary": {
+              "ok": true,
+              "area": 147.364,
+              "delay": 352.9,
+              "depth": 10,
+              "seq_area": 69.16,
+              "n_ff": 13
+            },
+            "alternate": {
+              "ok": true,
+              "area": 146.832,
+              "delay": 362.48,
+              "depth": 10,
+              "seq_area": 69.16,
+              "n_ff": 13
+            }
+          },
+          "verification": {
+            "ok": true,
+            "stage": "done",
+            "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: case5_tb.v, accu_edges.v; formal: PROVED (temporal induction succeeded (length 5))"
+          },
+          "gain": true,
+          "robust": true,
+          "path": "proposals/case5_phase_gray/optimized.v"
+        }
+      ]
+    },
+    "case6": {
+      "source_sha256": "5ee34c8a8e29aa89ced8dba30da4a48974bf25f6fe366e2e447ec095fe67bda9",
+      "testbench_sha256": {
+        "case6_tb.v": "63478c5aaf1be530cb1d7483283fbcd65afe3aa324c857c1593a5be452ddf5fe"
+      },
+      "baseline": {
+        "primary": {
+          "ok": true,
+          "area": 229.558,
+          "delay": 229.41,
+          "depth": 5,
+          "seq_area": 108.528,
+          "n_ff": 24
+        },
+        "alternate": {
+          "ok": true,
+          "area": 227.962,
+          "delay": 288.71,
+          "depth": 5,
+          "seq_area": 113.05,
+          "n_ff": 25
+        }
+      },
+      "candidates": [
+        {
+          "source": "main",
+          "sha256": "7598b08e81150c48899a9fab845c409f3698c8aa72289117a930c670e2bbb632",
+          "synthesis": {
+            "primary": {
+              "ok": true,
+              "area": 226.366,
+              "delay": 217.7,
+              "depth": 5,
+              "seq_area": 108.528,
+              "n_ff": 24
+            },
+            "alternate": {
+              "ok": true,
+              "area": 223.706,
+              "delay": 267.66,
+              "depth": 5,
+              "seq_area": 113.05,
+              "n_ff": 25
+            }
+          },
+          "verification": {
+            "ok": true,
+            "stage": "done",
+            "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: case6_tb.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))"
+          },
+          "gain": true,
+          "robust": true,
+          "path": "results/score_20261204_full70/public/case6/optimized.v"
+        }
+      ]
+    },
+    "case7": {
+      "source_sha256": "78ddd3f77dac5c273a906698773f19087d4a915c0a003857137188da4c26b8cb",
+      "testbench_sha256": {
+        "case7_tb.v": "e7fb491c0a01f9c7b693a3266f2c7454afe91984c9272c0146b910efdadc176a"
+      },
+      "baseline": {
+        "primary": {
+          "ok": true,
+          "area": 2525.67,
+          "delay": 659.13,
+          "depth": 18,
+          "seq_area": 1915.2,
+          "n_ff": 360
+        },
+        "alternate": {
+          "ok": true,
+          "area": 2471.14,
+          "delay": 651.79,
+          "depth": 18,
+          "seq_area": 1915.2,
+          "n_ff": 360
+        }
+      },
+      "candidates": [
+        {
+          "source": "main",
+          "sha256": "83fca86a2fe01e75b295905d76e7c78dbc1a0ccbf34469652e2825d72342583f",
+          "synthesis": {
+            "primary": {
+              "ok": true,
+              "area": 2449.328,
+              "delay": 614.71,
+              "depth": 15,
+              "seq_area": 1915.2,
+              "n_ff": 360
+            },
+            "alternate": {
+              "ok": true,
+              "area": 2438.422,
+              "delay": 659.78,
+              "depth": 18,
+              "seq_area": 1915.2,
+              "n_ff": 360
+            }
+          },
+          "verification": {
+            "ok": true,
+            "stage": "done",
+            "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: case7_tb.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 4))"
+          },
+          "gain": true,
+          "robust": false,
+          "path": "results/score_20261204_full70/public/case7/optimized.v"
+        },
+        {
+          "source": "pipeline_ai_20261212_case7",
+          "sha256": "bbd04e91eae46f77f2c71380de051da1e8d9c41b7f6b865ebbe7362f2bec2248",
+          "synthesis": {
+            "primary": {
+              "ok": true,
+              "area": 2057.51,
+              "delay": 646.42,
+              "depth": 17,
+              "seq_area": 1436.4,
+              "n_ff": 270
+            },
+            "alternate": {
+              "ok": true,
+              "area": 2057.51,
+              "delay": 610.31,
+              "depth": 17,
+              "seq_area": 1436.4,
+              "n_ff": 270
+            }
+          },
+          "verification": {
+            "ok": true,
+            "stage": "done",
+            "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: case7_tb.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 4))"
+          },
+          "gain": true,
+          "robust": true,
+          "path": "proposals/pipeline_ai_20261212_case7/optimized.v"
+        }
+      ]
+    },
+    "case8": {
+      "source_sha256": "d0bb171e8b6b701ca34c40328e8ab1be03995b659726f9c98f88db00796918df",
+      "testbench_sha256": {
+        "case8_tb.v": "08498880fac12bde1ffefb9100f640ac33b56ef93c0a39a82e726f6c1547bb41"
+      },
+      "baseline": {
+        "primary": {
+          "ok": true,
+          "area": 421.61,
+          "delay": 506.95,
+          "depth": 11,
+          "seq_area": 149.226,
+          "n_ff": 33
+        },
+        "alternate": {
+          "ok": true,
+          "area": 404.586,
+          "delay": 523.49,
+          "depth": 11,
+          "seq_area": 149.226,
+          "n_ff": 33
+        }
+      },
+      "candidates": [
+        {
+          "source": "main",
+          "sha256": "b35eca2cc1a8b808f799879cb00fe605f012e1f16342b77d274bf042acea2428",
+          "synthesis": {
+            "primary": {
+              "ok": true,
+              "area": 396.34,
+              "delay": 495.36,
+              "depth": 11,
+              "seq_area": 144.704,
+              "n_ff": 32
+            },
+            "alternate": {
+              "ok": true,
+              "area": 391.286,
+              "delay": 520.93,
+              "depth": 11,
+              "seq_area": 144.704,
+              "n_ff": 32
+            }
+          },
+          "verification": {
+            "ok": true,
+            "stage": "done",
+            "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: case8_tb.v; formal: PROVED (temporal induction succeeded (length 22))"
+          },
+          "gain": true,
+          "robust": true,
+          "path": "results/score_20261204_full70/public/case8/optimized.v"
+        },
+        {
+          "source": "case8_compact_divisor",
+          "sha256": "34988b2abbc28d2aa2c4fc60425f0e3f915ede69ab9cb6388b7aa2a69f61be1d",
+          "synthesis": {
+            "primary": {
+              "ok": true,
+              "area": 406.448,
+              "delay": 468.69,
+              "depth": 11,
+              "seq_area": 144.704,
+              "n_ff": 32
+            },
+            "alternate": {
+              "ok": true,
+              "area": 391.818,
+              "delay": 451.61,
+              "depth": 11,
+              "seq_area": 144.704,
+              "n_ff": 32
+            }
+          },
+          "verification": {
+            "ok": true,
+            "stage": "done",
+            "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: case8_tb.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 10))"
+          },
+          "gain": true,
+          "robust": true,
+          "path": "proposals/case8_compact_divisor/optimized.v"
+        }
+      ]
+    }
+  },
+  "case5_exploration": [
+    {
+      "id": "c01",
+      "usage": {
+        "model": "deepseek-flash",
+        "prompt_tokens": 2004,
+        "completion_tokens": 569,
+        "cached_tokens": 768,
+        "estimated_cost": null
+      },
+      "metrics": {
+        "primary": {
+          "ok": true,
+          "area": 150.29,
+          "delay": 365.15,
+          "depth": 10,
+          "seq_area": 69.16,
+          "n_ff": 13
+        },
+        "alternate": {
+          "ok": true,
+          "area": 156.142,
+          "delay": 369.34,
+          "depth": 10,
+          "seq_area": 69.16,
+          "n_ff": 13
+        }
+      },
+      "verification": "done"
+    },
+    {
+      "id": "c02",
+      "usage": {
+        "model": "deepseek-flash",
+        "prompt_tokens": 2398,
+        "completion_tokens": 727,
+        "cached_tokens": 1920,
+        "estimated_cost": null
+      },
+      "metrics": {
+        "primary": {
+          "ok": true,
+          "area": 146.832,
+          "delay": 362.02,
+          "depth": 10,
+          "seq_area": 69.16,
+          "n_ff": 13
+        },
+        "alternate": {
+          "ok": true,
+          "area": 152.95,
+          "delay": 378.92,
+          "depth": 10,
+          "seq_area": 69.16,
+          "n_ff": 13
+        }
+      },
+      "verification": "done"
+    },
+    {
+      "id": "c03",
+      "usage": {
+        "model": "deepseek-flash",
+        "prompt_tokens": 2712,
+        "completion_tokens": 689,
+        "cached_tokens": 1920,
+        "estimated_cost": null
+      },
+      "metrics": {
+        "primary": {
+          "ok": true,
+          "area": 149.226,
+          "delay": 367.06,
+          "depth": 10,
+          "seq_area": 69.16,
+          "n_ff": 13
+        },
+        "alternate": {
+          "ok": true,
+          "area": 148.428,
+          "delay": 458.85,
+          "depth": 10,
+          "seq_area": 69.16,
+          "n_ff": 13
+        }
+      },
+      "verification": "sim"
+    },
+    {
+      "id": "c04",
+      "usage": {
+        "model": "deepseek-flash",
+        "prompt_tokens": 3078,
+        "completion_tokens": 605,
+        "cached_tokens": 1920,
+        "estimated_cost": null
+      },
+      "metrics": {
+        "primary": {
+          "ok": true,
+          "area": 149.226,
+          "delay": 367.06,
+          "depth": 10,
+          "seq_area": 69.16,
+          "n_ff": 13
+        },
+        "alternate": {
+          "ok": true,
+          "area": 148.428,
+          "delay": 390.0,
+          "depth": 10,
+          "seq_area": 69.16,
+          "n_ff": 13
+        }
+      },
+      "verification": "done"
+    },
+    {
+      "id": "c05",
+      "usage": {
+        "model": "deepseek-flash",
+        "prompt_tokens": 3399,
+        "completion_tokens": 687,
+        "cached_tokens": 1920,
+        "estimated_cost": null
+      },
+      "metrics": {
+        "primary": {
+          "ok": true,
+          "area": 149.226,
+          "delay": 371.4,
+          "depth": 10,
+          "seq_area": 69.16,
+          "n_ff": 13
+        },
+        "alternate": {
+          "ok": true,
+          "area": 148.428,
+          "delay": 389.79,
+          "depth": 10,
+          "seq_area": 69.16,
+          "n_ff": 13
+        }
+      },
+      "verification": "done"
+    },
+    {
+      "id": "c06",
+      "usage": {
+        "model": "deepseek-flash",
+        "prompt_tokens": 4132,
+        "completion_tokens": 712,
+        "cached_tokens": 1920,
+        "estimated_cost": null
+      },
+      "metrics": {
+        "primary": {
+          "ok": true,
+          "area": 146.832,
+          "delay": 362.02,
+          "depth": 10,
+          "seq_area": 69.16,
+          "n_ff": 13
+        },
+        "alternate": {
+          "ok": true,
+          "area": 152.95,
+          "delay": 378.92,
+          "depth": 10,
+          "seq_area": 69.16,
+          "n_ff": 13
+        }
+      },
+      "verification": "done"
+    }
+  ]
+}

@@ -13,6 +13,8 @@ def candidate_feedback(c, base=None):
         category = "output_contract"
     elif status == "synth-error":
         category = "synthesis_error"
+    elif status == "duplicate" and getattr(c, "duplicate_of", None):
+        category = "identical_rtl"
     elif status in ("timing-worse", "course-worse", "no-gain", "not-better", "duplicate"):
         category = "metrics_rejected"
     elif formal_status == "error" and status.startswith("fail-"):
@@ -31,6 +33,7 @@ def candidate_feedback(c, base=None):
         return {k: getattr(s, k, None) for k in ("metric", "area", "delay", "depth")}
     return {"schema_version": 1, "candidate_id": c.id, "parent": c.parent,
             "strategy": c.strategy, "repair_depth": c.depth, "status": status,
+            "duplicate_of": getattr(c, "duplicate_of", None),
             "category": category, "diagnostic": c.problem[-2400:],
             "baseline": metrics(base), "candidate": metrics(c.synth),
             "formal_status": formal_status,

@@ -56,7 +56,7 @@ def make_manifest(cfg, args, out, cases):
             "max_attempts_per_call": cfg.llm_max_attempts, "max_output_tokens": cfg.llm_max_tokens,
             "prices_per_million": cfg.llm_prices, "currency": cfg.llm_currency,
             "budget": args.budget, "resynth": args.resynth, "arithmetic": not args.no_arithmetic,
-            "accept": "proved", "allow_relaxed": False, "metric": "full",
+            "accept": "proved", "allow_relaxed": False, "metric": "full", "comb_unknown_inputs": True,
             "repeat": args.repeat, "cases": cases, "python": platform.python_version(),
             "yosys": command_output([cfg.yosys, "-V"]), "iverilog": command_output([cfg.iverilog, "-V"]),
             "liberty_sha256": digest(cfg.lib_file), "source_files": hashes,
@@ -78,11 +78,11 @@ def baseline(cfg, rtl, tb, out):
         raise RuntimeError(error)
     metrics = evaluate(cfg, [str(rtl)], top)
     with contextlib.nullcontext(str(out / "verification_work")) as work:
-        verifier = Verifier(cfg, info, [str(rtl)], work, accept="proved", course_tbs=[str(tb)])
+        verifier = Verifier(cfg, info, [str(rtl)], work, accept="proved", course_tbs=[str(tb)], unknown_inputs=True)
         ok, error = verifier.prepare()
         verified = verifier.verify([str(rtl)], "self") if ok else None
-        result = {"top": top, "status": "baseline" if metrics.ok and ok else "error",
-                  "error": metrics.error or error, "baseline": metrics.to_dict(),
+        result = {"top": top, "status": "baseline" if metrics.ok and ok and verified.ok else "error",
+                  "error": metrics.error or error or (verified.message if verified and not verified.ok else ""), "baseline": metrics.to_dict(),
                   "optimized": metrics.to_dict(), "verification": verified.to_dict() if verified else None,
                   "usage": {"total_tokens": 0, "logical_calls": 0, "attempts": 0},
                   "note": "Self-check of input and verifier; bounded evidence is not a full proof."}
@@ -162,7 +162,7 @@ def main(argv=None):
         write_json(str(out / "conditions.json"), manifests)
         differences = [k for k in ("source_sha256", "liberty_sha256", "yosys", "model", "feedback", "rewrite_mode", "guidance",
                                    "max_calls_per_case", "max_attempts_per_call", "budget", "resynth",
-                                   "arithmetic", "inputs")
+                                   "arithmetic", "inputs", "comb_unknown_inputs")
                        if any(m.get(k) != manifests[0].get(k) for m in manifests[1:])]
         write_json(str(out / "comparison-notes.json"), {
             "differing_conditions": differences,
