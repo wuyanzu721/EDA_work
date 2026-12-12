@@ -205,12 +205,18 @@ class OptState:
 def node_arithmetic(st):
     from .arithmetic import candidates
     from .phase_counter import candidates as phase_candidates
-    if (st.info.is_sequential and st.budget.metric == "full"
-            and st.budget.accept == "proved" and not st.budget.allow_relaxed):
-        for strategy, text in phase_candidates(st.src, st.top):
+    from .structure_search import candidates as structure_candidates
+    if (st.budget.metric == "full" and st.budget.accept == "proved" and not st.budget.allow_relaxed):
+        generate = phase_candidates if st.info.is_sequential else structure_candidates
+        for strategy, text in generate(st.src, st.top):
             c = st.new_cand(f"arithmetic:{strategy}", strategy="arithmetic")
             c.text = text
-            c.plan = "Group enabled accumulator updates and try " + strategy
+            if st.info.is_sequential:
+                c.plan = "Group enabled accumulator updates and try " + strategy
+            elif strategy.startswith("share_neg_"):
+                c.plan = "Rewrite selected subtractions as addition of a common negated operand. " + strategy
+            else:
+                c.plan = "Split a wide zero test into masked groups. " + strategy
             st.pending.append(c)
     for strategy, text in candidates(st.src, st.top):
         c = st.new_cand(f"arithmetic:{strategy}", strategy="arithmetic")

@@ -1,0 +1,756 @@
+{
+  "settings": {
+    "yosys": "Yosys 0.70 (git sha1 28ba3cb92, Release, GNU /opt/rh/gcc-toolset-14/root/usr/bin/c++ 14.2.1)",
+    "liberty_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "resynth": "off",
+    "arithmetic": true,
+    "accept": "proved",
+    "allow_relaxed": false,
+    "comb_unknown_inputs": true,
+    "budget": "quick",
+    "max_calls_per_case": 0
+  },
+  "automatic": {
+    "prior-eight": {
+      "source_sha256": "3a8c4b0ad7c49b4287ff2dd6f04ac2e39de56989f134b9859e77717a34fa0d02",
+      "results": [
+        {
+          "case": "case1",
+          "status": "no-gain",
+          "area_after": 39.368,
+          "delay_after_ps": 169.35,
+          "robust_gain": null,
+          "formal": null,
+          "logical_calls": 0,
+          "runtime_s": 2.38,
+          "proposals": 0
+        },
+        {
+          "case": "case2",
+          "status": "no-gain",
+          "area_after": 88.046,
+          "delay_after_ps": 915.54,
+          "robust_gain": null,
+          "formal": null,
+          "logical_calls": 0,
+          "runtime_s": 0.37,
+          "proposals": 0
+        },
+        {
+          "case": "case3",
+          "status": "no-gain",
+          "area_after": 423.206,
+          "delay_after_ps": 1152.03,
+          "robust_gain": null,
+          "formal": null,
+          "logical_calls": 0,
+          "runtime_s": 0.41,
+          "proposals": 0
+        },
+        {
+          "case": "case4",
+          "status": "no-gain",
+          "area_after": 755.972,
+          "delay_after_ps": 3097.18,
+          "robust_gain": null,
+          "formal": null,
+          "logical_calls": 0,
+          "runtime_s": 0.78,
+          "proposals": 0
+        },
+        {
+          "case": "case5",
+          "status": "optimized",
+          "area_after": 148.96,
+          "delay_after_ps": 345.29,
+          "robust_gain": true,
+          "formal": "proved",
+          "logical_calls": 0,
+          "runtime_s": 1.7,
+          "proposals": 2
+        },
+        {
+          "case": "case6",
+          "status": "no-gain",
+          "area_after": 229.558,
+          "delay_after_ps": 229.41,
+          "robust_gain": null,
+          "formal": null,
+          "logical_calls": 0,
+          "runtime_s": 0.36,
+          "proposals": 0
+        },
+        {
+          "case": "case7",
+          "status": "optimized",
+          "area_after": 2412.354,
+          "delay_after_ps": 659.13,
+          "robust_gain": false,
+          "formal": "proved",
+          "logical_calls": 0,
+          "runtime_s": 10.29,
+          "proposals": 12
+        },
+        {
+          "case": "case8",
+          "status": "no-gain",
+          "area_after": 421.61,
+          "delay_after_ps": 506.95,
+          "robust_gain": null,
+          "formal": null,
+          "logical_calls": 0,
+          "runtime_s": 0.45,
+          "proposals": 0
+        }
+      ]
+    },
+    "structure-final": {
+      "source_sha256": "4469938e97bc33e92bb28fd607a8ba3212265909a3d429a03e65088f457d806e",
+      "results": [
+        {
+          "case": "case1",
+          "status": "no-gain",
+          "area_after": 39.368,
+          "delay_after_ps": 169.35,
+          "robust_gain": null,
+          "formal": null,
+          "logical_calls": 0,
+          "runtime_s": 2.39,
+          "proposals": 0
+        },
+        {
+          "case": "case2",
+          "status": "no-gain",
+          "area_after": 88.046,
+          "delay_after_ps": 915.54,
+          "robust_gain": null,
+          "formal": null,
+          "logical_calls": 0,
+          "runtime_s": 0.35,
+          "proposals": 0
+        },
+        {
+          "case": "case3",
+          "status": "optimized",
+          "area_after": 422.142,
+          "delay_after_ps": 1101.28,
+          "robust_gain": true,
+          "formal": "proved",
+          "logical_calls": 0,
+          "runtime_s": 3.79,
+          "proposals": 30
+        },
+        {
+          "case": "case4",
+          "status": "optimized",
+          "area_after": 750.652,
+          "delay_after_ps": 2865.79,
+          "robust_gain": true,
+          "formal": "proved",
+          "logical_calls": 0,
+          "runtime_s": 12.36,
+          "proposals": 49
+        },
+        {
+          "case": "case5",
+          "status": "optimized",
+          "area_after": 148.96,
+          "delay_after_ps": 345.29,
+          "robust_gain": true,
+          "formal": "proved",
+          "logical_calls": 0,
+          "runtime_s": 1.74,
+          "proposals": 2
+        },
+        {
+          "case": "case6",
+          "status": "no-gain",
+          "area_after": 229.558,
+          "delay_after_ps": 229.41,
+          "robust_gain": null,
+          "formal": null,
+          "logical_calls": 0,
+          "runtime_s": 0.38,
+          "proposals": 0
+        },
+        {
+          "case": "case7",
+          "status": "optimized",
+          "area_after": 2412.354,
+          "delay_after_ps": 659.13,
+          "robust_gain": false,
+          "formal": "proved",
+          "logical_calls": 0,
+          "runtime_s": 10.28,
+          "proposals": 12
+        },
+        {
+          "case": "case8",
+          "status": "no-gain",
+          "area_after": 421.61,
+          "delay_after_ps": 506.95,
+          "robust_gain": null,
+          "formal": null,
+          "logical_calls": 0,
+          "runtime_s": 0.56,
+          "proposals": 0
+        }
+      ]
+    }
+  },
+  "audit": {
+    "columns": "[primary, alternate], each [area_um2, delay_ps, depth]",
+    "cases": {
+      "case1": {
+        "baseline": [
+          [
+            39.368,
+            169.35,
+            4
+          ],
+          [
+            39.368,
+            169.35,
+            4
+          ]
+        ],
+        "input_sha256": "dbfdb5cbbbd3f15709ef5918308c5400839cedf66f3bcb97af48f9b0de986571",
+        "candidates": [
+          {
+            "file": "results/score_20261204_full70/public/case1/optimized.v",
+            "sha256": "dbfdb5cbbbd3f15709ef5918308c5400839cedf66f3bcb97af48f9b0de986571",
+            "metrics": [
+              [
+                39.368,
+                169.35,
+                4
+              ],
+              [
+                39.368,
+                169.35,
+                4
+              ]
+            ],
+            "gain": false,
+            "robust": false,
+            "verified": true,
+            "evidence": "sim: 2060 vectors/cycles strict-VCD PASS; course stimuli PASS: case1_tb.v; formal: PROVED (ABC iprove: miter output is constant 0)"
+          }
+        ]
+      },
+      "case2": {
+        "baseline": [
+          [
+            88.046,
+            915.54,
+            11
+          ],
+          [
+            89.642,
+            887.96,
+            12
+          ]
+        ],
+        "input_sha256": "1d42362b0d09e1fc16e12aab9dfee39583fb9af141fc363710e35c959cc16873",
+        "candidates": [
+          {
+            "file": "results/score_20261204_full70/public/case2/optimized.v",
+            "sha256": "1d42362b0d09e1fc16e12aab9dfee39583fb9af141fc363710e35c959cc16873",
+            "metrics": [
+              [
+                88.046,
+                915.54,
+                11
+              ],
+              [
+                89.642,
+                887.96,
+                12
+              ]
+            ],
+            "gain": false,
+            "robust": false,
+            "verified": true,
+            "evidence": "sim: 20034 vectors/cycles strict-VCD PASS; course stimuli PASS: case2_tb.v; formal: PROVED (ABC iprove: miter output is constant 0)"
+          }
+        ]
+      },
+      "case3": {
+        "baseline": [
+          [
+            423.206,
+            1152.03,
+            32
+          ],
+          [
+            428.792,
+            1194.69,
+            32
+          ]
+        ],
+        "input_sha256": "ec8a083638dbd36009fa8dea9ebcfc6e080c8bd781905576a597edb70857c7ca",
+        "candidates": [
+          {
+            "file": "results/score_20261204_full70/public/case3/optimized.v",
+            "sha256": "801cead7a0a25bda199e0d3a48c08b9ac0e68c1d4cd4cbaf516855c39eb33814",
+            "metrics": [
+              [
+                421.344,
+                1138.86,
+                31
+              ],
+              [
+                430.92,
+                1372.99,
+                32
+              ]
+            ],
+            "gain": false,
+            "robust": false,
+            "verified": false,
+            "evidence": "sim: 20030 vectors/cycles strict-VCD FAIL; course stimuli PASS: case3_tb.v"
+          },
+          {
+            "file": "proposals/case3_grouped_zero/optimized.v",
+            "sha256": "2dc67ca9fb12cc674471f83c32c0650cac50a60d3aaa2dccd6dc16f0ca266f35",
+            "metrics": [
+              [
+                422.142,
+                1101.28,
+                32
+              ],
+              [
+                428.792,
+                1135.73,
+                32
+              ]
+            ],
+            "gain": true,
+            "robust": true,
+            "verified": true,
+            "evidence": "sim: 20030 vectors/cycles strict-VCD PASS; course stimuli PASS: case3_tb.v; formal: PROVED (ABC iprove: miter output is constant 0)"
+          }
+        ]
+      },
+      "case4": {
+        "baseline": [
+          [
+            755.972,
+            3097.18,
+            63
+          ],
+          [
+            771.134,
+            3219.0,
+            57
+          ]
+        ],
+        "input_sha256": "29234fb08eb361ace4da727583d7b5f4bed2d1a164fdff4811f3657da0a3ed84",
+        "candidates": [
+          {
+            "file": "results/score_20261204_full70/public/case4/optimized.v",
+            "sha256": "29234fb08eb361ace4da727583d7b5f4bed2d1a164fdff4811f3657da0a3ed84",
+            "metrics": [
+              [
+                755.972,
+                3097.18,
+                63
+              ],
+              [
+                771.134,
+                3219.0,
+                57
+              ]
+            ],
+            "gain": false,
+            "robust": false,
+            "verified": true,
+            "evidence": "sim: 20030 vectors/cycles strict-VCD PASS; course stimuli PASS: case4_tb.v; formal: PROVED (ABC iprove: miter output is constant 0)"
+          },
+          {
+            "file": "proposals/case4_shared_negation/optimized.v",
+            "sha256": "43ebb97adb9252f90fda9ff4114b8cccff65432a75b5cad7e510dcdb49b0bddf",
+            "metrics": [
+              [
+                750.652,
+                2865.79,
+                59
+              ],
+              [
+                759.696,
+                3158.14,
+                57
+              ]
+            ],
+            "gain": true,
+            "robust": true,
+            "verified": true,
+            "evidence": "sim: 20030 vectors/cycles strict-VCD PASS; course stimuli PASS: case4_tb.v; formal: PROVED (ABC iprove: miter output is constant 0)"
+          }
+        ]
+      },
+      "case5": {
+        "baseline": [
+          [
+            149.226,
+            367.06,
+            10
+          ],
+          [
+            157.472,
+            369.34,
+            10
+          ]
+        ],
+        "input_sha256": "67067237d33fa00128ceb7f60c3139cc1daae46d5c4af1d3e0ba140e63846fa2",
+        "candidates": [
+          {
+            "file": "results/score_20261204_full70/public/case5/optimized.v",
+            "sha256": "67067237d33fa00128ceb7f60c3139cc1daae46d5c4af1d3e0ba140e63846fa2",
+            "metrics": [
+              [
+                149.226,
+                367.06,
+                10
+              ],
+              [
+                157.472,
+                369.34,
+                10
+              ]
+            ],
+            "gain": false,
+            "robust": false,
+            "verified": true,
+            "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: case5_tb.v, accu_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))"
+          },
+          {
+            "file": "proposals/case5_phase_wrap/optimized.v",
+            "sha256": "6681590508db8a76fdd46ec362ffbc5d5db047b1ee0f4322a266091feda5dea7",
+            "metrics": [
+              [
+                148.96,
+                345.29,
+                10
+              ],
+              [
+                148.428,
+                366.62,
+                10
+              ]
+            ],
+            "gain": true,
+            "robust": true,
+            "verified": true,
+            "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: case5_tb.v, accu_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))"
+          },
+          {
+            "file": "proposals/case5_phase_gray/optimized.v",
+            "sha256": "4c3be8aabef274457a3c1b6a2fc718473994e369109a8525cc92946ec297f798",
+            "metrics": [
+              [
+                147.364,
+                352.9,
+                10
+              ],
+              [
+                146.832,
+                362.48,
+                10
+              ]
+            ],
+            "gain": true,
+            "robust": true,
+            "verified": true,
+            "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: case5_tb.v, accu_edges.v; formal: PROVED (temporal induction succeeded (length 5))"
+          }
+        ]
+      },
+      "case6": {
+        "baseline": [
+          [
+            229.558,
+            229.41,
+            5
+          ],
+          [
+            227.962,
+            288.71,
+            5
+          ]
+        ],
+        "input_sha256": "5ee34c8a8e29aa89ced8dba30da4a48974bf25f6fe366e2e447ec095fe67bda9",
+        "candidates": [
+          {
+            "file": "results/score_20261204_full70/public/case6/optimized.v",
+            "sha256": "7598b08e81150c48899a9fab845c409f3698c8aa72289117a930c670e2bbb632",
+            "metrics": [
+              [
+                226.366,
+                217.7,
+                5
+              ],
+              [
+                223.706,
+                267.66,
+                5
+              ]
+            ],
+            "gain": true,
+            "robust": true,
+            "verified": true,
+            "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: case6_tb.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))"
+          }
+        ]
+      },
+      "case7": {
+        "baseline": [
+          [
+            2525.67,
+            659.13,
+            18
+          ],
+          [
+            2471.14,
+            651.79,
+            18
+          ]
+        ],
+        "input_sha256": "78ddd3f77dac5c273a906698773f19087d4a915c0a003857137188da4c26b8cb",
+        "candidates": [
+          {
+            "file": "results/score_20261204_full70/public/case7/optimized.v",
+            "sha256": "83fca86a2fe01e75b295905d76e7c78dbc1a0ccbf34469652e2825d72342583f",
+            "metrics": [
+              [
+                2449.328,
+                614.71,
+                15
+              ],
+              [
+                2438.422,
+                659.78,
+                18
+              ]
+            ],
+            "gain": true,
+            "robust": false,
+            "verified": true,
+            "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: case7_tb.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 4))"
+          },
+          {
+            "file": "proposals/pipeline_ai_20261212_case7/optimized.v",
+            "sha256": "bbd04e91eae46f77f2c71380de051da1e8d9c41b7f6b865ebbe7362f2bec2248",
+            "metrics": [
+              [
+                2057.51,
+                646.42,
+                17
+              ],
+              [
+                2057.51,
+                610.31,
+                17
+              ]
+            ],
+            "gain": true,
+            "robust": true,
+            "verified": true,
+            "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: case7_tb.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 4))"
+          }
+        ]
+      },
+      "case8": {
+        "baseline": [
+          [
+            421.61,
+            506.95,
+            11
+          ],
+          [
+            404.586,
+            523.49,
+            11
+          ]
+        ],
+        "input_sha256": "d0bb171e8b6b701ca34c40328e8ab1be03995b659726f9c98f88db00796918df",
+        "candidates": [
+          {
+            "file": "results/score_20261204_full70/public/case8/optimized.v",
+            "sha256": "b35eca2cc1a8b808f799879cb00fe605f012e1f16342b77d274bf042acea2428",
+            "metrics": [
+              [
+                396.34,
+                495.36,
+                11
+              ],
+              [
+                391.286,
+                520.93,
+                11
+              ]
+            ],
+            "gain": true,
+            "robust": true,
+            "verified": true,
+            "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: case8_tb.v; formal: PROVED (temporal induction succeeded (length 22))"
+          },
+          {
+            "file": "proposals/case8_compact_divisor/optimized.v",
+            "sha256": "34988b2abbc28d2aa2c4fc60425f0e3f915ede69ab9cb6388b7aa2a69f61be1d",
+            "metrics": [
+              [
+                406.448,
+                468.69,
+                11
+              ],
+              [
+                391.818,
+                451.61,
+                11
+              ]
+            ],
+            "gain": true,
+            "robust": true,
+            "verified": true,
+            "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: case8_tb.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 10))"
+          }
+        ]
+      }
+    }
+  },
+  "additional_designs": [
+    {
+      "name": "bias_mixed",
+      "tried": 3,
+      "area0": 33.25,
+      "delay0": 188.07,
+      "area": 33.25,
+      "delay": 188.07,
+      "robust": false,
+      "proof": null,
+      "rtl": "module dut(input [4:0] first, second, input [2:0] bias,\n                     output [5:0] hi, output [2:0] lo);\n  assign hi = first - bias;\n  assign lo = second - bias;\nendmodule\n"
+    },
+    {
+      "name": "bias_10x3",
+      "tried": 6,
+      "area0": 164.388,
+      "delay0": 384.59,
+      "area": 164.388,
+      "delay": 384.59,
+      "robust": false,
+      "proof": null,
+      "rtl": "module dut(input [9:0] offset, input [9:0] v0, output [9:0] d0, input [9:0] v1, output [9:0] d1, input [9:0] v2, output [9:0] d2);\nassign d0 = v0 - offset;\nassign d1 = v1 - offset;\nassign d2 = v2 - offset;\nendmodule\n"
+    },
+    {
+      "name": "bias_16x5",
+      "tried": 18,
+      "area0": 456.456,
+      "delay0": 655.63,
+      "area": 456.456,
+      "delay": 655.63,
+      "robust": false,
+      "proof": null,
+      "rtl": "module dut(input [15:0] offset, input [15:0] v0, output [15:0] d0, input [15:0] v1, output [15:0] d1, input [15:0] v2, output [15:0] d2, input [15:0] v3, output [15:0] d3, input [15:0] v4, output [15:0] d4);\nassign d0 = v0 - offset;\nassign d1 = v1 - offset;\nassign d2 = v2 - offset;\nassign d3 = v3 - offset;\nassign d4 = v4 - offset;\nendmodule\n"
+    },
+    {
+      "name": "empty13",
+      "tried": 9,
+      "area0": 6.118,
+      "delay0": 175.08,
+      "area": 6.118,
+      "delay": 175.08,
+      "robust": false,
+      "proof": null,
+      "rtl": "module dut #(parameter WIDTH=13)(input [WIDTH-1:0] sample, output reg empty);\n  always @(*) begin\n    if (sample[WIDTH-1:0] == 0) empty = 1;\n    else empty = 0;\n  end\nendmodule\n"
+    },
+    {
+      "name": "empty27",
+      "tried": 10,
+      "area0": 12.236,
+      "delay0": 133.89,
+      "area": 12.236,
+      "delay": 133.89,
+      "robust": false,
+      "proof": null,
+      "rtl": "module dut #(parameter WIDTH=27)(input [WIDTH-1:0] sample, output reg empty);\n  always @(*) begin\n    if (sample[WIDTH-1:0] == 0) empty = 1;\n    else empty = 0;\n  end\nendmodule\n"
+    },
+    {
+      "name": "empty41",
+      "tried": 10,
+      "area0": 18.62,
+      "delay0": 149.19,
+      "area": 18.62,
+      "delay": 149.19,
+      "robust": false,
+      "proof": null,
+      "rtl": "module dut #(parameter WIDTH=41)(input [WIDTH-1:0] sample, output reg empty);\n  always @(*) begin\n    if (sample[WIDTH-1:0] == 0) empty = 1;\n    else empty = 0;\n  end\nendmodule\n"
+    },
+    {
+      "name": "chain5",
+      "tried": 13,
+      "area0": 143.374,
+      "delay0": 720.68,
+      "area": 143.374,
+      "delay": 720.68,
+      "robust": false,
+      "proof": null,
+      "rtl": "module dut(input [4:0] data, offset, input [3:0] flags, output [4:0] value);\nwire [4:0] delta0, step0;\nassign delta0 = data - offset;\nassign step0 = flags[0] ? delta0 : data;\nwire [4:0] delta1, step1;\nassign delta1 = step0 - offset;\nassign step1 = flags[1] ? delta1 : step0;\nwire [4:0] delta2, step2;\nassign delta2 = step1 - offset;\nassign step2 = flags[2] ? delta2 : step1;\nwire [4:0] delta3, step3;\nassign delta3 = step2 - offset;\nassign step3 = flags[3] ? delta3 : step2;\nassign value = step3;\nendmodule\n"
+    },
+    {
+      "name": "sum5",
+      "tried": 6,
+      "area0": 26.068,
+      "delay0": 234.74,
+      "area": 26.068,
+      "delay": 234.74,
+      "robust": false,
+      "proof": null,
+      "rtl": "module dut(input [4:0] a,b, output reg [4:0] answer, output reg flag);\nalways @(*) begin\n    answer = a+b;\n    if (answer[4:0] == 0) flag=1;\n    else flag=0;\nend\nendmodule\n"
+    },
+    {
+      "name": "chain9",
+      "tried": 13,
+      "area0": 351.386,
+      "delay0": 816.87,
+      "area": 351.386,
+      "delay": 816.87,
+      "robust": false,
+      "proof": null,
+      "rtl": "module dut(input [8:0] data, offset, input [3:0] flags, output [8:0] value);\nwire [8:0] delta0, step0;\nassign delta0 = data - offset;\nassign step0 = flags[0] ? delta0 : data;\nwire [8:0] delta1, step1;\nassign delta1 = step0 - offset;\nassign step1 = flags[1] ? delta1 : step0;\nwire [8:0] delta2, step2;\nassign delta2 = step1 - offset;\nassign step2 = flags[2] ? delta2 : step1;\nwire [8:0] delta3, step3;\nassign delta3 = step2 - offset;\nassign step3 = flags[3] ? delta3 : step2;\nassign value = step3;\nendmodule\n"
+    },
+    {
+      "name": "sum9",
+      "tried": 8,
+      "area0": 54.264,
+      "delay0": 383.53,
+      "area": 54.264,
+      "delay": 383.53,
+      "robust": false,
+      "proof": null,
+      "rtl": "module dut(input [8:0] a,b, output reg [8:0] answer, output reg flag);\nalways @(*) begin\n    answer = a+b;\n    if (answer[8:0] == 0) flag=1;\n    else flag=0;\nend\nendmodule\n"
+    },
+    {
+      "name": "chain13",
+      "tried": 13,
+      "area0": 478.002,
+      "delay0": 986.77,
+      "area": 478.002,
+      "delay": 986.77,
+      "robust": false,
+      "proof": null,
+      "rtl": "module dut(input [12:0] data, offset, input [3:0] flags, output [12:0] value);\nwire [12:0] delta0, step0;\nassign delta0 = data - offset;\nassign step0 = flags[0] ? delta0 : data;\nwire [12:0] delta1, step1;\nassign delta1 = step0 - offset;\nassign step1 = flags[1] ? delta1 : step0;\nwire [12:0] delta2, step2;\nassign delta2 = step1 - offset;\nassign step2 = flags[2] ? delta2 : step1;\nwire [12:0] delta3, step3;\nassign delta3 = step2 - offset;\nassign step3 = flags[3] ? delta3 : step2;\nassign value = step3;\nendmodule\n"
+    },
+    {
+      "name": "sum13",
+      "tried": 9,
+      "area0": 82.194,
+      "delay0": 563.57,
+      "area": 81.13,
+      "delay": 518.87,
+      "robust": true,
+      "proof": "sim: 20028 vectors/cycles strict-VCD PASS; formal: PROVED (ABC iprove: miter output is constant 0)",
+      "rtl": "module dut(input [12:0] a,b, output reg [12:0] answer, output reg flag);\nalways @(*) begin\n    answer = a+b;\n    if (answer[12:0] == 0) flag=1;\n    else flag=0;\nend\nendmodule\n"
+    }
+  ]
+}
