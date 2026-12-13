@@ -1,0 +1,1022 @@
+{
+  "frozen_reference": "6f24049",
+  "selection": "1419758",
+  "search": "140c31a",
+  "input_manifest_sha256": "82dae92bc24453c1a868f3d4093d04635e72769a26839267112bdfbc40e77916",
+  "units": [
+    "area_um2",
+    "delay_ps",
+    "depth"
+  ],
+  "order": [
+    "main",
+    "synth"
+  ],
+  "external": [
+    {
+      "name": "priority_encoder",
+      "source": "alexforencich/verilog-axis",
+      "split": "dev",
+      "self_check": true,
+      "self_evidence": "sim: 20 vectors/cycles strict-VCD PASS; formal: PROVED (ABC iprove: miter output is constant 0)",
+      "baseline": [
+        [
+          8.512,
+          68.48,
+          2
+        ],
+        [
+          7.448,
+          64.56,
+          2
+        ]
+      ],
+      "old_seconds": 2.154,
+      "input_warnings": [],
+      "seconds": 2.002,
+      "counts": {},
+      "selected": null,
+      "final": [
+        [
+          8.512,
+          68.48,
+          2
+        ],
+        [
+          7.448,
+          64.56,
+          2
+        ]
+      ],
+      "evidence": null,
+      "output_sha256": "df28220d95b47df349a72803a9751aad331eb8e1435416e8686d00572a974dd5"
+    },
+    {
+      "name": "axis_frame_len",
+      "source": "alexforencich/verilog-axis",
+      "split": "dev",
+      "self_check": true,
+      "self_evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "baseline": [
+        [
+          188.062,
+          616.39,
+          10
+        ],
+        [
+          180.614,
+          884.91,
+          12
+        ]
+      ],
+      "old_seconds": 0.284,
+      "input_warnings": [
+        "Warning: Latch inferred for signal `\\axis_frame_len.\\i [0]' from process `\\axis_frame_len.$proc$runs/independent-inputs/axis_frame_len.v:75$2': $auto$proc_dlatch.cc:557:proc_dlatch$138",
+        "Warning: Latch inferred for signal `\\axis_frame_len.\\i [2:1]' from process `\\axis_frame_len.$proc$runs/independent-inputs/axis_frame_len.v:75$2': $auto$proc_dlatch.cc:555:proc_dlatch$141",
+        "Warning: Latch inferred for signal `\\axis_frame_len.\\i [3]' from process `\\axis_frame_len.$proc$runs/independent-inputs/axis_frame_len.v:75$2': $auto$proc_dlatch.cc:557:proc_dlatch$144",
+        "Warning: Latch inferred for signal `\\axis_frame_len.\\i [31:4]' from process `\\axis_frame_len.$proc$runs/independent-inputs/axis_frame_len.v:75$2': $auto$proc_dlatch.cc:555:proc_dlatch$147",
+        "Warning: Latch inferred for signal `\\axis_frame_len.\\bit_cnt [3:0]' from process `\\axis_frame_len.$proc$runs/independent-inputs/axis_frame_len.v:75$2': $auto$proc_dlatch.cc:559:proc_dlatch$150",
+        "Warning: Latch inferred for signal `\\axis_frame_len.\\bit_cnt [31:4]' from process `\\axis_frame_len.$proc$runs/independent-inputs/axis_frame_len.v:75$2': $auto$proc_dlatch.cc:555:proc_dlatch$309"
+      ],
+      "seconds": 0.288,
+      "counts": {},
+      "selected": null,
+      "final": [
+        [
+          188.062,
+          616.39,
+          10
+        ],
+        [
+          180.614,
+          884.91,
+          12
+        ]
+      ],
+      "evidence": null,
+      "output_sha256": "6862690f1f4f0ca8b5416caba90f4fe7523d8616c7405ba581df1e63e96ac9c9"
+    },
+    {
+      "name": "axis_register",
+      "source": "alexforencich/verilog-axis",
+      "split": "dev",
+      "self_check": true,
+      "self_evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "baseline": [
+        [
+          163.856,
+          178.88,
+          4
+        ],
+        [
+          177.688,
+          290.2,
+          4
+        ]
+      ],
+      "old_seconds": 0.299,
+      "input_warnings": [],
+      "seconds": 0.281,
+      "counts": {},
+      "selected": null,
+      "final": [
+        [
+          163.856,
+          178.88,
+          4
+        ],
+        [
+          177.688,
+          290.2,
+          4
+        ]
+      ],
+      "evidence": null,
+      "output_sha256": "599fde2d6c2d806643bbffb7c444297e69a71871f962d4b741ec1914342e0d39"
+    },
+    {
+      "name": "axis_cobs_decode",
+      "source": "alexforencich/verilog-axis",
+      "split": "dev",
+      "self_check": true,
+      "self_evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "baseline": [
+        [
+          419.748,
+          516.3,
+          9
+        ],
+        [
+          419.748,
+          360.65,
+          8
+        ]
+      ],
+      "old_seconds": 0.388,
+      "input_warnings": [],
+      "seconds": 0.4,
+      "counts": {},
+      "selected": null,
+      "final": [
+        [
+          419.748,
+          516.3,
+          9
+        ],
+        [
+          419.748,
+          360.65,
+          8
+        ]
+      ],
+      "evidence": null,
+      "output_sha256": "5964e1b3a0820c2ab348e0f87793b4a18c08b55586a5c65d6a1c86d9602babf6"
+    },
+    {
+      "name": "axis_tap",
+      "source": "alexforencich/verilog-axis",
+      "split": "held",
+      "self_check": true,
+      "self_evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "baseline": [
+        [
+          213.864,
+          233.73,
+          4
+        ],
+        [
+          218.652,
+          261.96,
+          4
+        ]
+      ],
+      "old_seconds": 2.176,
+      "input_warnings": [],
+      "seconds": 2.157,
+      "counts": {},
+      "selected": null,
+      "final": [
+        [
+          213.864,
+          233.73,
+          4
+        ],
+        [
+          218.652,
+          261.96,
+          4
+        ]
+      ],
+      "evidence": null,
+      "output_sha256": "9b659c8c99dcef1feba2f859369c8c127a1b5539c35245446e35591de9fa8106"
+    },
+    {
+      "name": "axis_broadcast",
+      "source": "alexforencich/verilog-axis",
+      "split": "held",
+      "self_check": true,
+      "self_evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "baseline": [
+        [
+          198.436,
+          283.69,
+          5
+        ],
+        [
+          200.298,
+          239.6,
+          5
+        ]
+      ],
+      "old_seconds": 0.296,
+      "input_warnings": [],
+      "seconds": 0.303,
+      "counts": {},
+      "selected": null,
+      "final": [
+        [
+          198.436,
+          283.69,
+          5
+        ],
+        [
+          200.298,
+          239.6,
+          5
+        ]
+      ],
+      "evidence": null,
+      "output_sha256": "a644b7542adf7552cb4713ab22856e1b76c58780da970d122351e45bc0bc51bf"
+    },
+    {
+      "name": "axis_rate_limit",
+      "source": "alexforencich/verilog-axis",
+      "split": "held",
+      "self_check": true,
+      "self_evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "baseline": [
+        [
+          750.652,
+          1302.75,
+          29
+        ],
+        [
+          697.452,
+          1344.21,
+          22
+        ]
+      ],
+      "old_seconds": 0.472,
+      "input_warnings": [],
+      "seconds": 0.47,
+      "counts": {},
+      "selected": null,
+      "final": [
+        [
+          750.652,
+          1302.75,
+          29
+        ],
+        [
+          697.452,
+          1344.21,
+          22
+        ]
+      ],
+      "evidence": null,
+      "output_sha256": "bdfb4e29768c5224c543098765b8d648f3fe774eb42643c289d85b446414d155"
+    },
+    {
+      "name": "axis_srl_register",
+      "source": "alexforencich/verilog-axis",
+      "split": "held",
+      "self_check": true,
+      "self_evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "baseline": [
+        [
+          174.762,
+          79.0,
+          2
+        ],
+        [
+          174.762,
+          79.0,
+          2
+        ]
+      ],
+      "old_seconds": 0.274,
+      "input_warnings": [
+        "Warning: Replacing memory \\valid_reg with list of registers. See runs/independent-inputs/axis_srl_register.v:140, runs/independent-inputs/axis_srl_register.v:129",
+        "Warning: Replacing memory \\data_reg with list of registers. See runs/independent-inputs/axis_srl_register.v:139, runs/independent-inputs/axis_srl_register.v:128"
+      ],
+      "seconds": 0.285,
+      "counts": {},
+      "selected": null,
+      "final": [
+        [
+          174.762,
+          79.0,
+          2
+        ],
+        [
+          174.762,
+          79.0,
+          2
+        ]
+      ],
+      "evidence": null,
+      "output_sha256": "5c0a8b0810977520e78fdee88254a824e6e86e526b0e1b04b89734217a66e6a6"
+    },
+    {
+      "name": "serv_alu",
+      "source": "olofk/serv",
+      "split": "dev",
+      "self_check": true,
+      "self_evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "baseline": [
+        [
+          34.314,
+          267.49,
+          6
+        ],
+        [
+          34.314,
+          267.49,
+          6
+        ]
+      ],
+      "old_seconds": 0.278,
+      "input_warnings": [],
+      "seconds": 0.272,
+      "counts": {},
+      "selected": null,
+      "final": [
+        [
+          34.314,
+          267.49,
+          6
+        ],
+        [
+          34.314,
+          267.49,
+          6
+        ]
+      ],
+      "evidence": null,
+      "output_sha256": "2e0c31b5b992618e514083aacf10cb38c2229b68b3b1e93d6663104f32143332"
+    },
+    {
+      "name": "serv_bufreg",
+      "source": "olofk/serv",
+      "split": "dev",
+      "self_check": true,
+      "self_evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "baseline": [
+        [
+          227.164,
+          187.5,
+          5
+        ],
+        [
+          227.164,
+          187.46,
+          5
+        ]
+      ],
+      "old_seconds": 0.272,
+      "input_warnings": [],
+      "seconds": 0.275,
+      "counts": {},
+      "selected": null,
+      "final": [
+        [
+          227.164,
+          187.5,
+          5
+        ],
+        [
+          227.164,
+          187.46,
+          5
+        ]
+      ],
+      "evidence": null,
+      "output_sha256": "76404174ec92c6cf68e0042798dede84d77c5e454c7f428afc7b9f612a3c52d4"
+    },
+    {
+      "name": "serv_decode",
+      "source": "olofk/serv",
+      "split": "dev",
+      "self_check": true,
+      "self_evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "baseline": [
+        [
+          139.384,
+          160.47,
+          2
+        ],
+        [
+          133.0,
+          142.68,
+          4
+        ]
+      ],
+      "old_seconds": 0.339,
+      "input_warnings": [],
+      "seconds": 0.756,
+      "counts": {
+        "no-gain": 6
+      },
+      "selected": null,
+      "final": [
+        [
+          139.384,
+          160.47,
+          2
+        ],
+        [
+          133.0,
+          142.68,
+          4
+        ]
+      ],
+      "evidence": null,
+      "output_sha256": "eac5b2097ebd1f4587d2aa27aba130897d057dd8a28ba678edce0f2a3c9f640a"
+    },
+    {
+      "name": "serv_immdec",
+      "source": "olofk/serv",
+      "split": "dev",
+      "self_check": true,
+      "self_evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "baseline": [
+        [
+          233.016,
+          160.46,
+          4
+        ],
+        [
+          230.356,
+          185.93,
+          4
+        ]
+      ],
+      "old_seconds": 0.277,
+      "input_warnings": [],
+      "seconds": 0.276,
+      "counts": {},
+      "selected": null,
+      "final": [
+        [
+          233.016,
+          160.46,
+          4
+        ],
+        [
+          230.356,
+          185.93,
+          4
+        ]
+      ],
+      "evidence": null,
+      "output_sha256": "80ec5a265194eb40f3413742fc9da0a23ed78f8bdf5add3e58b45fa1850b2bd5"
+    },
+    {
+      "name": "serv_ctrl",
+      "source": "olofk/serv",
+      "split": "held",
+      "self_check": true,
+      "self_evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "baseline": [
+        [
+          242.858,
+          545.0,
+          7
+        ],
+        [
+          242.858,
+          545.0,
+          7
+        ]
+      ],
+      "old_seconds": 0.273,
+      "input_warnings": [],
+      "seconds": 0.272,
+      "counts": {},
+      "selected": null,
+      "final": [
+        [
+          242.858,
+          545.0,
+          7
+        ],
+        [
+          242.858,
+          545.0,
+          7
+        ]
+      ],
+      "evidence": null,
+      "output_sha256": "eb198ba7594f918da2784f9b6f8c82de1b95e3ffdd3383f2f533872999e9dab5"
+    },
+    {
+      "name": "serv_bufreg2",
+      "source": "olofk/serv",
+      "split": "held",
+      "self_check": true,
+      "self_evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "baseline": [
+        [
+          321.328,
+          697.18,
+          7
+        ],
+        [
+          322.392,
+          478.75,
+          5
+        ]
+      ],
+      "old_seconds": 0.305,
+      "input_warnings": [],
+      "seconds": 0.53,
+      "counts": {
+        "no-gain": 3
+      },
+      "selected": null,
+      "final": [
+        [
+          321.328,
+          697.18,
+          7
+        ],
+        [
+          322.392,
+          478.75,
+          5
+        ]
+      ],
+      "evidence": null,
+      "output_sha256": "6586c95a64a064ff6f4d001996d33f15e0f6d452e01ebb4da6120db06ddd0a51"
+    },
+    {
+      "name": "serv_compdec",
+      "source": "olofk/serv",
+      "split": "held",
+      "self_check": true,
+      "self_evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "baseline": [
+        [
+          248.976,
+          333.49,
+          5
+        ],
+        [
+          227.696,
+          327.26,
+          5
+        ]
+      ],
+      "old_seconds": 0.324,
+      "input_warnings": [],
+      "seconds": 0.314,
+      "counts": {},
+      "selected": null,
+      "final": [
+        [
+          248.976,
+          333.49,
+          5
+        ],
+        [
+          227.696,
+          327.26,
+          5
+        ]
+      ],
+      "evidence": null,
+      "output_sha256": "b1799ad9c5f10756fc336788d4bf871c5a6d4181c2f62568fad1b3bbe86504ae"
+    },
+    {
+      "name": "serv_mem_if",
+      "source": "olofk/serv",
+      "split": "held",
+      "self_check": true,
+      "self_evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "baseline": [
+        [
+          20.216,
+          152.46,
+          4
+        ],
+        [
+          20.216,
+          152.55,
+          4
+        ]
+      ],
+      "old_seconds": 0.244,
+      "input_warnings": [],
+      "seconds": 0.243,
+      "counts": {},
+      "selected": null,
+      "final": [
+        [
+          20.216,
+          152.46,
+          4
+        ],
+        [
+          20.216,
+          152.55,
+          4
+        ]
+      ],
+      "evidence": null,
+      "output_sha256": "a4fbd74579447710ed43e81dd80b4ea9415da0a3425a447f29446f9bd7a9aa6f"
+    },
+    {
+      "name": "up_down_counter",
+      "source": "YosysHQ/yosys",
+      "split": "dev",
+      "self_check": true,
+      "self_evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "baseline": [
+        [
+          89.11,
+          343.11,
+          9
+        ],
+        [
+          83.258,
+          400.69,
+          9
+        ]
+      ],
+      "old_seconds": 0.237,
+      "input_warnings": [],
+      "seconds": 0.934,
+      "counts": {
+        "no-gain": 1,
+        "verified": 2
+      },
+      "selected": "arithmetic:logic_step_out_6",
+      "final": [
+        [
+          85.918,
+          270.06,
+          8
+        ],
+        [
+          73.416,
+          399.7,
+          5
+        ]
+      ],
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "output_sha256": "afe2e2a70b6749690cb2928538e3969f11a1802b2a4345bf4ea30de2c710b2d4"
+    },
+    {
+      "name": "encoder_using_case",
+      "source": "YosysHQ/yosys",
+      "split": "dev",
+      "self_check": true,
+      "self_evidence": "sim: 20020 vectors/cycles strict-VCD PASS; formal: PROVED (ABC iprove: miter output is constant 0)",
+      "baseline": [
+        [
+          57.722,
+          272.44,
+          4
+        ],
+        [
+          53.2,
+          257.25,
+          4
+        ]
+      ],
+      "old_seconds": 0.285,
+      "input_warnings": [],
+      "seconds": 0.263,
+      "counts": {},
+      "selected": null,
+      "final": [
+        [
+          57.722,
+          272.44,
+          4
+        ],
+        [
+          53.2,
+          257.25,
+          4
+        ]
+      ],
+      "evidence": null,
+      "output_sha256": "e473e9abd81b2c90f101ed722a12235cd2163f8ef1b69855860f3bcba54d638e"
+    },
+    {
+      "name": "parallel_crc",
+      "source": "YosysHQ/yosys",
+      "split": "dev",
+      "self_check": false,
+      "self_evidence": "",
+      "baseline": [
+        [
+          135.128,
+          195.72,
+          4
+        ],
+        [
+          121.562,
+          169.08,
+          4
+        ]
+      ],
+      "old_seconds": 0.245,
+      "input_warnings": [
+        "Warning: Wire parallel_crc_ccitt.\\next_crc [15] is used but has no driver.",
+        "Warning: Wire parallel_crc_ccitt.\\next_crc [14] is used but has no driver.",
+        "Warning: Wire parallel_crc_ccitt.\\next_crc [13] is used but has no driver.",
+        "Warning: Wire parallel_crc_ccitt.\\next_crc [12] is used but has no driver."
+      ],
+      "seconds": 0.663,
+      "counts": {
+        "no-gain": 6
+      },
+      "selected": null,
+      "final": [
+        [
+          135.128,
+          195.72,
+          4
+        ],
+        [
+          121.562,
+          169.08,
+          4
+        ]
+      ],
+      "evidence": null,
+      "output_sha256": "ccd374d98483b8cf67400687c229206dc78de744d25076e307747056c6ae2ac4"
+    },
+    {
+      "name": "arbiter",
+      "source": "YosysHQ/yosys",
+      "split": "dev",
+      "self_check": true,
+      "self_evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "baseline": [
+        [
+          82.726,
+          295.4,
+          6
+        ],
+        [
+          85.918,
+          350.32,
+          6
+        ]
+      ],
+      "old_seconds": 0.278,
+      "input_warnings": [],
+      "seconds": 1.523,
+      "counts": {
+        "verified": 4,
+        "no-gain": 2
+      },
+      "selected": "arithmetic:logic_rotate_long",
+      "final": [
+        [
+          79.268,
+          222.68,
+          6
+        ],
+        [
+          77.672,
+          232.36,
+          5
+        ]
+      ],
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "output_sha256": "6bcfa4f156046f8992c3fa95566bf8ccbe2d715b6dbee38890585712a6398152"
+    },
+    {
+      "name": "up_counter_load",
+      "source": "YosysHQ/yosys",
+      "split": "held",
+      "self_check": true,
+      "self_evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "baseline": [
+        [
+          80.332,
+          191.91,
+          4
+        ],
+        [
+          80.864,
+          184.91,
+          4
+        ]
+      ],
+      "old_seconds": 0.249,
+      "input_warnings": [],
+      "seconds": 0.972,
+      "counts": {
+        "no-gain": 2,
+        "verified": 1
+      },
+      "selected": "arithmetic:logic_step_out_4",
+      "final": [
+        [
+          79.534,
+          182.87,
+          4
+        ],
+        [
+          79.268,
+          183.71,
+          4
+        ]
+      ],
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "output_sha256": "1d41c13e6804229d0e914813149bda477ec740eea6ddb67ed10bd1a55e5ddaf4"
+    },
+    {
+      "name": "decoder_using_case",
+      "source": "YosysHQ/yosys",
+      "split": "held",
+      "self_check": true,
+      "self_evidence": "sim: 42 vectors/cycles strict-VCD PASS; formal: PROVED (ABC iprove: miter output is constant 0)",
+      "baseline": [
+        [
+          25.27,
+          106.09,
+          3
+        ],
+        [
+          25.27,
+          109.17,
+          3
+        ]
+      ],
+      "old_seconds": 0.217,
+      "input_warnings": [],
+      "seconds": 0.206,
+      "counts": {},
+      "selected": null,
+      "final": [
+        [
+          25.27,
+          106.09,
+          3
+        ],
+        [
+          25.27,
+          109.17,
+          3
+        ]
+      ],
+      "evidence": null,
+      "output_sha256": "f4c7931539242911661c518c61a6575f7848a98ce062b8debef92685ab4bc921"
+    },
+    {
+      "name": "pri_encoder_using_assign",
+      "source": "YosysHQ/yosys",
+      "split": "held",
+      "self_check": true,
+      "self_evidence": "sim: 20020 vectors/cycles strict-VCD PASS; formal: PROVED (ABC iprove: miter output is constant 0)",
+      "baseline": [
+        [
+          24.206,
+          185.77,
+          5
+        ],
+        [
+          25.536,
+          204.01,
+          6
+        ]
+      ],
+      "old_seconds": 0.252,
+      "input_warnings": [],
+      "seconds": 0.257,
+      "counts": {},
+      "selected": null,
+      "final": [
+        [
+          24.206,
+          185.77,
+          5
+        ],
+        [
+          25.536,
+          204.01,
+          6
+        ]
+      ],
+      "evidence": null,
+      "output_sha256": "06c8f99542d5573e49bad534be0b22a6c048bd4a3e508df74ea6c1c1960b4cb0"
+    },
+    {
+      "name": "serial_crc",
+      "source": "YosysHQ/yosys",
+      "split": "held",
+      "self_check": true,
+      "self_evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "baseline": [
+        [
+          124.754,
+          130.69,
+          4
+        ],
+        [
+          125.02,
+          147.11,
+          4
+        ]
+      ],
+      "old_seconds": 0.217,
+      "input_warnings": [],
+      "seconds": 0.228,
+      "counts": {},
+      "selected": null,
+      "final": [
+        [
+          124.754,
+          130.69,
+          4
+        ],
+        [
+          125.02,
+          147.11,
+          4
+        ]
+      ],
+      "evidence": null,
+      "output_sha256": "f4d1db9f7b3a3a87e57fde9df33b135ac13b60304a71e02ae07e037dc799640e"
+    }
+  ],
+  "public": [
+    {
+      "name": "case1",
+      "output_sha256": "79a3cc875d13c96315420f1a077d1f427f0ac4b1f8513e6ed1f192919099b83a",
+      "seconds": 3.61,
+      "evidence": "sim: 2060 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, shift_edges.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+      "robust": true
+    },
+    {
+      "name": "case2",
+      "output_sha256": "24f0853336ac74bb4fc2628740a51cdb2f3dbc5ae6640fee4944c225b75ce2bd",
+      "seconds": 2.3,
+      "evidence": "sim: 20034 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, rounding_edges.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+      "robust": true
+    },
+    {
+      "name": "case3",
+      "output_sha256": "2dc67ca9fb12cc674471f83c32c0650cac50a60d3aaa2dccd6dc16f0ca266f35",
+      "seconds": 3.15,
+      "evidence": "sim: 20030 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+      "robust": true
+    },
+    {
+      "name": "case4",
+      "output_sha256": "43ebb97adb9252f90fda9ff4114b8cccff65432a75b5cad7e510dcdb49b0bddf",
+      "seconds": 10.06,
+      "evidence": "sim: 20030 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v; formal: PROVED (ABC iprove: miter output is constant 0)",
+      "robust": true
+    },
+    {
+      "name": "case5",
+      "output_sha256": "6681590508db8a76fdd46ec362ffbc5d5db047b1ee0f4322a266091feda5dea7",
+      "seconds": 1.54,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, accu_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "robust": true
+    },
+    {
+      "name": "case6",
+      "output_sha256": "32ea4326f6407592c9f1e3549f305ce12badcd27c14441dba7e37d9adfcf4dbd",
+      "seconds": 2.14,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, stack_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))",
+      "robust": true
+    },
+    {
+      "name": "case7",
+      "output_sha256": "81280cf5b60ad8f2e1ee4030804b532eb2fd042546cd6940eee8a6dbbcae13a3",
+      "seconds": 7.15,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, adder_edges.v; formal: PROVED (outputs, shared registers and pipeline sums: temporal induction succeeded (length 1))",
+      "robust": true
+    },
+    {
+      "name": "case8",
+      "output_sha256": "d02e8d5508eaa7432af344fa34fa83c5d76d1808e339b0a4dc958f770a36a3eb",
+      "seconds": 7.56,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; course stimuli PASS: stimulus.v, divider_edges.v; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 10))",
+      "robust": true
+    }
+  ],
+  "source_sha256": "7c889ea1710debc9b158b3e1f8b3ea5aae579db03b11c939c6f46a80528a425b",
+  "liberty_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+  "yosys": "Yosys 0.70 (git sha1 28ba3cb92, Release, GNU /opt/rh/gcc-toolset-14/root/usr/bin/c++ 14.2.1)",
+  "public_base_seconds": 37.48,
+  "public_logic_seconds": 37.51
+}

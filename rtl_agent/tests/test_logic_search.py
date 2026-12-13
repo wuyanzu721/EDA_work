@@ -5,9 +5,12 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace as NS
+from unittest.mock import Mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from agent.logic_search import candidates, counter_candidates
+from agent.optimizer import Budget, node_arithmetic
 
 STEP = """module dut(input clk, load, up, input [3:0] d, output reg [3:0] q);
 always @(posedge clk) begin
@@ -38,6 +41,19 @@ def compare(src, changes, body):
 
 
 class LogicTests(unittest.TestCase):
+    def test_only_fallback_after_empty_strict_search(self):
+        def run(mode, previous, accept="proved"):
+            st = NS(cfg=NS(logic_search=mode), src=LOGIC, top="dut",
+                    info=NS(is_sequential=False, ports={}), new_cand=Mock(),
+                    budget=Budget(accept=accept, allow_relaxed=False), pending=list(previous))
+            node_arithmetic(st)
+            return st.new_cand.call_count
+        self.assertGreater(run("fallback", []), 0)
+        self.assertEqual(run("fallback", [object()]), 0)
+        self.assertEqual(run("off", []), 0)
+        self.assertEqual(run("all", [], "bounded"), 0)
+        self.assertGreater(run("all", [object()]), 0)
+
     def test_limits_and_pair_reuse(self):
         changes = dict(candidates(LOGIC))
         self.assertIn("shared", changes)

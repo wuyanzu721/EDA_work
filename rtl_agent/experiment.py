@@ -139,13 +139,14 @@ def main(argv=None):
     ap.add_argument("--resynth", choices=["off", "full", "fallback"], default="off")
     ap.add_argument("--no-arithmetic", action="store_true")
     ap.add_argument("--no-case-decode", action="store_true", help="disable case factoring for comparisons")
-    ap.add_argument("--logic-search", action="store_true", help="try regrouping logic and splitting counter updates")
+    ap.add_argument("--logic-search", choices=("off", "fallback", "all"), nargs="?", const="all",
+                    default="fallback", help="regroup logic and split counters when ordinary rules emit nothing")
     ap.add_argument("--transfer-search", choices=["base", "rotate", "first", "single", "frontier"],
                     help="base reproduces prior arithmetic search, rotate is the new strict default")
     ap.add_argument("--out", help="new directory; existing directory is refused")
     ap.add_argument("--inputs", nargs="+", help="experiment directories for compare")
     args = ap.parse_args(argv)
-    if args.logic_search and (args.mode != "offline" or args.policy != "default" or args.no_arithmetic):
+    if args.logic_search == "all" and (args.mode != "offline" or args.policy != "default" or args.no_arithmetic):
         ap.error("logic search requires the ordinary offline arithmetic pipeline")
     if args.transfer_search is None:
         args.transfer_search = ("rotate" if args.mode in ("offline", "ai") and args.policy == "default"
@@ -204,7 +205,8 @@ def main(argv=None):
     cfg.decision_policy = args.policy
     cfg.transfer_search = args.transfer_search
     cfg.case_decode = not args.no_case_decode and not args.no_arithmetic and args.policy == "default"
-    cfg.logic_search = args.logic_search
+    cfg.logic_search = (args.logic_search if args.policy == "default" and not args.no_arithmetic
+                        and args.mode in ("offline", "ai") else "off")
     cfg.evidence_guidance = args.guidance in ('on','scoped')
     cfg.pipeline_guidance = args.guidance == 'pipeline'
     cfg.guidance_mode = args.guidance

@@ -5,19 +5,32 @@ import hashlib
 import json
 from pathlib import Path
 import time
+import zipfile
 
 from agent.config import Config
 from agent.optimizer import Budget, optimize
-from agent.synth import robust_gain
+from agent.synth import lint, robust_gain
 
 
-def inputs(folder, split):
+def inputs(folder, split, archives=None):
     manifest = json.loads(Path(__file__).with_name("independent-inputs.json").read_text())
     for repo, source in manifest.items():
         for spec in source["items"]:
             if spec["split"] != split:
                 continue
             p = folder / (spec["name"] + ".v")
+            if archives and not p.exists():
+                # Read only pinned modules and never run repository scripts.
+                with zipfile.ZipFile(archives / (source["ref"] + ".zip")) as archive:
+                    matches = [f for f in archive.namelist() if f.partition("/")[2] == spec["path"]]
+                    if len(matches) != 1:
+                        raise ValueError(f"missing or ambiguous archive path {spec['path']}")
+                    raw = archive.read(matches[0])
+                if hashlib.sha256(raw).hexdigest() != spec["sha256"]:
+                    raise ValueError(f"unexpected source file {spec['path']}")
+                folder.mkdir(exist_ok=True, parents=True)
+                with p.open("xb") as out:
+                    out.write(raw)
             if hashlib.sha256(p.read_bytes()).hexdigest() != spec["sha256"]:
                 raise ValueError(f"unexpected RTL for {repo}/{spec['path']}")
             yield p
@@ -32,14 +45,15 @@ def main():
     ap.add_argument("split", choices=("dev", "held"))
     ap.add_argument("out", type=Path)
     ap.add_argument("--inputs", type=Path, default=Path("runs/independent-inputs"))
+    ap.add_argument("--archives", type=Path, help="directory containing GitHub <commit>.zip files")
     ap.add_argument("--base", action="store_true")
     args = ap.parse_args()
-    sources = list(inputs(args.inputs, args.split))
+    sources = list(inputs(args.inputs, args.split, args.archives))
     args.out.mkdir(parents=True, exist_ok=False)
     cfg = Config()
     cfg.llm_key = ""
     cfg.jobs = 4
-    cfg.logic_search = not args.base
+    cfg.logic_search = "off" if args.base else "fallback"
     rows = []
     for gold in sources:
         start = time.monotonic()
@@ -56,6 +70,8 @@ def main():
                    counts=dict(Counter(c.status for c in st.candidates)),
                    chosen=final.origin if final else None, error=st.error or None)
         if not st.error:
+            valid, _, problems = lint(cfg, [str(gold)], st.top)
+            row.update(input_lint_ok=valid, input_warnings=problems)
             m = final.synth if final else st.base
             row.update(base=metrics(st.base), result=metrics(m),
                        unmapped=[list(r.unmapped) for r in (st.base, st.base.alt)],
