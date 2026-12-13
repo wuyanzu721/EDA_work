@@ -542,12 +542,14 @@ def _prepare(st, c):
                      "flow does not map memories, which hides their logic instead of reducing it. Implement "
                      "storage as registers like the original (constant-index or reset-loop style).")
         return
-    if c.origin.startswith(("arithmetic:decode_", "arithmetic:logic_")):
+    from .autonomous import POLICIES
+    if (c.origin.startswith(("arithmetic:decode_", "arithmetic:logic_"))
+            or getattr(st.cfg, "decision_policy", "") in POLICIES):
         from .synth import robust_gain
         if (not getattr(c.synth, "alt", None) or not getattr(st.base, "alt", None)
                 or not robust_gain(c.synth, st.base)):
             c.status = "no-gain"
-            c.problem = "[metrics] logic rewrite requires gain and non-increasing depth on both flows"
+            c.problem = "[metrics] requires gain and non-increasing depth on both flows"
             return
     if area_gain(c.synth, st.base) and not timing_kept(c.synth, st.base):
         c.status, c.repairable = "timing-worse", True
@@ -896,8 +898,10 @@ def node_finalize(st):
 
 
 def build_graph():
-    from . import decision, transfer_search
+    from . import autonomous, decision, transfer_search
     g = StateGraph("rtl-opt")
+    g.add_node("autonomous", lambda st: autonomous.run(st, node_arithmetic, node_evaluate))
+    g.add_edge("autonomous", "finalize")
     g.add_node("decision", lambda st: decision.run(st, node_evaluate))
     g.add_edge("decision", "finalize")
     g.add_node("setup", node_setup)
@@ -920,6 +924,8 @@ def build_graph():
     def after_setup(s):
         if s.error:
             return "finalize"
+        if getattr(s.cfg, "decision_policy", "default") in autonomous.POLICIES:
+            return "autonomous"
         if getattr(s.cfg, "decision_policy", "default") != "default":
             return "decision"
         return "arithmetic" if s.budget.arithmetic else after_arithmetic(s)

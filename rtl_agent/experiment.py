@@ -124,6 +124,7 @@ def save_table(path, rows):
 
 
 def main(argv=None):
+    from agent.autonomous import MAX_ROUNDS, POLICIES
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("mode", choices=["baseline", "offline", "ai", "compare"])
     ap.add_argument("--cases", nargs="+", default=["all"], help="all, or numbers e.g. 3 6 7")
@@ -132,7 +133,7 @@ def main(argv=None):
     ap.add_argument("--model", default=None)
     ap.add_argument("--rewrite", choices=["whole", "local", "blocks", "blocks-json", "blocks-tool", "expressions-tool", "comb-tool"], default="whole")
     ap.add_argument('--guidance', choices=['off','on','scoped','pipeline'], default='off')
-    ap.add_argument('--policy', choices=['default', 'fixed', 'direct', 'tools', 'hybrid'], default='default',
+    ap.add_argument('--policy', choices=['default', 'fixed', 'direct', 'tools', 'hybrid', *POLICIES], default='default',
                     help='experimental policies replace the ordinary search graph for comparison')
     ap.add_argument("--max-calls", type=int, default=2)
     ap.add_argument("--max-attempts", type=int, default=2)
@@ -148,16 +149,23 @@ def main(argv=None):
     ap.add_argument("--out", help="new directory; existing directory is refused")
     ap.add_argument("--inputs", nargs="+", help="experiment directories for compare")
     args = ap.parse_args(argv)
+    uses_rules = args.policy in ("default", "agent-rules", "agent-hybrid")
+    if args.policy in ("agent", "agent-hybrid"):
+        if args.model and args.model != "deepseek-flash":
+            ap.error("autonomous search requires deepseek-flash")
+        args.model = "deepseek-flash"
+        args.max_attempts = 1
+        args.max_calls = min(MAX_ROUNDS, args.max_calls)
     if args.logic_search == "all" and (args.mode != "offline" or args.policy != "default" or args.no_arithmetic):
         ap.error("logic search requires the ordinary offline arithmetic pipeline")
     if args.transfer_search is None:
-        args.transfer_search = ("rotate" if args.mode in ("offline", "ai") and args.policy == "default"
+        args.transfer_search = ("rotate" if args.mode in ("offline", "ai") and uses_rules
                                 and not args.no_arithmetic else "base")
     if args.transfer_search in ("first", "single", "frontier") and (
             args.mode != "offline" or args.policy != "default" or args.no_arithmetic or args.resynth != "off"):
         ap.error("transfer search requires ordinary offline arithmetic search without resynthesis")
     if args.policy != 'default':
-        expected = 'offline' if args.policy == 'fixed' else 'ai'
+        expected = 'offline' if args.policy in ('fixed', 'agent-rules') else 'ai'
         if (args.mode != expected or args.guidance != 'off' or args.rewrite != 'whole'
                 or args.no_arithmetic or args.feedback != 'on' or args.resynth != 'off'):
             ap.error(f'{args.policy} requires {expected} with default search flags')
@@ -206,8 +214,8 @@ def main(argv=None):
     cfg.rewrite_mode = args.rewrite
     cfg.decision_policy = args.policy
     cfg.transfer_search = args.transfer_search
-    cfg.case_decode = not args.no_case_decode and not args.no_arithmetic and args.policy == "default"
-    cfg.logic_search = (args.logic_search if args.policy == "default" and not args.no_arithmetic
+    cfg.case_decode = not args.no_case_decode and not args.no_arithmetic and uses_rules
+    cfg.logic_search = (args.logic_search if uses_rules and not args.no_arithmetic
                         and args.mode in ("offline", "ai") else "off")
     cfg.next_arithmetic = not args.no_next_arithmetic and cfg.logic_search != "off"
     cfg.evidence_guidance = args.guidance in ('on','scoped')

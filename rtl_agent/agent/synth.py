@@ -70,6 +70,7 @@ class SynthResult:
         self.n_ff = 0
         self.unknown_area_cells = []
         self.ltp_path = []        # named signals along the critical path (feedback for the LLM)
+        self.path_gates = []
         self.alt = None           # second evaluation flow (metric "full": `synth -flatten` front end)
         self.unmapped = []        # cell types without liberty area after mapping (metric "full")
         self.log = ""
@@ -81,7 +82,7 @@ class SynthResult:
     def to_dict(self):
         return {"ok": self.ok, "metric": self.metric, "area": self.area, "delay": self.delay,
                 "depth": self.depth, "seq_area": self.seq_area, "hier_area": self.hier_area, "ltp": self.ltp,
-                "cells": self.cells, "n_ff": self.n_ff, "ltp_path": self.ltp_path,
+                "cells": self.cells, "n_ff": self.n_ff, "ltp_path": self.ltp_path, "path_gates": self.path_gates,
                 "unknown_area_cells": self.unknown_area_cells, "unmapped": self.unmapped,
                 "error": self.error[-800:] if self.error else "", "seconds": round(self.seconds, 2),
                 "alt": self.alt.to_dict() if self.alt is not None else None,
@@ -301,6 +302,22 @@ def comb_depth(module, lib):
     return max((cell_depth(driver[b]) for b in ends if b in driver), default=0)
 
 
+def path_gates(log, target):
+    """Read fanout and cumulative delay from the selected ABC stime path."""
+    if not target:
+        return []
+    groups = re.split(r"(?m)^ABC: WireLoad =", log)
+    for group in groups[1:]:
+        delay = DELAY_RE.search(group)
+        if not delay or abs(float(delay[1]) - target) > 1e-6:
+            continue
+        pattern = (r"(?m)^ABC: Path\s+\d+ --\s+\d+ :\s*\d+\s+(\d+)\s+(\S+)"
+                   r"\s+A\s*=\s*\S+\s+Df\s*=\s*([0-9.]+)")
+        return [[gate, int(fanout), float(ps)] for fanout, gate, ps in re.findall(pattern, group)
+                if gate != "pi"]
+    return []
+
+
 def _mapped_metrics(res, module, libcells, log):
     """Use the mapped netlist as the cell inventory, independently audit stat totals."""
     res.cells = dict(Counter(c["type"] for c in module.get("cells", {}).values()
@@ -318,6 +335,7 @@ def _mapped_metrics(res, module, libcells, log):
     # Zero is justified only when the mapped design has no combinational cells.
     has_comb = any(not libcells[c]["seq"] for c in known)
     res.delay = max(delays) if delays else (None if has_comb or res.unmapped else 0.0)
+    res.path_gates = path_gates(log, res.delay)
     ends = PATH_ENDS_RE.findall(log)
     if ends and delays:
         start, end = ends[delays.index(res.delay)] if len(ends) == len(delays) else ends[-1]

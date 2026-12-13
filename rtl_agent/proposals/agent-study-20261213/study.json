@@ -1,0 +1,4043 @@
+{
+  "model": "deepseek-flash",
+  "cny_per_million": {
+    "input": 1.0,
+    "cached": 0.02,
+    "output": 4.0
+  },
+  "rows": [
+    {
+      "name": "serv_alu",
+      "policy": "agent-rules",
+      "seconds": 2.75,
+      "baseline": [
+        [
+          34.314,
+          267.49,
+          6
+        ],
+        [
+          34.314,
+          267.49,
+          6
+        ]
+      ],
+      "result": [
+        [
+          34.314,
+          267.49,
+          6
+        ],
+        [
+          34.314,
+          267.49,
+          6
+        ]
+      ],
+      "input_sha256": "2e0c31b5b992618e514083aacf10cb38c2229b68b3b1e93d6663104f32143332",
+      "output_sha256": "2e0c31b5b992618e514083aacf10cb38c2229b68b3b1e93d6663104f32143332",
+      "counts": {},
+      "winner": null,
+      "origin": null,
+      "formal": null,
+      "attempts": 0,
+      "cost_cny": 0,
+      "steps": [
+        {
+          "action": "rules",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "serv_alu",
+      "policy": "agent",
+      "seconds": 4.15,
+      "baseline": [
+        [
+          34.314,
+          267.49,
+          6
+        ],
+        [
+          34.314,
+          267.49,
+          6
+        ]
+      ],
+      "result": [
+        [
+          34.314,
+          267.49,
+          6
+        ],
+        [
+          34.314,
+          267.49,
+          6
+        ]
+      ],
+      "input_sha256": "2e0c31b5b992618e514083aacf10cb38c2229b68b3b1e93d6663104f32143332",
+      "output_sha256": "2e0c31b5b992618e514083aacf10cb38c2229b68b3b1e93d6663104f32143332",
+      "counts": {
+        "no-gain": 4
+      },
+      "winner": null,
+      "origin": null,
+      "formal": null,
+      "attempts": 3,
+      "cost_cny": 0.00978048,
+      "steps": [
+        {
+          "round": 1,
+          "usage": [
+            {
+              "prompt_tokens": 1844,
+              "completion_tokens": 214,
+              "cached_tokens": 0,
+              "estimated_cost": 0.0027
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            65,
+            65
+          ],
+          "outcomes": [
+            {
+              "id": "c01",
+              "origin": "agent:round1",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  35.644,
+                  267.75,
+                  6
+                ],
+                [
+                  35.644,
+                  267.57,
+                  6
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "area",
+                  "delay"
+                ],
+                "alternate": [
+                  "area",
+                  "delay"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "usage": [
+            {
+              "prompt_tokens": 2665,
+              "completion_tokens": 282,
+              "cached_tokens": 512,
+              "estimated_cost": 0.00329124
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            74,
+            77
+          ],
+          "outcomes": [
+            {
+              "id": "c02",
+              "origin": "agent:round2",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  36.442,
+                  267.49,
+                  6
+                ],
+                [
+                  36.442,
+                  267.49,
+                  6
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "area"
+                ],
+                "alternate": [
+                  "area"
+                ]
+              }
+            },
+            {
+              "id": "c03",
+              "origin": "agent:round2",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  36.708,
+                  265.47,
+                  6
+                ],
+                [
+                  36.708,
+                  269.49,
+                  6
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "area"
+                ],
+                "alternate": [
+                  "area",
+                  "delay"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "usage": [
+            {
+              "prompt_tokens": 3507,
+              "completion_tokens": 196,
+              "cached_tokens": 512,
+              "estimated_cost": 0.0037892399999999997
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            65,
+            65
+          ],
+          "outcomes": [
+            {
+              "id": "c04",
+              "origin": "agent:round3",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  35.644,
+                  267.47,
+                  6
+                ],
+                [
+                  34.314,
+                  267.49,
+                  6
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "area"
+                ],
+                "alternate": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "serv_alu",
+      "policy": "agent-hybrid",
+      "seconds": 5.09,
+      "baseline": [
+        [
+          34.314,
+          267.49,
+          6
+        ],
+        [
+          34.314,
+          267.49,
+          6
+        ]
+      ],
+      "result": [
+        [
+          34.314,
+          267.49,
+          6
+        ],
+        [
+          34.314,
+          267.49,
+          6
+        ]
+      ],
+      "input_sha256": "2e0c31b5b992618e514083aacf10cb38c2229b68b3b1e93d6663104f32143332",
+      "output_sha256": "2e0c31b5b992618e514083aacf10cb38c2229b68b3b1e93d6663104f32143332",
+      "counts": {
+        "no-gain": 8,
+        "duplicate": 1
+      },
+      "winner": null,
+      "origin": null,
+      "formal": null,
+      "attempts": 3,
+      "cost_cny": 0.01130244,
+      "steps": [
+        {
+          "action": "rules",
+          "outcomes": []
+        },
+        {
+          "round": 1,
+          "usage": [
+            {
+              "prompt_tokens": 1853,
+              "completion_tokens": 346,
+              "cached_tokens": 1024,
+              "estimated_cost": 0.00223348
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            74,
+            77
+          ],
+          "outcomes": [
+            {
+              "id": "c01",
+              "origin": "agent:round1",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  34.314,
+                  267.49,
+                  6
+                ],
+                [
+                  34.314,
+                  267.49,
+                  6
+                ]
+              ],
+              "regressions": {
+                "primary": [],
+                "alternate": []
+              }
+            },
+            {
+              "id": "c02",
+              "origin": "agent:round1",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  34.58,
+                  267.49,
+                  6
+                ],
+                [
+                  34.58,
+                  267.49,
+                  6
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "area"
+                ],
+                "alternate": [
+                  "area"
+                ]
+              }
+            },
+            {
+              "id": "c03",
+              "origin": "agent:round1",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  35.644,
+                  233.13,
+                  6
+                ],
+                [
+                  35.644,
+                  233.13,
+                  6
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "area"
+                ],
+                "alternate": [
+                  "area"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "usage": [
+            {
+              "prompt_tokens": 4133,
+              "completion_tokens": 333,
+              "cached_tokens": 1024,
+              "estimated_cost": 0.0044614799999999994
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            74,
+            77
+          ],
+          "outcomes": [
+            {
+              "id": "c04",
+              "origin": "agent:round2",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  35.644,
+                  233.13,
+                  6
+                ],
+                [
+                  35.644,
+                  233.13,
+                  6
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "area"
+                ],
+                "alternate": [
+                  "area"
+                ]
+              }
+            },
+            {
+              "id": "c05",
+              "origin": "agent:round2",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  35.644,
+                  233.13,
+                  6
+                ],
+                [
+                  35.644,
+                  233.13,
+                  6
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "area"
+                ],
+                "alternate": [
+                  "area"
+                ]
+              }
+            },
+            {
+              "id": "c06",
+              "origin": "agent:round2",
+              "status": "duplicate",
+              "category": "identical_rtl",
+              "metrics": [
+                null,
+                null
+              ],
+              "regressions": {}
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "usage": [
+            {
+              "prompt_tokens": 4359,
+              "completion_tokens": 313,
+              "cached_tokens": 1024,
+              "estimated_cost": 0.00460748
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            74,
+            77
+          ],
+          "outcomes": [
+            {
+              "id": "c07",
+              "origin": "agent:round3",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  35.644,
+                  267.02,
+                  6
+                ],
+                [
+                  35.644,
+                  267.02,
+                  6
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "area"
+                ],
+                "alternate": [
+                  "area"
+                ]
+              }
+            },
+            {
+              "id": "c08",
+              "origin": "agent:round3",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  36.708,
+                  267.19,
+                  6
+                ],
+                [
+                  36.708,
+                  267.19,
+                  6
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "area"
+                ],
+                "alternate": [
+                  "area"
+                ]
+              }
+            },
+            {
+              "id": "c09",
+              "origin": "agent:round3",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  36.708,
+                  233.18,
+                  6
+                ],
+                [
+                  36.708,
+                  233.18,
+                  6
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "area"
+                ],
+                "alternate": [
+                  "area"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "encoder_using_case",
+      "policy": "agent-rules",
+      "seconds": 0.46,
+      "baseline": [
+        [
+          57.722,
+          272.44,
+          4
+        ],
+        [
+          53.2,
+          257.25,
+          4
+        ]
+      ],
+      "result": [
+        [
+          57.722,
+          272.44,
+          4
+        ],
+        [
+          53.2,
+          257.25,
+          4
+        ]
+      ],
+      "input_sha256": "e473e9abd81b2c90f101ed722a12235cd2163f8ef1b69855860f3bcba54d638e",
+      "output_sha256": "e473e9abd81b2c90f101ed722a12235cd2163f8ef1b69855860f3bcba54d638e",
+      "counts": {},
+      "winner": null,
+      "origin": null,
+      "formal": null,
+      "attempts": 0,
+      "cost_cny": 0,
+      "steps": [
+        {
+          "action": "rules",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "encoder_using_case",
+      "policy": "agent",
+      "seconds": 6.33,
+      "baseline": [
+        [
+          57.722,
+          272.44,
+          4
+        ],
+        [
+          53.2,
+          257.25,
+          4
+        ]
+      ],
+      "result": [
+        [
+          57.722,
+          272.44,
+          4
+        ],
+        [
+          53.2,
+          257.25,
+          4
+        ]
+      ],
+      "input_sha256": "e473e9abd81b2c90f101ed722a12235cd2163f8ef1b69855860f3bcba54d638e",
+      "output_sha256": "e473e9abd81b2c90f101ed722a12235cd2163f8ef1b69855860f3bcba54d638e",
+      "counts": {
+        "fail-sim": 1,
+        "no-gain": 3
+      },
+      "winner": null,
+      "origin": null,
+      "formal": null,
+      "attempts": 3,
+      "cost_cny": 0.01216672,
+      "steps": [
+        {
+          "round": 1,
+          "usage": [
+            {
+              "prompt_tokens": 1400,
+              "completion_tokens": 308,
+              "cached_tokens": 512,
+              "estimated_cost": 0.00213024
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            20,
+            39
+          ],
+          "outcomes": [
+            {
+              "id": "c01",
+              "origin": "agent:round1",
+              "status": "fail-sim",
+              "category": "verification_rejected",
+              "metrics": [
+                [
+                  10.906,
+                  105.13,
+                  2
+                ],
+                [
+                  11.704,
+                  107.37,
+                  2
+                ]
+              ],
+              "regressions": {
+                "primary": [],
+                "alternate": []
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "usage": [
+            {
+              "prompt_tokens": 1917,
+              "completion_tokens": 850,
+              "cached_tokens": 512,
+              "estimated_cost": 0.00481524
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            20,
+            39
+          ],
+          "outcomes": [
+            {
+              "id": "c02",
+              "origin": "agent:round2",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  50.274,
+                  328.21,
+                  5
+                ],
+                [
+                  50.54,
+                  307.24,
+                  5
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "delay",
+                  "depth"
+                ],
+                "alternate": [
+                  "delay",
+                  "depth"
+                ]
+              }
+            },
+            {
+              "id": "c03",
+              "origin": "agent:round2",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  43.358,
+                  379.62,
+                  5
+                ],
+                [
+                  44.688,
+                  389.43,
+                  5
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "delay",
+                  "depth"
+                ],
+                "alternate": [
+                  "delay",
+                  "depth"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "usage": [
+            {
+              "prompt_tokens": 2739,
+              "completion_tokens": 746,
+              "cached_tokens": 512,
+              "estimated_cost": 0.005221239999999999
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            20,
+            39
+          ],
+          "outcomes": [
+            {
+              "id": "c04",
+              "origin": "agent:round3",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  48.678,
+                  285.57,
+                  5
+                ],
+                [
+                  44.688,
+                  260.67,
+                  5
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "delay",
+                  "depth"
+                ],
+                "alternate": [
+                  "delay",
+                  "depth"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "encoder_using_case",
+      "policy": "agent-hybrid",
+      "seconds": 5.75,
+      "baseline": [
+        [
+          57.722,
+          272.44,
+          4
+        ],
+        [
+          53.2,
+          257.25,
+          4
+        ]
+      ],
+      "result": [
+        [
+          57.722,
+          272.44,
+          4
+        ],
+        [
+          53.2,
+          257.25,
+          4
+        ]
+      ],
+      "input_sha256": "e473e9abd81b2c90f101ed722a12235cd2163f8ef1b69855860f3bcba54d638e",
+      "output_sha256": "e473e9abd81b2c90f101ed722a12235cd2163f8ef1b69855860f3bcba54d638e",
+      "counts": {
+        "no-gain": 3,
+        "fail-sim": 1
+      },
+      "winner": null,
+      "origin": null,
+      "formal": null,
+      "attempts": 3,
+      "cost_cny": 0.00925376,
+      "steps": [
+        {
+          "action": "rules",
+          "outcomes": []
+        },
+        {
+          "round": 1,
+          "usage": [
+            {
+              "prompt_tokens": 1409,
+              "completion_tokens": 637,
+              "cached_tokens": 896,
+              "estimated_cost": 0.00307892
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            20,
+            39
+          ],
+          "outcomes": [
+            {
+              "id": "c01",
+              "origin": "agent:round1",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  27.398,
+                  214.21,
+                  8
+                ],
+                [
+                  28.196,
+                  289.71,
+                  8
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "depth"
+                ],
+                "alternate": [
+                  "delay",
+                  "depth"
+                ]
+              }
+            },
+            {
+              "id": "c02",
+              "origin": "agent:round1",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  27.398,
+                  214.21,
+                  8
+                ],
+                [
+                  28.196,
+                  289.71,
+                  8
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "depth"
+                ],
+                "alternate": [
+                  "delay",
+                  "depth"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "usage": [
+            {
+              "prompt_tokens": 2326,
+              "completion_tokens": 369,
+              "cached_tokens": 896,
+              "estimated_cost": 0.00292392
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            20,
+            39
+          ],
+          "outcomes": [
+            {
+              "id": "c03",
+              "origin": "agent:round2",
+              "status": "fail-sim",
+              "category": "verification_rejected",
+              "metrics": [
+                [
+                  14.098,
+                  105.13,
+                  2
+                ],
+                [
+                  14.098,
+                  105.13,
+                  2
+                ]
+              ],
+              "regressions": {
+                "primary": [],
+                "alternate": []
+              }
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "usage": [
+            {
+              "prompt_tokens": 2173,
+              "completion_tokens": 489,
+              "cached_tokens": 896,
+              "estimated_cost": 0.00325092
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            20,
+            39
+          ],
+          "outcomes": [
+            {
+              "id": "c04",
+              "origin": "agent:round3",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  51.072,
+                  561.35,
+                  7
+                ],
+                [
+                  46.018,
+                  588.68,
+                  7
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "delay",
+                  "depth"
+                ],
+                "alternate": [
+                  "delay",
+                  "depth"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "axis_register",
+      "policy": "agent-rules",
+      "seconds": 0.39,
+      "baseline": [
+        [
+          163.856,
+          178.88,
+          4
+        ],
+        [
+          177.688,
+          290.2,
+          4
+        ]
+      ],
+      "result": [
+        [
+          163.856,
+          178.88,
+          4
+        ],
+        [
+          177.688,
+          290.2,
+          4
+        ]
+      ],
+      "input_sha256": "599fde2d6c2d806643bbffb7c444297e69a71871f962d4b741ec1914342e0d39",
+      "output_sha256": "599fde2d6c2d806643bbffb7c444297e69a71871f962d4b741ec1914342e0d39",
+      "counts": {},
+      "winner": null,
+      "origin": null,
+      "formal": null,
+      "attempts": 0,
+      "cost_cny": 0,
+      "steps": [
+        {
+          "action": "rules",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "axis_register",
+      "policy": "agent",
+      "seconds": 5.49,
+      "baseline": [
+        [
+          163.856,
+          178.88,
+          4
+        ],
+        [
+          177.688,
+          290.2,
+          4
+        ]
+      ],
+      "result": [
+        [
+          163.856,
+          178.88,
+          4
+        ],
+        [
+          177.688,
+          290.2,
+          4
+        ]
+      ],
+      "input_sha256": "599fde2d6c2d806643bbffb7c444297e69a71871f962d4b741ec1914342e0d39",
+      "output_sha256": "599fde2d6c2d806643bbffb7c444297e69a71871f962d4b741ec1914342e0d39",
+      "counts": {
+        "no-gain": 3
+      },
+      "winner": null,
+      "origin": null,
+      "formal": null,
+      "attempts": 3,
+      "cost_cny": 0.02086172,
+      "steps": [
+        {
+          "round": 1,
+          "usage": [
+            {
+              "prompt_tokens": 3905,
+              "completion_tokens": 408,
+              "cached_tokens": 512,
+              "estimated_cost": 0.00503524
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            129,
+            157
+          ],
+          "outcomes": [
+            {
+              "id": "c01",
+              "origin": "agent:round1",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  163.856,
+                  178.88,
+                  4
+                ],
+                [
+                  177.688,
+                  290.2,
+                  4
+                ]
+              ],
+              "regressions": {
+                "primary": [],
+                "alternate": []
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "usage": [
+            {
+              "prompt_tokens": 6805,
+              "completion_tokens": 365,
+              "cached_tokens": 512,
+              "estimated_cost": 0.007763239999999999
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            129,
+            157
+          ],
+          "outcomes": [
+            {
+              "id": "c02",
+              "origin": "agent:round2",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  175.826,
+                  335.13,
+                  3
+                ],
+                [
+                  173.964,
+                  210.9,
+                  3
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "area",
+                  "delay"
+                ],
+                "alternate": []
+              }
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "usage": [
+            {
+              "prompt_tokens": 6873,
+              "completion_tokens": 423,
+              "cached_tokens": 512,
+              "estimated_cost": 0.00806324
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            129,
+            157
+          ],
+          "outcomes": [
+            {
+              "id": "c03",
+              "origin": "agent:round3",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  163.856,
+                  178.88,
+                  4
+                ],
+                [
+                  177.688,
+                  290.2,
+                  4
+                ]
+              ],
+              "regressions": {
+                "primary": [],
+                "alternate": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "axis_register",
+      "policy": "agent-hybrid",
+      "seconds": 6.53,
+      "baseline": [
+        [
+          163.856,
+          178.88,
+          4
+        ],
+        [
+          177.688,
+          290.2,
+          4
+        ]
+      ],
+      "result": [
+        [
+          163.856,
+          178.88,
+          4
+        ],
+        [
+          177.688,
+          290.2,
+          4
+        ]
+      ],
+      "input_sha256": "599fde2d6c2d806643bbffb7c444297e69a71871f962d4b741ec1914342e0d39",
+      "output_sha256": "599fde2d6c2d806643bbffb7c444297e69a71871f962d4b741ec1914342e0d39",
+      "counts": {
+        "no-gain": 4
+      },
+      "winner": null,
+      "origin": null,
+      "formal": null,
+      "attempts": 3,
+      "cost_cny": 0.02271376,
+      "steps": [
+        {
+          "action": "rules",
+          "outcomes": []
+        },
+        {
+          "round": 1,
+          "action": "invalid",
+          "usage": [
+            {
+              "prompt_tokens": 3914,
+              "completion_tokens": 783,
+              "cached_tokens": 896,
+              "estimated_cost": 0.00616792
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "usage": [
+            {
+              "prompt_tokens": 3934,
+              "completion_tokens": 620,
+              "cached_tokens": 896,
+              "estimated_cost": 0.00553592
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            129,
+            157
+          ],
+          "outcomes": [
+            {
+              "id": "c01",
+              "origin": "agent:round2",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  175.826,
+                  335.13,
+                  3
+                ],
+                [
+                  173.964,
+                  210.9,
+                  3
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "area",
+                  "delay"
+                ],
+                "alternate": []
+              }
+            },
+            {
+              "id": "c02",
+              "origin": "agent:round2",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  176.89,
+                  335.13,
+                  3
+                ],
+                [
+                  175.294,
+                  210.95,
+                  3
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "area",
+                  "delay"
+                ],
+                "alternate": []
+              }
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "usage": [
+            {
+              "prompt_tokens": 9616,
+              "completion_tokens": 568,
+              "cached_tokens": 896,
+              "estimated_cost": 0.01100992
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            129,
+            157
+          ],
+          "outcomes": [
+            {
+              "id": "c03",
+              "origin": "agent:round3",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  176.092,
+                  336.43,
+                  3
+                ],
+                [
+                  173.964,
+                  210.9,
+                  3
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "area",
+                  "delay"
+                ],
+                "alternate": []
+              }
+            },
+            {
+              "id": "c04",
+              "origin": "agent:round3",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  175.294,
+                  336.43,
+                  3
+                ],
+                [
+                  173.432,
+                  210.9,
+                  3
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "area",
+                  "delay"
+                ],
+                "alternate": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "axis_tap",
+      "policy": "agent-rules",
+      "seconds": 0.52,
+      "baseline": [
+        [
+          213.864,
+          233.73,
+          4
+        ],
+        [
+          218.652,
+          261.96,
+          4
+        ]
+      ],
+      "result": [
+        [
+          213.864,
+          233.73,
+          4
+        ],
+        [
+          218.652,
+          261.96,
+          4
+        ]
+      ],
+      "input_sha256": "9b659c8c99dcef1feba2f859369c8c127a1b5539c35245446e35591de9fa8106",
+      "output_sha256": "9b659c8c99dcef1feba2f859369c8c127a1b5539c35245446e35591de9fa8106",
+      "counts": {},
+      "winner": null,
+      "origin": null,
+      "formal": null,
+      "attempts": 0,
+      "cost_cny": 0,
+      "steps": [
+        {
+          "action": "rules",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "axis_tap",
+      "policy": "agent",
+      "seconds": 6.58,
+      "baseline": [
+        [
+          213.864,
+          233.73,
+          4
+        ],
+        [
+          218.652,
+          261.96,
+          4
+        ]
+      ],
+      "result": [
+        [
+          213.864,
+          233.73,
+          4
+        ],
+        [
+          218.652,
+          261.96,
+          4
+        ]
+      ],
+      "input_sha256": "9b659c8c99dcef1feba2f859369c8c127a1b5539c35245446e35591de9fa8106",
+      "output_sha256": "9b659c8c99dcef1feba2f859369c8c127a1b5539c35245446e35591de9fa8106",
+      "counts": {
+        "fail-sim": 1,
+        "no-gain": 1,
+        "synth-error": 2
+      },
+      "winner": null,
+      "origin": null,
+      "formal": null,
+      "attempts": 3,
+      "cost_cny": 0.02617972,
+      "steps": [
+        {
+          "round": 1,
+          "usage": [
+            {
+              "prompt_tokens": 4364,
+              "completion_tokens": 357,
+              "cached_tokens": 512,
+              "estimated_cost": 0.00529024
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            136,
+            182
+          ],
+          "outcomes": [
+            {
+              "id": "c01",
+              "origin": "agent:round1",
+              "status": "fail-sim",
+              "category": "verification_rejected",
+              "metrics": [
+                [
+                  205.352,
+                  220.01,
+                  4
+                ],
+                [
+                  206.416,
+                  228.2,
+                  4
+                ]
+              ],
+              "regressions": {
+                "primary": [],
+                "alternate": []
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "usage": [
+            {
+              "prompt_tokens": 7703,
+              "completion_tokens": 394,
+              "cached_tokens": 512,
+              "estimated_cost": 0.00877724
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            136,
+            182
+          ],
+          "outcomes": [
+            {
+              "id": "c02",
+              "origin": "agent:round2",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  209.076,
+                  234.68,
+                  4
+                ],
+                [
+                  207.746,
+                  192.7,
+                  4
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "delay"
+                ],
+                "alternate": []
+              }
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "usage": [
+            {
+              "prompt_tokens": 7858,
+              "completion_tokens": 1189,
+              "cached_tokens": 512,
+              "estimated_cost": 0.01211224
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            135,
+            182
+          ],
+          "outcomes": [
+            {
+              "id": "c03",
+              "origin": "agent:round3",
+              "status": "synth-error",
+              "category": "synthesis_error",
+              "metrics": [
+                null,
+                null
+              ],
+              "regressions": {}
+            },
+            {
+              "id": "c04",
+              "origin": "agent:round3",
+              "status": "synth-error",
+              "category": "synthesis_error",
+              "metrics": [
+                null,
+                null
+              ],
+              "regressions": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "axis_tap",
+      "policy": "agent-hybrid",
+      "seconds": 6.74,
+      "baseline": [
+        [
+          213.864,
+          233.73,
+          4
+        ],
+        [
+          218.652,
+          261.96,
+          4
+        ]
+      ],
+      "result": [
+        [
+          209.874,
+          231.79,
+          4
+        ],
+        [
+          214.396,
+          258.96,
+          4
+        ]
+      ],
+      "input_sha256": "9b659c8c99dcef1feba2f859369c8c127a1b5539c35245446e35591de9fa8106",
+      "output_sha256": "1de4ff155b29bff2919471573fbbc9fca0f9bcdc5e8ad213353c6f85791b0507",
+      "counts": {
+        "synth-error": 1,
+        "verified": 1,
+        "no-gain": 1
+      },
+      "winner": "c02",
+      "origin": "agent:round2",
+      "formal": "proved",
+      "attempts": 3,
+      "cost_cny": 0.02253508,
+      "steps": [
+        {
+          "action": "rules",
+          "outcomes": []
+        },
+        {
+          "round": 1,
+          "usage": [
+            {
+              "prompt_tokens": 4373,
+              "completion_tokens": 661,
+              "cached_tokens": 896,
+              "estimated_cost": 0.00613892
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            135,
+            182
+          ],
+          "outcomes": [
+            {
+              "id": "c01",
+              "origin": "agent:round1",
+              "status": "synth-error",
+              "category": "synthesis_error",
+              "metrics": [
+                null,
+                null
+              ],
+              "regressions": {}
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "usage": [
+            {
+              "prompt_tokens": 7841,
+              "completion_tokens": 381,
+              "cached_tokens": 896,
+              "estimated_cost": 0.00848692
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            135,
+            182
+          ],
+          "outcomes": [
+            {
+              "id": "c02",
+              "origin": "agent:round2",
+              "status": "verified",
+              "category": "accepted_by_policy",
+              "metrics": [
+                [
+                  209.874,
+                  231.79,
+                  4
+                ],
+                [
+                  214.396,
+                  258.96,
+                  4
+                ]
+              ],
+              "regressions": {
+                "primary": [],
+                "alternate": []
+              }
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "usage": [
+            {
+              "prompt_tokens": 7623,
+              "completion_tokens": 197,
+              "cached_tokens": 512,
+              "estimated_cost": 0.00790924
+            }
+          ],
+          "action": "edit",
+          "source": "c02",
+          "lines": [
+            181,
+            191
+          ],
+          "outcomes": [
+            {
+              "id": "c03",
+              "origin": "agent:round3",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  214.13,
+                  247.97,
+                  4
+                ],
+                [
+                  213.066,
+                  283.69,
+                  4
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "area",
+                  "delay"
+                ],
+                "alternate": [
+                  "delay"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))"
+    },
+    {
+      "name": "axis_rate_limit",
+      "policy": "agent-rules",
+      "seconds": 3.62,
+      "baseline": [
+        [
+          750.652,
+          1302.75,
+          29
+        ],
+        [
+          697.452,
+          1344.21,
+          22
+        ]
+      ],
+      "result": [
+        [
+          701.442,
+          1111.35,
+          29
+        ],
+        [
+          680.428,
+          968.22,
+          20
+        ]
+      ],
+      "input_sha256": "bdfb4e29768c5224c543098765b8d648f3fe774eb42643c289d85b446414d155",
+      "output_sha256": "73786ad3134e0e5e17f3a72602408f65ae7fc8fb7ea274c4fe812ad56f6ab9c0",
+      "counts": {
+        "verified": 1,
+        "no-gain": 1
+      },
+      "winner": "c01",
+      "origin": "arithmetic:logic_next_add_first",
+      "formal": "proved",
+      "attempts": 0,
+      "cost_cny": 0,
+      "steps": [
+        {
+          "action": "rules",
+          "outcomes": [
+            {
+              "id": "c01",
+              "origin": "arithmetic:logic_next_add_first",
+              "status": "verified",
+              "category": "accepted_by_policy",
+              "metrics": [
+                [
+                  701.442,
+                  1111.35,
+                  29
+                ],
+                [
+                  680.428,
+                  968.22,
+                  20
+                ]
+              ],
+              "regressions": {
+                "primary": [],
+                "alternate": []
+              }
+            },
+            {
+              "id": "c02",
+              "origin": "arithmetic:logic_next_sub_first",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  604.086,
+                  1225.42,
+                  33
+                ],
+                [
+                  592.914,
+                  1388.52,
+                  21
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "depth"
+                ],
+                "alternate": [
+                  "delay"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))"
+    },
+    {
+      "name": "axis_rate_limit",
+      "policy": "agent",
+      "seconds": 7.2,
+      "baseline": [
+        [
+          750.652,
+          1302.75,
+          29
+        ],
+        [
+          697.452,
+          1344.21,
+          22
+        ]
+      ],
+      "result": [
+        [
+          750.652,
+          1302.75,
+          29
+        ],
+        [
+          697.452,
+          1344.21,
+          22
+        ]
+      ],
+      "input_sha256": "bdfb4e29768c5224c543098765b8d648f3fe774eb42643c289d85b446414d155",
+      "output_sha256": "bdfb4e29768c5224c543098765b8d648f3fe774eb42643c289d85b446414d155",
+      "counts": {
+        "no-gain": 4
+      },
+      "winner": null,
+      "origin": null,
+      "formal": null,
+      "attempts": 3,
+      "cost_cny": 0.02467972,
+      "steps": [
+        {
+          "round": 1,
+          "usage": [
+            {
+              "prompt_tokens": 4079,
+              "completion_tokens": 412,
+              "cached_tokens": 512,
+              "estimated_cost": 0.00522524
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            113,
+            145
+          ],
+          "outcomes": [
+            {
+              "id": "c01",
+              "origin": "agent:round1",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  749.588,
+                  1526.85,
+                  31
+                ],
+                [
+                  712.614,
+                  1328.29,
+                  22
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "delay",
+                  "depth"
+                ],
+                "alternate": [
+                  "area"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "usage": [
+            {
+              "prompt_tokens": 6658,
+              "completion_tokens": 684,
+              "cached_tokens": 512,
+              "estimated_cost": 0.00889224
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            113,
+            145
+          ],
+          "outcomes": [
+            {
+              "id": "c02",
+              "origin": "agent:round2",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  749.588,
+                  1526.85,
+                  31
+                ],
+                [
+                  712.614,
+                  1328.29,
+                  22
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "delay",
+                  "depth"
+                ],
+                "alternate": [
+                  "area"
+                ]
+              }
+            },
+            {
+              "id": "c03",
+              "origin": "agent:round2",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  731.234,
+                  1569.81,
+                  32
+                ],
+                [
+                  717.668,
+                  1287.68,
+                  21
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "delay",
+                  "depth"
+                ],
+                "alternate": [
+                  "area"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "usage": [
+            {
+              "prompt_tokens": 9316,
+              "completion_tokens": 437,
+              "cached_tokens": 512,
+              "estimated_cost": 0.01056224
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            113,
+            145
+          ],
+          "outcomes": [
+            {
+              "id": "c04",
+              "origin": "agent:round3",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  749.588,
+                  1526.85,
+                  31
+                ],
+                [
+                  712.614,
+                  1328.29,
+                  22
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "delay",
+                  "depth"
+                ],
+                "alternate": [
+                  "area"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "axis_rate_limit",
+      "policy": "agent-hybrid",
+      "seconds": 9.12,
+      "baseline": [
+        [
+          750.652,
+          1302.75,
+          29
+        ],
+        [
+          697.452,
+          1344.21,
+          22
+        ]
+      ],
+      "result": [
+        [
+          701.442,
+          1111.35,
+          29
+        ],
+        [
+          680.428,
+          968.22,
+          20
+        ]
+      ],
+      "input_sha256": "bdfb4e29768c5224c543098765b8d648f3fe774eb42643c289d85b446414d155",
+      "output_sha256": "73786ad3134e0e5e17f3a72602408f65ae7fc8fb7ea274c4fe812ad56f6ab9c0",
+      "counts": {
+        "verified": 1,
+        "no-gain": 1,
+        "synth-error": 5
+      },
+      "winner": "c01",
+      "origin": "arithmetic:logic_next_add_first",
+      "formal": "proved",
+      "attempts": 3,
+      "cost_cny": 0.03497272,
+      "steps": [
+        {
+          "action": "rules",
+          "outcomes": [
+            {
+              "id": "c01",
+              "origin": "arithmetic:logic_next_add_first",
+              "status": "verified",
+              "category": "accepted_by_policy",
+              "metrics": [
+                [
+                  701.442,
+                  1111.35,
+                  29
+                ],
+                [
+                  680.428,
+                  968.22,
+                  20
+                ]
+              ],
+              "regressions": {
+                "primary": [],
+                "alternate": []
+              }
+            },
+            {
+              "id": "c02",
+              "origin": "arithmetic:logic_next_sub_first",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  604.086,
+                  1225.42,
+                  33
+                ],
+                [
+                  592.914,
+                  1388.52,
+                  21
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "depth"
+                ],
+                "alternate": [
+                  "delay"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "usage": [
+            {
+              "prompt_tokens": 6651,
+              "completion_tokens": 472,
+              "cached_tokens": 512,
+              "estimated_cost": 0.00803724
+            }
+          ],
+          "action": "edit",
+          "source": "c01",
+          "lines": [
+            113,
+            136
+          ],
+          "outcomes": [
+            {
+              "id": "c03",
+              "origin": "agent:round1",
+              "status": "synth-error",
+              "category": "synthesis_error",
+              "metrics": [
+                null,
+                null
+              ],
+              "regressions": {}
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "usage": [
+            {
+              "prompt_tokens": 9375,
+              "completion_tokens": 774,
+              "cached_tokens": 512,
+              "estimated_cost": 0.011969239999999999
+            }
+          ],
+          "action": "edit",
+          "source": "c01",
+          "lines": [
+            113,
+            136
+          ],
+          "outcomes": [
+            {
+              "id": "c04",
+              "origin": "agent:round2",
+              "status": "synth-error",
+              "category": "synthesis_error",
+              "metrics": [
+                null,
+                null
+              ],
+              "regressions": {}
+            },
+            {
+              "id": "c05",
+              "origin": "agent:round2",
+              "status": "synth-error",
+              "category": "synthesis_error",
+              "metrics": [
+                null,
+                null
+              ],
+              "regressions": {}
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "usage": [
+            {
+              "prompt_tokens": 12156,
+              "completion_tokens": 828,
+              "cached_tokens": 512,
+              "estimated_cost": 0.01496624
+            }
+          ],
+          "action": "edit",
+          "source": "c01",
+          "lines": [
+            113,
+            136
+          ],
+          "outcomes": [
+            {
+              "id": "c06",
+              "origin": "agent:round3",
+              "status": "synth-error",
+              "category": "synthesis_error",
+              "metrics": [
+                null,
+                null
+              ],
+              "regressions": {}
+            },
+            {
+              "id": "c07",
+              "origin": "agent:round3",
+              "status": "synth-error",
+              "category": "synthesis_error",
+              "metrics": [
+                null,
+                null
+              ],
+              "regressions": {}
+            }
+          ]
+        }
+      ],
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))"
+    },
+    {
+      "name": "axis_frame_len",
+      "policy": "agent-rules",
+      "seconds": 1.8,
+      "baseline": [
+        [
+          188.062,
+          616.39,
+          10
+        ],
+        [
+          180.614,
+          884.91,
+          12
+        ]
+      ],
+      "result": [
+        [
+          181.146,
+          597.31,
+          9
+        ],
+        [
+          173.964,
+          664.61,
+          12
+        ]
+      ],
+      "input_sha256": "6862690f1f4f0ca8b5416caba90f4fe7523d8616c7405ba581df1e63e96ac9c9",
+      "output_sha256": "318474ac1eab804812ea062a7c64942788d1abbd213fd8e374abb18350b26718",
+      "counts": {
+        "no-gain": 3,
+        "verified": 1
+      },
+      "winner": "c02",
+      "origin": "arithmetic:logic_next_partition_7",
+      "formal": "proved",
+      "attempts": 0,
+      "cost_cny": 0,
+      "steps": [
+        {
+          "action": "rules",
+          "outcomes": [
+            {
+              "id": "c01",
+              "origin": "arithmetic:logic_next_partition_4",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  183.008,
+                  781.61,
+                  11
+                ],
+                [
+                  180.082,
+                  926.12,
+                  12
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "delay",
+                  "depth"
+                ],
+                "alternate": [
+                  "delay"
+                ]
+              }
+            },
+            {
+              "id": "c02",
+              "origin": "arithmetic:logic_next_partition_7",
+              "status": "verified",
+              "category": "accepted_by_policy",
+              "metrics": [
+                [
+                  181.146,
+                  597.31,
+                  9
+                ],
+                [
+                  173.964,
+                  664.61,
+                  12
+                ]
+              ],
+              "regressions": {
+                "primary": [],
+                "alternate": []
+              }
+            },
+            {
+              "id": "c03",
+              "origin": "arithmetic:logic_next_partition_8",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  185.136,
+                  633.05,
+                  10
+                ],
+                [
+                  177.422,
+                  790.14,
+                  13
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "delay"
+                ],
+                "alternate": [
+                  "depth"
+                ]
+              }
+            },
+            {
+              "id": "c04",
+              "origin": "arithmetic:logic_next_partition_12",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  181.146,
+                  675.93,
+                  11
+                ],
+                [
+                  173.964,
+                  769.92,
+                  12
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "delay",
+                  "depth"
+                ],
+                "alternate": []
+              }
+            }
+          ]
+        }
+      ],
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))"
+    },
+    {
+      "name": "axis_frame_len",
+      "policy": "agent",
+      "seconds": 3.5,
+      "baseline": [
+        [
+          188.062,
+          616.39,
+          10
+        ],
+        [
+          180.614,
+          884.91,
+          12
+        ]
+      ],
+      "result": [
+        [
+          188.062,
+          616.39,
+          10
+        ],
+        [
+          180.614,
+          884.91,
+          12
+        ]
+      ],
+      "input_sha256": "6862690f1f4f0ca8b5416caba90f4fe7523d8616c7405ba581df1e63e96ac9c9",
+      "output_sha256": "6862690f1f4f0ca8b5416caba90f4fe7523d8616c7405ba581df1e63e96ac9c9",
+      "counts": {},
+      "winner": null,
+      "origin": null,
+      "formal": null,
+      "attempts": 3,
+      "cost_cny": 0.00681772,
+      "steps": [
+        {
+          "round": 1,
+          "action": "invalid",
+          "usage": [
+            {
+              "prompt_tokens": 1841,
+              "completion_tokens": 226,
+              "cached_tokens": 512,
+              "estimated_cost": 0.0022432399999999996
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "action": "invalid",
+          "usage": [
+            {
+              "prompt_tokens": 1858,
+              "completion_tokens": 238,
+              "cached_tokens": 512,
+              "estimated_cost": 0.0023082399999999996
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "action": "invalid",
+          "usage": [
+            {
+              "prompt_tokens": 1876,
+              "completion_tokens": 223,
+              "cached_tokens": 512,
+              "estimated_cost": 0.0022662399999999997
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "axis_frame_len",
+      "policy": "agent-hybrid",
+      "seconds": 5.12,
+      "baseline": [
+        [
+          188.062,
+          616.39,
+          10
+        ],
+        [
+          180.614,
+          884.91,
+          12
+        ]
+      ],
+      "result": [
+        [
+          181.146,
+          597.31,
+          9
+        ],
+        [
+          173.964,
+          664.61,
+          12
+        ]
+      ],
+      "input_sha256": "6862690f1f4f0ca8b5416caba90f4fe7523d8616c7405ba581df1e63e96ac9c9",
+      "output_sha256": "318474ac1eab804812ea062a7c64942788d1abbd213fd8e374abb18350b26718",
+      "counts": {
+        "no-gain": 4,
+        "verified": 1
+      },
+      "winner": "c02",
+      "origin": "arithmetic:logic_next_partition_7",
+      "formal": "proved",
+      "attempts": 3,
+      "cost_cny": 0.01022772,
+      "steps": [
+        {
+          "action": "rules",
+          "outcomes": [
+            {
+              "id": "c01",
+              "origin": "arithmetic:logic_next_partition_4",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  183.008,
+                  781.61,
+                  11
+                ],
+                [
+                  180.082,
+                  926.12,
+                  12
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "delay",
+                  "depth"
+                ],
+                "alternate": [
+                  "delay"
+                ]
+              }
+            },
+            {
+              "id": "c02",
+              "origin": "arithmetic:logic_next_partition_7",
+              "status": "verified",
+              "category": "accepted_by_policy",
+              "metrics": [
+                [
+                  181.146,
+                  597.31,
+                  9
+                ],
+                [
+                  173.964,
+                  664.61,
+                  12
+                ]
+              ],
+              "regressions": {
+                "primary": [],
+                "alternate": []
+              }
+            },
+            {
+              "id": "c03",
+              "origin": "arithmetic:logic_next_partition_8",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  185.136,
+                  633.05,
+                  10
+                ],
+                [
+                  177.422,
+                  790.14,
+                  13
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "delay"
+                ],
+                "alternate": [
+                  "depth"
+                ]
+              }
+            },
+            {
+              "id": "c04",
+              "origin": "arithmetic:logic_next_partition_12",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  181.146,
+                  675.93,
+                  11
+                ],
+                [
+                  173.964,
+                  769.92,
+                  12
+                ]
+              ],
+              "regressions": {
+                "primary": [
+                  "delay",
+                  "depth"
+                ],
+                "alternate": []
+              }
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "action": "invalid",
+          "usage": [
+            {
+              "prompt_tokens": 2710,
+              "completion_tokens": 370,
+              "cached_tokens": 512,
+              "estimated_cost": 0.0036882399999999997
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "usage": [
+            {
+              "prompt_tokens": 2727,
+              "completion_tokens": 159,
+              "cached_tokens": 512,
+              "estimated_cost": 0.0028612399999999997
+            }
+          ],
+          "action": "edit",
+          "source": "c02",
+          "lines": [
+            95,
+            95
+          ],
+          "outcomes": [
+            {
+              "id": "c05",
+              "origin": "agent:round2",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  188.062,
+                  616.39,
+                  10
+                ],
+                [
+                  180.614,
+                  884.91,
+                  12
+                ]
+              ],
+              "regressions": {
+                "primary": [],
+                "alternate": []
+              }
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "action": "invalid",
+          "usage": [
+            {
+              "prompt_tokens": 3408,
+              "completion_tokens": 193,
+              "cached_tokens": 512,
+              "estimated_cost": 0.0036782399999999997
+            }
+          ]
+        }
+      ],
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))"
+    }
+  ],
+  "tools": {
+    "yosys_version": "0.70",
+    "liberty_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1"
+  },
+  "assumptions": {
+    "initial_state": "undefined",
+    "inputs": "defined",
+    "gold_x": "ignored",
+    "reset_at_step_1": {
+      "rst": 1
+    },
+    "reset_enable_constrained": false,
+    "proof_property": "outputs_and_shared_registers"
+  },
+  "replay": [
+    {
+      "width": 8,
+      "baseline": [
+        [
+          213.864,
+          233.73,
+          4
+        ],
+        [
+          218.652,
+          261.96,
+          4
+        ]
+      ],
+      "candidate": [
+        [
+          209.874,
+          231.79,
+          4
+        ],
+        [
+          214.396,
+          258.96,
+          4
+        ]
+      ],
+      "robust_gain": true,
+      "verified": true,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))"
+    },
+    {
+      "width": 16,
+      "baseline": [
+        [
+          350.322,
+          571.08,
+          4
+        ],
+        [
+          373.73,
+          592.08,
+          4
+        ]
+      ],
+      "candidate": [
+        [
+          349.258,
+          298.92,
+          4
+        ],
+        [
+          361.76,
+          383.64,
+          4
+        ]
+      ],
+      "robust_gain": true,
+      "verified": true,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))"
+    },
+    {
+      "width": 32,
+      "baseline": [
+        [
+          604.086,
+          900.35,
+          4
+        ],
+        [
+          641.592,
+          1015.94,
+          4
+        ]
+      ],
+      "candidate": [
+        [
+          601.426,
+          458.3,
+          4
+        ],
+        [
+          625.632,
+          650.5,
+          4
+        ]
+      ],
+      "robust_gain": true,
+      "verified": true,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))"
+    },
+    {
+      "width": 64,
+      "baseline": [
+        [
+          1111.348,
+          908.72,
+          4
+        ],
+        [
+          1177.848,
+          1862.94,
+          4
+        ]
+      ],
+      "candidate": [
+        [
+          1109.752,
+          773.51,
+          4
+        ],
+        [
+          1153.376,
+          1181.4,
+          4
+        ]
+      ],
+      "robust_gain": true,
+      "verified": true,
+      "evidence": "sim: 15000 vectors/cycles strict-VCD PASS; formal: PROVED (outputs and shared register relation: temporal induction succeeded (length 1))"
+    }
+  ],
+  "pilot_rows": [
+    {
+      "name": "serv_alu",
+      "policy": "agent-rules",
+      "seconds": 2.64,
+      "baseline": [
+        [
+          34.314,
+          267.49,
+          6
+        ],
+        [
+          34.314,
+          267.49,
+          6
+        ]
+      ],
+      "result": [
+        [
+          34.314,
+          267.49,
+          6
+        ],
+        [
+          34.314,
+          267.49,
+          6
+        ]
+      ],
+      "input_sha256": "2e0c31b5b992618e514083aacf10cb38c2229b68b3b1e93d6663104f32143332",
+      "output_sha256": "2e0c31b5b992618e514083aacf10cb38c2229b68b3b1e93d6663104f32143332",
+      "counts": {},
+      "winner": null,
+      "origin": null,
+      "formal": null,
+      "attempts": 0,
+      "cost_cny": 0,
+      "steps": [
+        {
+          "action": "rules",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "serv_alu",
+      "policy": "agent",
+      "seconds": 4.27,
+      "baseline": [
+        [
+          34.314,
+          267.49,
+          6
+        ],
+        [
+          34.314,
+          267.49,
+          6
+        ]
+      ],
+      "result": [
+        [
+          34.314,
+          267.49,
+          6
+        ],
+        [
+          34.314,
+          267.49,
+          6
+        ]
+      ],
+      "input_sha256": "2e0c31b5b992618e514083aacf10cb38c2229b68b3b1e93d6663104f32143332",
+      "output_sha256": "2e0c31b5b992618e514083aacf10cb38c2229b68b3b1e93d6663104f32143332",
+      "counts": {
+        "no-gain": 5
+      },
+      "winner": null,
+      "origin": null,
+      "formal": null,
+      "attempts": 3,
+      "cost_cny": 0.01004548,
+      "steps": [
+        {
+          "round": 1,
+          "usage": [
+            {
+              "prompt_tokens": 1810,
+              "completion_tokens": 204,
+              "cached_tokens": 0,
+              "estimated_cost": 0.002626
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            65,
+            65
+          ],
+          "outcomes": [
+            {
+              "id": "c01",
+              "origin": "agent:round1",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  34.314,
+                  267.49,
+                  6
+                ],
+                [
+                  34.314,
+                  267.49,
+                  6
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "usage": [
+            {
+              "prompt_tokens": 2599,
+              "completion_tokens": 287,
+              "cached_tokens": 512,
+              "estimated_cost": 0.00324524
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            74,
+            77
+          ],
+          "outcomes": [
+            {
+              "id": "c02",
+              "origin": "agent:round2",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  34.58,
+                  267.06,
+                  6
+                ],
+                [
+                  34.58,
+                  267.06,
+                  6
+                ]
+              ]
+            },
+            {
+              "id": "c03",
+              "origin": "agent:round2",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  34.314,
+                  267.49,
+                  6
+                ],
+                [
+                  34.314,
+                  267.49,
+                  6
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "usage": [
+            {
+              "prompt_tokens": 3428,
+              "completion_tokens": 312,
+              "cached_tokens": 512,
+              "estimated_cost": 0.00417424
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            65,
+            65
+          ],
+          "outcomes": [
+            {
+              "id": "c04",
+              "origin": "agent:round3",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  35.91,
+                  267.49,
+                  6
+                ],
+                [
+                  35.644,
+                  267.57,
+                  6
+                ]
+              ]
+            },
+            {
+              "id": "c05",
+              "origin": "agent:round3",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  34.58,
+                  267.49,
+                  6
+                ],
+                [
+                  35.644,
+                  267.49,
+                  6
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "serv_alu",
+      "policy": "agent-hybrid",
+      "seconds": 4.21,
+      "baseline": [
+        [
+          34.314,
+          267.49,
+          6
+        ],
+        [
+          34.314,
+          267.49,
+          6
+        ]
+      ],
+      "result": [
+        [
+          34.314,
+          267.49,
+          6
+        ],
+        [
+          34.314,
+          267.49,
+          6
+        ]
+      ],
+      "input_sha256": "2e0c31b5b992618e514083aacf10cb38c2229b68b3b1e93d6663104f32143332",
+      "output_sha256": "2e0c31b5b992618e514083aacf10cb38c2229b68b3b1e93d6663104f32143332",
+      "counts": {
+        "no-gain": 2,
+        "fail-sim": 1
+      },
+      "winner": null,
+      "origin": null,
+      "formal": null,
+      "attempts": 3,
+      "cost_cny": 0.00686176,
+      "steps": [
+        {
+          "action": "rules",
+          "outcomes": []
+        },
+        {
+          "round": 1,
+          "usage": [
+            {
+              "prompt_tokens": 1819,
+              "completion_tokens": 189,
+              "cached_tokens": 896,
+              "estimated_cost": 0.00169692
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            65,
+            65
+          ],
+          "outcomes": [
+            {
+              "id": "c01",
+              "origin": "agent:round1",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  34.58,
+                  267.19,
+                  6
+                ],
+                [
+                  34.58,
+                  267.19,
+                  6
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "usage": [
+            {
+              "prompt_tokens": 2592,
+              "completion_tokens": 208,
+              "cached_tokens": 896,
+              "estimated_cost": 0.00254592
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            74,
+            77
+          ],
+          "outcomes": [
+            {
+              "id": "c02",
+              "origin": "agent:round2",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  34.314,
+                  267.49,
+                  6
+                ],
+                [
+                  34.314,
+                  267.49,
+                  6
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "usage": [
+            {
+              "prompt_tokens": 2701,
+              "completion_tokens": 199,
+              "cached_tokens": 896,
+              "estimated_cost": 0.0026189200000000003
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            65,
+            65
+          ],
+          "outcomes": [
+            {
+              "id": "c03",
+              "origin": "agent:round3",
+              "status": "fail-sim",
+              "category": "verification_rejected",
+              "metrics": [
+                [
+                  32.718,
+                  265.61,
+                  6
+                ],
+                [
+                  33.782,
+                  267.44,
+                  6
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "encoder_using_case",
+      "policy": "agent-rules",
+      "seconds": 0.37,
+      "baseline": [
+        [
+          57.722,
+          272.44,
+          4
+        ],
+        [
+          53.2,
+          257.25,
+          4
+        ]
+      ],
+      "result": [
+        [
+          57.722,
+          272.44,
+          4
+        ],
+        [
+          53.2,
+          257.25,
+          4
+        ]
+      ],
+      "input_sha256": "e473e9abd81b2c90f101ed722a12235cd2163f8ef1b69855860f3bcba54d638e",
+      "output_sha256": "e473e9abd81b2c90f101ed722a12235cd2163f8ef1b69855860f3bcba54d638e",
+      "counts": {},
+      "winner": null,
+      "origin": null,
+      "formal": null,
+      "attempts": 0,
+      "cost_cny": 0,
+      "steps": [
+        {
+          "action": "rules",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "encoder_using_case",
+      "policy": "agent",
+      "seconds": 4.58,
+      "baseline": [
+        [
+          57.722,
+          272.44,
+          4
+        ],
+        [
+          53.2,
+          257.25,
+          4
+        ]
+      ],
+      "result": [
+        [
+          57.722,
+          272.44,
+          4
+        ],
+        [
+          53.2,
+          257.25,
+          4
+        ]
+      ],
+      "input_sha256": "e473e9abd81b2c90f101ed722a12235cd2163f8ef1b69855860f3bcba54d638e",
+      "output_sha256": "e473e9abd81b2c90f101ed722a12235cd2163f8ef1b69855860f3bcba54d638e",
+      "counts": {
+        "fail-sim": 2,
+        "duplicate": 2,
+        "no-gain": 1
+      },
+      "winner": null,
+      "origin": null,
+      "formal": null,
+      "attempts": 3,
+      "cost_cny": 0.00995216,
+      "steps": [
+        {
+          "round": 1,
+          "usage": [
+            {
+              "prompt_tokens": 1366,
+              "completion_tokens": 456,
+              "cached_tokens": 384,
+              "estimated_cost": 0.00281368
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            20,
+            39
+          ],
+          "outcomes": [
+            {
+              "id": "c01",
+              "origin": "agent:round1",
+              "status": "fail-sim",
+              "category": "verification_rejected",
+              "metrics": [
+                [
+                  14.098,
+                  105.13,
+                  2
+                ],
+                [
+                  14.098,
+                  105.13,
+                  2
+                ]
+              ]
+            },
+            {
+              "id": "c02",
+              "origin": "agent:round1",
+              "status": "fail-sim",
+              "category": "verification_rejected",
+              "metrics": [
+                [
+                  14.098,
+                  105.13,
+                  2
+                ],
+                [
+                  14.098,
+                  105.13,
+                  2
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "usage": [
+            {
+              "prompt_tokens": 2296,
+              "completion_tokens": 457,
+              "cached_tokens": 512,
+              "estimated_cost": 0.0036222399999999997
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            20,
+            39
+          ],
+          "outcomes": [
+            {
+              "id": "c03",
+              "origin": "agent:round2",
+              "status": "duplicate",
+              "category": "identical_rtl",
+              "metrics": [
+                null,
+                null
+              ]
+            },
+            {
+              "id": "c04",
+              "origin": "agent:round2",
+              "status": "duplicate",
+              "category": "identical_rtl",
+              "metrics": [
+                null,
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "usage": [
+            {
+              "prompt_tokens": 2430,
+              "completion_tokens": 397,
+              "cached_tokens": 512,
+              "estimated_cost": 0.00351624
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            20,
+            39
+          ],
+          "outcomes": [
+            {
+              "id": "c05",
+              "origin": "agent:round3",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  34.846,
+                  253.99,
+                  5
+                ],
+                [
+                  36.974,
+                  200.42,
+                  4
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "encoder_using_case",
+      "policy": "agent-hybrid",
+      "seconds": 4.97,
+      "baseline": [
+        [
+          57.722,
+          272.44,
+          4
+        ],
+        [
+          53.2,
+          257.25,
+          4
+        ]
+      ],
+      "result": [
+        [
+          57.722,
+          272.44,
+          4
+        ],
+        [
+          53.2,
+          257.25,
+          4
+        ]
+      ],
+      "input_sha256": "e473e9abd81b2c90f101ed722a12235cd2163f8ef1b69855860f3bcba54d638e",
+      "output_sha256": "e473e9abd81b2c90f101ed722a12235cd2163f8ef1b69855860f3bcba54d638e",
+      "counts": {
+        "fail-sim": 4,
+        "duplicate": 2
+      },
+      "winner": null,
+      "origin": null,
+      "formal": null,
+      "attempts": 3,
+      "cost_cny": 0.00885108,
+      "steps": [
+        {
+          "action": "rules",
+          "outcomes": []
+        },
+        {
+          "round": 1,
+          "usage": [
+            {
+              "prompt_tokens": 1375,
+              "completion_tokens": 299,
+              "cached_tokens": 768,
+              "estimated_cost": 0.0018183600000000002
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            20,
+            39
+          ],
+          "outcomes": [
+            {
+              "id": "c01",
+              "origin": "agent:round1",
+              "status": "fail-sim",
+              "category": "verification_rejected",
+              "metrics": [
+                [
+                  10.906,
+                  105.13,
+                  2
+                ],
+                [
+                  10.906,
+                  105.17,
+                  2
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "usage": [
+            {
+              "prompt_tokens": 1868,
+              "completion_tokens": 477,
+              "cached_tokens": 768,
+              "estimated_cost": 0.0030233599999999997
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            20,
+            39
+          ],
+          "outcomes": [
+            {
+              "id": "c02",
+              "origin": "agent:round2",
+              "status": "duplicate",
+              "category": "identical_rtl",
+              "metrics": [
+                null,
+                null
+              ]
+            },
+            {
+              "id": "c03",
+              "origin": "agent:round2",
+              "status": "duplicate",
+              "category": "identical_rtl",
+              "metrics": [
+                null,
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "usage": [
+            {
+              "prompt_tokens": 2274,
+              "completion_tokens": 622,
+              "cached_tokens": 768,
+              "estimated_cost": 0.00400936
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            20,
+            39
+          ],
+          "outcomes": [
+            {
+              "id": "c04",
+              "origin": "agent:round3",
+              "status": "fail-sim",
+              "category": "verification_rejected",
+              "metrics": [
+                [
+                  10.906,
+                  105.17,
+                  2
+                ],
+                [
+                  10.906,
+                  107.37,
+                  2
+                ]
+              ]
+            },
+            {
+              "id": "c05",
+              "origin": "agent:round3",
+              "status": "fail-sim",
+              "category": "verification_rejected",
+              "metrics": [
+                [
+                  10.906,
+                  105.17,
+                  2
+                ],
+                [
+                  10.906,
+                  105.17,
+                  2
+                ]
+              ]
+            },
+            {
+              "id": "c06",
+              "origin": "agent:round3",
+              "status": "fail-sim",
+              "category": "verification_rejected",
+              "metrics": [
+                [
+                  10.906,
+                  105.17,
+                  2
+                ],
+                [
+                  10.906,
+                  105.17,
+                  2
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "axis_register",
+      "policy": "agent-rules",
+      "seconds": 0.39,
+      "baseline": [
+        [
+          163.856,
+          178.88,
+          4
+        ],
+        [
+          177.688,
+          290.2,
+          4
+        ]
+      ],
+      "result": [
+        [
+          163.856,
+          178.88,
+          4
+        ],
+        [
+          177.688,
+          290.2,
+          4
+        ]
+      ],
+      "input_sha256": "599fde2d6c2d806643bbffb7c444297e69a71871f962d4b741ec1914342e0d39",
+      "output_sha256": "599fde2d6c2d806643bbffb7c444297e69a71871f962d4b741ec1914342e0d39",
+      "counts": {},
+      "winner": null,
+      "origin": null,
+      "formal": null,
+      "attempts": 0,
+      "cost_cny": 0,
+      "steps": [
+        {
+          "action": "rules",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "axis_register",
+      "policy": "agent",
+      "seconds": 4.46,
+      "baseline": [
+        [
+          163.856,
+          178.88,
+          4
+        ],
+        [
+          177.688,
+          290.2,
+          4
+        ]
+      ],
+      "result": [
+        [
+          163.856,
+          178.88,
+          4
+        ],
+        [
+          177.688,
+          290.2,
+          4
+        ]
+      ],
+      "input_sha256": "599fde2d6c2d806643bbffb7c444297e69a71871f962d4b741ec1914342e0d39",
+      "output_sha256": "599fde2d6c2d806643bbffb7c444297e69a71871f962d4b741ec1914342e0d39",
+      "counts": {},
+      "winner": null,
+      "origin": null,
+      "formal": null,
+      "attempts": 3,
+      "cost_cny": 0.01570416,
+      "steps": [
+        {
+          "round": 1,
+          "action": "invalid",
+          "usage": [
+            {
+              "prompt_tokens": 3871,
+              "completion_tokens": 610,
+              "cached_tokens": 384,
+              "estimated_cost": 0.00593468
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "action": "invalid",
+          "usage": [
+            {
+              "prompt_tokens": 3893,
+              "completion_tokens": 373,
+              "cached_tokens": 512,
+              "estimated_cost": 0.00488324
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "action": "invalid",
+          "usage": [
+            {
+              "prompt_tokens": 3916,
+              "completion_tokens": 368,
+              "cached_tokens": 512,
+              "estimated_cost": 0.00488624
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "axis_register",
+      "policy": "agent-hybrid",
+      "seconds": 4.13,
+      "baseline": [
+        [
+          163.856,
+          178.88,
+          4
+        ],
+        [
+          177.688,
+          290.2,
+          4
+        ]
+      ],
+      "result": [
+        [
+          163.856,
+          178.88,
+          4
+        ],
+        [
+          177.688,
+          290.2,
+          4
+        ]
+      ],
+      "input_sha256": "599fde2d6c2d806643bbffb7c444297e69a71871f962d4b741ec1914342e0d39",
+      "output_sha256": "599fde2d6c2d806643bbffb7c444297e69a71871f962d4b741ec1914342e0d39",
+      "counts": {
+        "no-gain": 1,
+        "duplicate": 1
+      },
+      "winner": null,
+      "origin": null,
+      "formal": null,
+      "attempts": 3,
+      "cost_cny": 0.01500376,
+      "steps": [
+        {
+          "action": "rules",
+          "outcomes": []
+        },
+        {
+          "round": 1,
+          "action": "invalid",
+          "usage": [
+            {
+              "prompt_tokens": 3880,
+              "completion_tokens": 376,
+              "cached_tokens": 896,
+              "estimated_cost": 0.00450592
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "usage": [
+            {
+              "prompt_tokens": 3902,
+              "completion_tokens": 200,
+              "cached_tokens": 896,
+              "estimated_cost": 0.00382392
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            129,
+            129
+          ],
+          "outcomes": [
+            {
+              "id": "c01",
+              "origin": "agent:round2",
+              "status": "no-gain",
+              "category": "metrics_rejected",
+              "metrics": [
+                [
+                  164.388,
+                  176.28,
+                  4
+                ],
+                [
+                  178.486,
+                  305.39,
+                  4
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "usage": [
+            {
+              "prompt_tokens": 6816,
+              "completion_tokens": 184,
+              "cached_tokens": 896,
+              "estimated_cost": 0.00667392
+            }
+          ],
+          "action": "edit",
+          "source": "original",
+          "lines": [
+            129,
+            129
+          ],
+          "outcomes": [
+            {
+              "id": "c02",
+              "origin": "agent:round3",
+              "status": "duplicate",
+              "category": "identical_rtl",
+              "metrics": [
+                null,
+                null
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "axis_tap",
+      "policy": "agent-rules",
+      "seconds": 0.43,
+      "baseline": [
+        [
+          213.864,
+          233.73,
+          4
+        ],
+        [
+          218.652,
+          261.96,
+          4
+        ]
+      ],
+      "result": [
+        [
+          213.864,
+          233.73,
+          4
+        ],
+        [
+          218.652,
+          261.96,
+          4
+        ]
+      ],
+      "input_sha256": "9b659c8c99dcef1feba2f859369c8c127a1b5539c35245446e35591de9fa8106",
+      "output_sha256": "9b659c8c99dcef1feba2f859369c8c127a1b5539c35245446e35591de9fa8106",
+      "counts": {},
+      "winner": null,
+      "origin": null,
+      "formal": null,
+      "attempts": 0,
+      "cost_cny": 0,
+      "steps": [
+        {
+          "action": "rules",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "axis_tap",
+      "policy": "agent",
+      "seconds": 5.33,
+      "baseline": [
+        [
+          213.864,
+          233.73,
+          4
+        ],
+        [
+          218.652,
+          261.96,
+          4
+        ]
+      ],
+      "result": [
+        [
+          213.864,
+          233.73,
+          4
+        ],
+        [
+          218.652,
+          261.96,
+          4
+        ]
+      ],
+      "input_sha256": "9b659c8c99dcef1feba2f859369c8c127a1b5539c35245446e35591de9fa8106",
+      "output_sha256": "9b659c8c99dcef1feba2f859369c8c127a1b5539c35245446e35591de9fa8106",
+      "counts": {},
+      "winner": null,
+      "origin": null,
+      "formal": null,
+      "attempts": 2,
+      "cost_cny": 0.01532792,
+      "steps": [
+        {
+          "round": 1,
+          "action": "invalid",
+          "usage": [
+            {
+              "prompt_tokens": 4330,
+              "completion_tokens": 631,
+              "cached_tokens": 384,
+              "estimated_cost": 0.00647768
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "action": "api-error",
+          "usage": [
+            {
+              "prompt_tokens": 4352,
+              "completion_tokens": 1250,
+              "cached_tokens": 512,
+              "estimated_cost": 0.00885024
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
