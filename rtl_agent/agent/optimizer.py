@@ -210,6 +210,19 @@ def node_arithmetic(st):
     from .register_rewrite import candidates as register_candidates
     from .structure_search import candidates as structure_candidates
     if (st.budget.metric == "full" and st.budget.accept == "proved" and not st.budget.allow_relaxed):
+        if getattr(st.cfg, "logic_search", False):
+            from .logic_search import candidates as logic_candidates, counter_candidates
+            if st.info.is_sequential:
+                for strategy, text in counter_candidates(st.src):
+                    c = st.new_cand(f"arithmetic:logic_{strategy}", strategy="arithmetic")
+                    c.text = text
+                    c.plan = "Split a unit counter update and compute carry or borrow in parallel."
+                    st.pending.append(c)
+            for strategy, text in logic_candidates(st.src):
+                c = st.new_cand(f"arithmetic:logic_{strategy}", strategy="arithmetic")
+                c.text = text
+                c.plan = "Regroup associative logic chains and expose common operand pairs."
+                st.pending.append(c)
         if st.info.is_sequential:
             for strategy, text in register_candidates(st.src, st.top):
                 c = st.new_cand(f"arithmetic:{strategy}", strategy="arithmetic")
@@ -520,12 +533,12 @@ def _prepare(st, c):
                      "flow does not map memories, which hides their logic instead of reducing it. Implement "
                      "storage as registers like the original (constant-index or reset-loop style).")
         return
-    if c.origin.startswith("arithmetic:decode_"):
+    if c.origin.startswith(("arithmetic:decode_", "arithmetic:logic_")):
         from .synth import robust_gain
         if (not getattr(c.synth, "alt", None) or not getattr(st.base, "alt", None)
                 or not robust_gain(c.synth, st.base)):
             c.status = "no-gain"
-            c.problem = "[metrics] decoder rewrite requires gain and non-increasing depth on both flows"
+            c.problem = "[metrics] logic rewrite requires gain and non-increasing depth on both flows"
             return
     if area_gain(c.synth, st.base) and not timing_kept(c.synth, st.base):
         c.status, c.repairable = "timing-worse", True
