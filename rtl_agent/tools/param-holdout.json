@@ -1,0 +1,84 @@
+{
+  "alexforencich/verilog-axis": {
+    "ref": "48ff7a7e2ef782cf778d47910cf85835c64b1bce",
+    "items": [
+      {
+        "name": "axis_adapter",
+        "path": "rtl/axis_adapter.v",
+        "split": "held",
+        "sha256": "42e8a1289d4aa2dfd90785c983d3f5790c9c4a2cb957cfd42ea1d39435032c67"
+      },
+      {
+        "name": "axis_crosspoint",
+        "path": "rtl/axis_crosspoint.v",
+        "split": "held",
+        "sha256": "4d34473a887a571e860c226fac3afc9252728f92c383df6b73e9a3e3e067ef39"
+      },
+      {
+        "name": "axis_demux",
+        "path": "rtl/axis_demux.v",
+        "split": "held",
+        "sha256": "b3ec5e59baa6b29f9d2bd077c262b8f3e57ea1de1162e19614f93dc866d5ba38"
+      },
+      {
+        "name": "axis_frame_join",
+        "path": "rtl/axis_frame_join.v",
+        "split": "held",
+        "sha256": "32cfa21be9b9bd7c8d23abab54586cd3665a59dce042a3147b695dc663ef0388"
+      },
+      {
+        "name": "axis_frame_length_adjust",
+        "path": "rtl/axis_frame_length_adjust.v",
+        "split": "held",
+        "sha256": "4b11a92dbdcd0b7b4999d94a62f57b0fc9e0476c543cffcfc817b0b7405f148b"
+      },
+      {
+        "name": "axis_mux",
+        "path": "rtl/axis_mux.v",
+        "split": "held",
+        "sha256": "599c47b8889b6f22a325b3bb27a38b13b64a7ba08b0f4aefea1e2f550389e68a"
+      },
+      {
+        "name": "axis_pipeline_fifo",
+        "path": "rtl/axis_pipeline_fifo.v",
+        "split": "held",
+        "sha256": "a7cdccbf905c3f95d4a626fe77d84879a09c3f472dffc5ea2eb7acc9ba113c02"
+      },
+      {
+        "name": "axis_stat_counter",
+        "path": "rtl/axis_stat_counter.v",
+        "split": "held",
+        "sha256": "2a431655333c6d4b8daad55a80eb2b22b9796e92b15a2c295a6b5d2f5e0e2ce1"
+      }
+    ]
+  },
+  "olofk/serv": {
+    "ref": "f200eb2ed7b69ac1c6b8eddd47654522aeee5ce8",
+    "items": [
+      {
+        "name": "serv_aligner",
+        "path": "rtl/serv_aligner.v",
+        "split": "held",
+        "sha256": "adeff8f442db6c93f48e551721146b40c398ab14dcb5b22339746329e7a24f3b"
+      },
+      {
+        "name": "serv_csr",
+        "path": "rtl/serv_csr.v",
+        "split": "held",
+        "sha256": "2dd7167ed44817d921318a5d463281b43820c25e476039a604e95948be567e62"
+      },
+      {
+        "name": "serv_rf_if",
+        "path": "rtl/serv_rf_if.v",
+        "split": "held",
+        "sha256": "63fd0d2ec2f89201b20690c467ebbcae964a85b4570254a95154f832cf0dcb2e"
+      },
+      {
+        "name": "serv_state",
+        "path": "rtl/serv_state.v",
+        "split": "held",
+        "sha256": "f7f981a28ed92243d812b3e6d723a77ec9278c7690eb4a530edc136aed5319b3"
+      }
+    ]
+  }
+}
