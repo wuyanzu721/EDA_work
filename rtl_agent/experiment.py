@@ -55,6 +55,7 @@ def make_manifest(cfg, args, out, cases):
             "transfer_search": args.transfer_search,
             "case_decode": cfg.case_decode,
             "logic_search": cfg.logic_search,
+            "next_arithmetic": cfg.next_arithmetic,
             "model": cfg.llm_model if args.mode == "ai" else None,
             "endpoint": cfg.llm_base if args.mode == "ai" else None,
             "max_calls_per_case": args.max_calls if args.mode == "ai" else 0,
@@ -139,6 +140,7 @@ def main(argv=None):
     ap.add_argument("--resynth", choices=["off", "full", "fallback"], default="off")
     ap.add_argument("--no-arithmetic", action="store_true")
     ap.add_argument("--no-case-decode", action="store_true", help="disable case factoring for comparisons")
+    ap.add_argument("--no-next-arithmetic", action="store_true", help="disable next-state arithmetic fallback")
     ap.add_argument("--logic-search", choices=("off", "fallback", "all"), nargs="?", const="all",
                     default="fallback", help="regroup logic and split counters when ordinary rules emit nothing")
     ap.add_argument("--transfer-search", choices=["base", "rotate", "first", "single", "frontier"],
@@ -207,6 +209,7 @@ def main(argv=None):
     cfg.case_decode = not args.no_case_decode and not args.no_arithmetic and args.policy == "default"
     cfg.logic_search = (args.logic_search if args.policy == "default" and not args.no_arithmetic
                         and args.mode in ("offline", "ai") else "off")
+    cfg.next_arithmetic = not args.no_next_arithmetic and cfg.logic_search != "off"
     cfg.evidence_guidance = args.guidance in ('on','scoped')
     cfg.pipeline_guidance = args.guidance == 'pipeline'
     cfg.guidance_mode = args.guidance

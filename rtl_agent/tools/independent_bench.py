@@ -13,10 +13,11 @@ from agent.synth import lint, robust_gain
 
 
 def inputs(folder, split, archives=None):
-    manifest = json.loads(Path(__file__).with_name("independent-inputs.json").read_text())
+    source_file = "param-holdout.json" if split == "param" else "independent-inputs.json"
+    manifest = json.loads(Path(__file__).with_name(source_file).read_text())
     for repo, source in manifest.items():
         for spec in source["items"]:
-            if spec["split"] != split:
+            if spec["split"] != ("held" if split == "param" else split):
                 continue
             p = folder / (spec["name"] + ".v")
             if archives and not p.exists():
@@ -42,11 +43,12 @@ def metrics(m):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("split", choices=("dev", "held"))
+    ap.add_argument("split", choices=("dev", "held", "param"))
     ap.add_argument("out", type=Path)
     ap.add_argument("--inputs", type=Path, default=Path("runs/independent-inputs"))
     ap.add_argument("--archives", type=Path, help="directory containing GitHub <commit>.zip files")
     ap.add_argument("--base", action="store_true")
+    ap.add_argument("--no-next-arithmetic", action="store_true")
     args = ap.parse_args()
     sources = list(inputs(args.inputs, args.split, args.archives))
     args.out.mkdir(parents=True, exist_ok=False)
@@ -54,6 +56,7 @@ def main():
     cfg.llm_key = ""
     cfg.jobs = 4
     cfg.logic_search = "off" if args.base else "fallback"
+    cfg.next_arithmetic = not (args.base or args.no_next_arithmetic)
     rows = []
     for gold in sources:
         start = time.monotonic()
@@ -66,7 +69,8 @@ def main():
         if final and (st.final_tier != "strict" or not st.final_verify.ok or
                       st.final_verify.formal.status != "proved"):
             raise RuntimeError("insufficient proof")
-        row = dict(name=gold.stem, top=st.top, seconds=round(time.monotonic()-start, 3),
+        row = dict(name=gold.stem, top=st.top, next_arithmetic=cfg.next_arithmetic,
+                   seconds=round(time.monotonic()-start, 3),
                    counts=dict(Counter(c.status for c in st.candidates)),
                    chosen=final.origin if final else None, error=st.error or None)
         if not st.error:

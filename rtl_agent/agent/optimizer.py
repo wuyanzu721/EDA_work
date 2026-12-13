@@ -276,6 +276,13 @@ def node_arithmetic(st):
             c.text = text
             c.plan = "Regroup associative logic chains and expose common operand pairs."
             st.pending.append(c)
+        if st.info.is_sequential and not st.pending and getattr(st.cfg, "next_arithmetic", True):
+            from .next_arithmetic import candidates as next_candidates
+            for strategy, text in next_candidates(st.src):
+                c = st.new_cand(f"arithmetic:logic_{strategy}", strategy="arithmetic")
+                c.text = text
+                c.plan = "Reassociate unsigned arithmetic or partition a variable-step next-state sum."
+                st.pending.append(c)
 
 
 def node_setup(st):
